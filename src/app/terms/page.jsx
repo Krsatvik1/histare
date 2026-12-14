@@ -1,6 +1,11 @@
-"use client"
 import React from 'react'
 import Footer from '../components/footerblank';
+import { CONTACT } from '../lib/contact';
+
+export const metadata = {
+  title: 'Terms of Use | Histare',
+  description: 'Terms of use for the Histare website, operated by Histare Concepts Private Limited.',
+};
 
 export default function TermsOfUsePage() {
   return (
@@ -15,7 +20,7 @@ export default function TermsOfUsePage() {
         {/* Page Title */}
         <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold  text-[#3c5978]  text-center mb-12"
           style={{ fontFamily: 'Rofane' }}>
-          Terms Of Use
+          Terms of Use
         </h1>
 
         {/* Content Sections */}
@@ -198,7 +203,7 @@ export default function TermsOfUsePage() {
               </div>
 
               <div>
-                <span className="font-medium">10.3</span> If you have any questions about the Terms of Use, write to HISTARE CONCEPTS PRIVATE LIMITED, New Delhi, India <a href="mailto:info@histare.net" className="text-blue-600 hover:text-blue-800 underline">info@histare.net</a>
+                <span className="font-medium">10.3</span> If you have any questions about the Terms of Use, write to HISTARE CONCEPTS PRIVATE LIMITED, New Delhi, India <a href={`mailto:${CONTACT.email}`} className="text-blue-600 hover:text-blue-800 underline">{CONTACT.email}</a>
               </div>
             </div>
           </section>

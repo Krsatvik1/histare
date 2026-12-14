@@ -11,15 +11,17 @@ export default function TransitionProvider({ children }) {
     const [isTransitioning, setIsTransitioning] = useState(false);
     const [transitionText, setTransitionText] = useState("");
 
-    // Helper to render text with italicized "Our"
-    // Matches the structure: <span className="italic font-normal">Our </span> <span className="not-italic font-normal">Framework</span>
+    // Italicise the same connective words the page titles set in italics
+    // (e.g. "Our Vision in Action", "The Value of Partnerships"), so the
+    // overlay matches the page from the first frame.
+    const ITALIC_WORDS = new Set(['Our', 'The', 'of', 'in', 'and']);
     const renderTransitionText = (text) => {
         if (!text) return null;
         const parts = text.split(' ');
         return (
             <>
                 {parts.map((part, index) => (
-                    <span key={index} className={part === 'Our' ? 'italic font-normal' : 'not-italic font-normal'}>
+                    <span key={index} className={ITALIC_WORDS.has(part) ? 'italic font-normal' : 'not-italic font-normal'}>
                         {part}{index < parts.length - 1 ? ' ' : ''}
                     </span>
                 ))}

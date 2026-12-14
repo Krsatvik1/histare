@@ -73,10 +73,10 @@ export default function WorkDetailPage() {
       >
         <p className="text-[20px] text-[#333] mb-6">Work not found.</p>
         <button
-          onClick={() => navigate('/works', 'All Works')}
+          onClick={() => navigate('/', 'Home')}
           className="border border-[#3c597B] text-[#3c597B] rounded-[25px] px-8 py-3 text-[13px] uppercase tracking-wide hover:bg-[#3c597B] hover:text-[#F3F0ED]"
         >
-          Back to All Works
+          Back to Home
         </button>
       </div>
     );

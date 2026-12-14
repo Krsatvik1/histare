@@ -3,6 +3,9 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
+// Source: "Website Testimonials" sheet from Histare (13 Dec 2026), rows 1-21, verbatim.
+// Optional `photo` (path under /public) shows a portrait beside the quote.
+// TODO(Histare): portraits for each person (revision G6).
 const testimonials = [
   {
     text: "It is fascinating to see how a young man like Akhil is redefining the art world. By bringing technology and science (AI) to arts, Akhil is truly revolutionizing the creative world. His holistic approach of promoting sustainable innovations backed by solid research and cutting-edge technology will certainly draw in more art patrons and support artists and artisans. Akhil and Histare Group are sure to lead the way towards the new art world.",
@@ -103,6 +106,14 @@ const testimonials = [
     text: "I enjoyed the program thoroughly !! It was impressive from the minute we entered and were greeted by warm smiles, flowers and candles. The display of paintings, murals and art-works was exceptional, and done with great attention to detail. The art walks and panel discussion were very insightful. The dance performance by the 2 students of Shovanajis was really beautiful and captivating. In a nutshell, a beautiful evening immersed in the rich heritage of our country.",
     name: "Chitra Chaudhary",
     role: "Art Lover"
+  },
+  {
+    text: "Dear Mr. Akhil Vadehra, On behalf of Habitat for Humanity India, I would like to thank you and the HISTARE team for your support towards the Habitat Impact Gala 2025, held as part of our 42nd anniversary celebrations and attended by distinguished leaders, partners and supporters of Habitat's mission. We acknowledge HISTARE's efforts in supporting the production of the Habitat Impact Gala Coffee Table Book, as well as the artworks provided for our Art for Shelter initiative. These contributions added value to the occasion and supported the overall presentation of the event. We also appreciate the commemorative plaques curated by HISTARE, which were well received by our supporters and guests during the event. We are thankful for the time, effort and collaboration extended by your team in support of this important milestone. We are pleased to acknowledge the support extended by HISTARE towards Habitat Impact Gala 2025 and thank you for your contribution to making the event a memorable occasion. We wish you and your team continued success in your future endeavours.",
+    name: "Anand Kumar Bolimera",
+    role: "National Director, Habitat for Humanity India",
+    // Much longer than the rest: excluded from the card-height calculation so
+    // it doesn't leave the other cards half empty.
+    extended: true
   }
 ];
 
@@ -113,21 +124,23 @@ function Testimonial() {
 
   // Find the longest testimonial to set container height
   const longestTestimonial = useMemo(() => {
-    return testimonials.reduce((prev, current) => {
+    return testimonials.filter((t) => !t.extended).reduce((prev, current) => {
       const prevLen = prev.text.length + prev.name.length + prev.role.length;
       const currLen = current.text.length + current.name.length + current.role.length;
       return currLen > prevLen ? current : prev;
     }, testimonials[0]);
   }, []);
 
+  // 4 s per slide; the one much longer testimonial stays up long enough to read.
   useEffect(() => {
-    const interval = setInterval(() => {
+    const dwell = testimonials[index].extended ? 20000 : 4000;
+    const timer = setTimeout(() => {
       setDirection(1); // always right to left
       setIndex((prev) => (prev + 1) % testimonials.length);
-    }, 4000); // Auto change every 2 sec
+    }, dwell);
 
-    return () => clearInterval(interval);
-  }, []);
+    return () => clearTimeout(timer);
+  }, [index]);
 
   const variants = {
     enter: (direction) => ({
@@ -182,6 +195,14 @@ function Testimonial() {
               className="col-start-1 row-start-1 w-full h-fit z-10 border-2 border-[#f1d394] rounded-lg p-4 md:p-8 text-[#333] bg-[#F3F0ED]"
             >
               <p className="text-sm md:text-lg leading-relaxed mb-4 md:mb-6">{testimonials[index].text}</p>
+              <div className="flex items-center justify-end gap-4">
+              {testimonials[index].photo && (
+                <img
+                  src={testimonials[index].photo}
+                  alt={testimonials[index].name}
+                  className="w-12 h-12 md:w-16 md:h-16 rounded-full object-cover flex-shrink-0"
+                />
+              )}
               <p className="text-right font-semibold text-[#1e1e1e] text-xs md:text-base">
                 {testimonials[index].name}
                 <br />
@@ -189,12 +210,13 @@ function Testimonial() {
                   {testimonials[index].role}
                 </span>
               </p>
+              </div>
             </motion.div>
           </AnimatePresence>
         </div>
 
         {/* Dot Indicators */}
-        <div className="flex justify-center mt-4 md:mt-0 gap-2">
+        <div className="flex justify-center mt-4 gap-2">
           {testimonials.map((_, i) => (
             <button
               key={i}

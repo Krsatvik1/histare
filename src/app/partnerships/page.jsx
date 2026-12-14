@@ -7,7 +7,7 @@ import Footer from '../components/footerblank';
 
 export default function Partnerships() {
   return (
-    <div className="h-screen overflow-y-scroll scroll-smooth snap-y snap-mandatory">
+    <div className="h-screen overflow-y-scroll scroll-smooth snap-y snap-proximity">
 
 
       {/* Section 1 - Title */}

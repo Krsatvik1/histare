@@ -7,7 +7,7 @@ import Footer from '../components/footerblank';
 
 export default function Unveiling() {
   return (
-    <div className="h-screen overflow-y-scroll scroll-smooth snap-y snap-mandatory">
+    <div className="h-screen overflow-y-scroll scroll-smooth snap-y snap-proximity">
 
       {/* Section 1 - Header */}
       <div className="snap-start min-h-screen w-full flex flex-col">

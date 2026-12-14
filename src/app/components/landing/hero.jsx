@@ -6,7 +6,9 @@ const Hero = () => (
     {/* Background Video */}
     <video
       className="absolute w-full h-full object-cover object-center left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-0 filter blur-[5px] opacity-70"
-      src="/bg.mp4"
+      src="/bg-hero.mp4"
+      poster="/bg-hero-poster.jpg"
+      preload="auto"
       autoPlay
       muted
       loop
@@ -25,7 +27,7 @@ const Hero = () => (
         Envisioning <br /> Artistic Mastery
       </h1>
       <p className="text-[16px] sm:text-[18px] md:text-[22px] text-[#333333] max-w-lg sm:max-w-2xl !p-0 w-full">
-  Histare nurtures India's primitive and prospective expressions
+  Histare nurtures India's primitive and prospective expressions{' '}
   <br className="hidden sm:inline" />
   through cultural evolution.
 </p>

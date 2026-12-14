@@ -46,24 +46,6 @@ const Navbar = () => {
     };
   }, []);
 
-  const [isHovered, setIsHovered] = useState(false);
-  const [isHinting, setIsHinting] = useState(false);
-
-  useEffect(() => {
-    // Trigger hint animation after loader finishes (2000ms + delay)
-    const startTimer = setTimeout(() => {
-      setIsHinting(true);
-
-      // Revert back to dots after a short duration
-      const endTimer = setTimeout(() => {
-        setIsHinting(false);
-      }, 1200); // Stay expanded for 1.2s
-
-      return () => clearTimeout(endTimer);
-    }, 2800); // Start at 2.8s (Loader is 2s + 0.8s buffer)
-
-    return () => clearTimeout(startTimer);
-  }, []);
 
   // Custom Navigation Handler
   const handleNavigation = (e, path, text) => {
@@ -94,49 +76,24 @@ const Navbar = () => {
         <div className="pointer-events-auto">
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            onMouseEnter={() => {
-              if (window.innerWidth >= 768) setIsHovered(true);
-            }}
-            onMouseLeave={() => setIsHovered(false)}
-            className="focus:outline-none text-gray-600 p-5 sm:p-8 md:p-10 cursor-pointer transition-transform duration-300 flex items-center justify-center"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            className="menu-trigger group relative flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 m-1 sm:m-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3c597B] rounded-full"
           >
-            {/* Animated Hamburger (Dots <-> Lines <-> Cross) */}
-            <div className="flex flex-col gap-[5px] items-end w-[24px]">
-              {[0, 1, 2].map((i) => {
-                // Determine target state
-                let target = {};
-                const isExpanded = isHovered || isHinting;
-
-                if (menuOpen) {
-                  // Cross State
-                  if (i === 0) target = { width: "24px", rotate: 45, y: 9 };
-                  else if (i === 1) target = { width: "24px", opacity: 0 };
-                  else if (i === 2) target = { width: "24px", rotate: -45, y: -9 };
-                } else {
-                  // Closed State (Dots or Lines)
-                  target = {
-                    width: isExpanded ? "24px" : "4px",
-                    rotate: 0,
-                    y: 0,
-                    opacity: 1
-                  };
-                }
-
-                return (
-                  <motion.div
-                    key={i}
-                    className="h-[4px] bg-gray-600 rounded-full origin-center"
-                    initial={{ width: "4px", rotate: 0, y: 0, opacity: 1 }}
-                    animate={target}
-                    transition={{
-                      duration: 0.5,
-                      ease: [0.22, 1, 0.36, 1], // Premium "out-quart" feel
-                      delay: i * 0.1 // Stagger effect
-                    }}
-                  />
-                );
-              })}
-            </div>
+            {menuOpen ? (
+              // Close state: a simple cross
+              <span className="relative block w-6 h-6" aria-hidden="true">
+                <span className="absolute left-0 top-1/2 w-6 h-[2px] -translate-y-1/2 rotate-45 bg-[#3c597B] rounded-full" />
+                <span className="absolute left-0 top-1/2 w-6 h-[2px] -translate-y-1/2 -rotate-45 bg-[#3c597B] rounded-full" />
+              </span>
+            ) : (
+              // Closed state: a single dot with a continuous ripple
+              <span className="relative flex items-center justify-center w-6 h-6" aria-hidden="true">
+                <span className="menu-ripple absolute inset-0 rounded-full border border-[#3c597B]" />
+                <span className="menu-ripple menu-ripple-delay absolute inset-0 rounded-full border border-[#3c597B]" />
+                <span className="relative block w-3 h-3 rounded-full bg-[#3c597B] transition-transform duration-300 group-hover:scale-125" />
+              </span>
+            )}
           </button>
         </div>
       </nav>
@@ -163,12 +120,12 @@ const Navbar = () => {
             </div>
 
             {/* Menu Content */}
-            <div className="relative z-10 flex flex-col h-full">
+            <div className="relative z-10 flex flex-col h-full overflow-y-auto">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3, duration: 0.5 }}
-                className="flex flex-col justify-end px-6 sm:px-8 md:px-10 text-[#333333] text-xl sm:text-xl md:text-2xl font-[Rofane] space-y-3 sm:space-y-3 md:space-y-4 pb-10 sm:pb-14 md:pb-16 h-full"
+                className="flex flex-col justify-end px-6 sm:px-8 md:px-10 text-[#333333] text-xl sm:text-xl md:text-2xl font-[Rofane] space-y-3 sm:space-y-3 md:space-y-4 pt-28 sm:pt-32 md:pt-36 pb-10 sm:pb-14 md:pb-16 min-h-full"
               >
                 <a
                   href="/framework"
@@ -199,13 +156,6 @@ const Navbar = () => {
                   Our Vision in Action
                 </a>
                 <a
-                  href="/works"
-                  onClick={(e) => handleNavigation(e, '/works', 'All Works')}
-                  className="hover:text-gray-600 transition-colors"
-                >
-                  All Works
-                </a>
-                <a
                   href="/essence"
                   onClick={(e) => handleNavigation(e, '/essence', 'Our Essence')}
                   className="hover:text-gray-600 transition-colors"
@@ -228,21 +178,14 @@ const Navbar = () => {
                 </a>
                 <a
                   href="/goi"
-                  onClick={(e) => handleNavigation(e, '/goi', 'G O I')}
+                  onClick={(e) => handleNavigation(e, '/goi', 'G.O.I. Recognition')}
                   className="hover:text-gray-600 transition-colors"
                 >
-                  G O I
+                  G.O.I. Recognition
                 </a>
 
-                {/* Contact + Year */}
-                <div className="flex justify-between items-start">
-                  <a
-                    href="/contact"
-                    onClick={(e) => handleNavigation(e, '/contact', 'Contact Us')}
-                    className="hover:text-gray-600 transition-colors"
-                  >
-                    Contact Us
-                  </a>
+                {/* Year */}
+                <div className="flex justify-end items-start">
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}

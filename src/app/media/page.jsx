@@ -38,7 +38,7 @@ const mediaArticles = [
   // {
   //   id: 4,
   //   title: "Unveiling India's Craft Renaissance: Histare and PubliqueSpace Lead Charge in Cultural Revival",
-  //   date: "April 02, 2024",
+  //   date: "April 2, 2024",
   //   excerpt: "Indian history is replete with the mysteries and magnificence of Indian arts and craft. From ornate jewellery to intricate sculptures, they reflect the diverse cultures of the country...",
   //   category: "Cultural Initiative",
   //   tags: ["Craft Renaissance", "PubliqueSpace", "Cultural Revival", "The Week"],
@@ -68,17 +68,18 @@ const mediaArticles = [
   {
     id: 7,
     title: "Noida International Literature Festival",
-    date: "October 09, 2017",
+    date: "October 9, 2017",
     excerpt: "A unique celebration of the written words, celebrating the literature and writers from across the globe. The festival took place against the stunning backdrop of Noida city.",
     category: "Event",
     tags: ["Literature", "Festival", "Noida"],
     image: "/images/media/travel_and_deal.jpg",
-    link: "https://api.blogtagwordtabapp.monster/?rt=650985a7b3981ee5255d2ac0ed4e046c"
+    // The original article URL now redirects to an unrelated spam domain; link hidden until Histare supplies a working one.
+    link: "#"
   },
   {
     id: 8,
     title: "Collectors' Affaire",
-    date: "May, 2017",
+    date: "May 2017",
     excerpt: "Akhil Vadehra, Daljit Sean Singh and Sahil Madan hosted an evening with Splurge at Taksim, Ansal Plaza, with curated art pieces from galleries like The Egg Studio, Delhi.",
     category: "Event",
     tags: ["Collectors", "Art", "Gallery", "Taksim"],
@@ -88,7 +89,7 @@ const mediaArticles = [
   {
     id: 9,
     title: "Unveiling India's Craft Renaissance: Histare and PubliqueSpace Lead Charge in Cultural Revival",
-    date: "April 02, 2024",
+    date: "April 2, 2024",
     excerpt: "Indian history is replete with the mysteries and magnificence of Indian arts and craft. From ornate jewellery to intricate sculptures, they reflect the diverse cultures of the country...",
     category: "Cultural Initiative",
     tags: ["Craft Renaissance", "PubliqueSpace", "Cultural Revival", "The Week"],
@@ -168,21 +169,13 @@ export default function MediaPage() {
             {article.excerpt}
           </p>
 
-          <div className="flex flex-wrap gap-2 mb-4">
-            {article.tags.slice(0, 3).map(tag => (
-              <span key={tag} className="bg-gray-100 text-gray-600 px-2 py-1 rounded text-xs">
-                #{tag}
-              </span>
-            ))}
-            {article.tags.length > 3 && (
-              <span className="text-gray-400 text-xs">+{article.tags.length - 3} more</span>
-            )}
-          </div>
 
           <div className="flex justify-between items-center">
             {article.link !== "#" && !showFullDescription && (
               <a
                 href={article.link}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center text-[#3c597B] font-medium hover:text-[#2a4261] transition-colors"
               >
                 Read more
@@ -310,7 +303,7 @@ export default function MediaPage() {
       </div>
       <Footer
         prevPage={{ label: "Insights", href: "/insights" }}
-        nextPage={{ label: "G O I", href: "/goi" }}
+        nextPage={{ label: "G.O.I. Recognition", href: "/goi" }}
       />
     </>
   );

@@ -13,7 +13,7 @@ export default function CollectorsAffaire() {
   }
 
   return (
-    <div className="bg-[#2B3730] h-screen snap-y snap-mandatory overflow-y-scroll scroll-smooth text-gray-100 w-full">
+    <div className="bg-[#2B3730] h-screen snap-y snap-proximity overflow-y-scroll scroll-smooth text-gray-100 w-full">
 
       {/* Section 1 - Navbar + Logo */}
       <div className="snap-start min-h-screen w-full flex flex-col items-center justify-center">

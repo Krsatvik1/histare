@@ -14,7 +14,7 @@ import Art from './components/landing/art';
 
 function Home() {
   return (
-    <div className="h-screen snap-y snap-mandatory overflow-y-scroll scroll-smooth">
+    <div className="h-screen snap-y snap-proximity overflow-y-scroll scroll-smooth">
       
       <div className="snap-start">
         <Hero />

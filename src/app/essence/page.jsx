@@ -11,7 +11,7 @@ const icons = Array.from({ length: 10 }, (_, i) => `/images/essence/e${i + 1}.pn
 
 export default function FullPageEssence() {
   return (
-    <div className="h-screen overflow-y-scroll scroll-smooth snap-y snap-mandatory">
+    <div className="h-screen overflow-y-scroll scroll-smooth snap-y snap-proximity">
 
 
       {/* Section 1: Title */}

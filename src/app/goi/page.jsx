@@ -4,7 +4,7 @@ import Footer from '../components/footerblank';
 
 const GOI = () => {
   return (
-    <div className="snap-y snap-mandatory h-screen overflow-y-auto w-full">
+    <div className="snap-y snap-proximity h-screen overflow-y-auto w-full">
       <section className="snap-start snap-always h-dvh w-full flex flex-col items-center justify-center p-6">
         <div className="w-full flex flex-col items-center text-center space-y-12">
           <h2

@@ -13,7 +13,7 @@ export default function Loader() {
 
     // Simulate loading time or wait for window load
     const handleLoad = () => {
-      setTimeout(hideLoader, 2000);
+      setTimeout(hideLoader, 800); // brief logo beat, not a fixed 2 s wait
     };
 
     if (document.readyState === 'complete') {

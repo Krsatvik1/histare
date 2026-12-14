@@ -305,3 +305,14 @@ body {
     transform: rotate(360deg);
   }
 }
+/* Menu trigger: single dot with ripple */
+@keyframes menu-ripple {
+  0% { transform: scale(0.5); opacity: 0.7; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+.menu-ripple { animation: menu-ripple 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+.menu-ripple-delay { animation-delay: 1.2s; }
+@media (prefers-reduced-motion: reduce) {
+  .menu-ripple { animation: none; opacity: 0.35; transform: scale(1.6); }
+  .menu-ripple-delay { display: none; }
+}

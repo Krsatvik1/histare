@@ -18,7 +18,7 @@ export default function TheVitrinePage() {
   }
 
   return (
-    <div className="bg-[#0E2B4C] h-screen snap-y snap-mandatory overflow-y-scroll scroll-smooth text-white w-full">
+    <div className="bg-[#0E2B4C] h-screen snap-y snap-proximity overflow-y-scroll scroll-smooth text-white w-full">
 
       {/* Section 1 - Navbar + Logo + Caption */}
       <div className="snap-start min-h-screen w-full flex flex-col items-center justify-center px-4 md:px-8 md:pb-0">
