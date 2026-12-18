@@ -1,268 +1,13 @@
 'use client';
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import MobileStoryView from "./mobile-story-view";
+import DelveLink, { useTransitionLinkHandler } from "./delve-link";
+import { ARTHAKYA_SELECTED, ARTHAKYA_DESCRIPTION } from "../../lib/homepage";
 
-const workItems = [
-  {
-    id: 1,
-    img: "/images/art/hourse.png",
-    author: "Sunil Das",
-    title: "Untitled",
-    medium: "Mixed Media on Paper",
-    size: "30 x 22 in",
-    year: "2005"
-  },
-  {
-    id: 2,
-    img: "/images/art/lily.png",
-    author: "A. Ramachandran",
-    title: "Girl with water Hyacinth",
-    medium: "Oil on Canvas",
-    size: "46 x 36 in",
-    year: "2012"
-  },
-  {
-    id: 3,
-    img: "/images/art/red.png",
-    author: "Ritu Kapoor Kamanth",
-    title: "Ready",
-    medium: "Oil on Canvas",
-    size: '36" x 60"',
-    year: "",
-    orientation: 'landscape'
-  },
-  {
-    id: 4,
-    img: "/images/landing/w4.png",
-    author: "F.N Souza",
-    title: "Untitled",
-    medium: "Gouache on paper pasted on board",
-    size: '21.5" x 14.5"',
-    year: "1950"
-  },
-  {
-    id: 5,
-    img: "/images/art/Resonance.png",
-    author: "Kanchan Chander",
-    title: "Abhivyakti",
-    medium: "Acrylic oil and sequins on canvas",
-    size: "48 x 15 in",
-    year: ""
-  },
-  {
-    id: 6,
-    img: "/images/art/bird.png",
-    author: "Sudhir Bhagat",
-    title: "Live Life To The Fullest",
-    medium: "Oil on canvas",
-    size: "",
-    year: "2017",
-    orientation: "landscape"
-  },
-  {
-    id: 7,
-    img: "/images/art/shell.png",
-    author: "Thukral & Tagra",
-    title: "Dominus Aeris Coleus -XIII",
-    medium: "Oil on Canvas",
-    size: "60 x 60 in",
-    year: "2017"
-  },
-  {
-    id: 8,
-    img: "/images/art/green.png",
-    author: "Paramjeet Singh",
-    title: "Untitled",
-    medium: "Oil on Canvas",
-    size: '42 x 24 in',
-    year: "2015"
-  },
-  {
-    id: 9,
-    img: "/images/art/man.png",
-    author: "Paramjeet Singh Dogra",
-    title: "Untitled",
-    medium: "Oil & Acrylic on Canvas",
-    size: "24 x 30 in",
-    year: ""
-  },
-  {
-    id: 10,
-    img: "/images/art/purple.png",
-    author: "Prem Singh",
-    title: "Lyrical Voices",
-    medium: "Oil on Canvas",
-    size: "35 x 50 in",
-    year: "2014"
-  },
-  {
-    id: 11,
-    img: "/images/art/brown.png",
-    author: "Vijay Sada Shiv Mashe",
-    title: "",
-    medium: "Cow dung & acrylic on raw canvas",
-    size: "36 x 45 in",
-    year: ""
-  },
-  {
-    id: 12,
-    img: "/images/art/browntwo.png",
-    author: "Vijay Sada Shiv Mashe",
-    title: "",
-    medium: "Cow dung & acrylic on raw canvas",
-    size: "37 x 44.5 in",
-    year: ""
-  },
-  {
-    id: 'grouped-13-14-15',
-    isGroup: true,
-    images: [
-      "/images/art/blackheart.png",
-      "/images/art/clover.png",
-      "/images/art/cocnut.png"
-    ],
-    author: "Zareena Hashmi",
-    title: "Tilka: By The Mango Tree",
-    medium: "Woodcut on paper",
-    size: "12.5 x 9.75 in",
-    year: ""
-  },
-  {
-    id: 16,
-    img: "/images/art/diamond.png",
-    author: "Sada Shiv Jivya Mashe",
-    title: "",
-    medium: "Cow dung and acrylic on raw canvas",
-    size: "79.5 x 54 in",
-    year: ""
-  },
-  {
-    id: 17,
-    img: "/images/art/deer.png",
-    author: "Rudhan Devi",
-    title: "Peacocks",
-    medium: "Natural earth ochre colors on handmade paper",
-    size: "40 x 56 in",
-    year: ""
-  },
-  {
-    id: 18,
-    img: "/images/art/peacocks.png",
-    author: "Rudhan Devi",
-    title: "Peacocks",
-    medium: "Natural earth ochre colors on handmade paper",
-    size: "40 x 56 in",
-    year: "",
-    orientation: "landscape"
-  },
-  // New items from Figma
-  {
-    id: 19,
-    img: "/images/art/gurcharan-singh-untitled.png",
-    author: "Dr. Gurcharan Singh",
-    medium: "Acrylic on canvas",
-    size: "24 x 24 in",
-    year: ""
-  },
-  {
-    id: 20,
-    isGroup: true,
-    images: [
-      "/images/art/toral-pandya-horizon-1.png",
-      "/images/art/toral-pandya-horizon-2.png",
-      "/images/art/toral-pandya-horizon-3.png"
-    ],
-    author: "Toral Pandya",
-    title: "Horizon I, Horizon II, Horizon III",
-    medium: "Linocut Printing",
-    size: "12 x 12 in (each)",
-    year: "2025"
-  },
-  {
-    id: 21,
-    img: "/images/art/suresh-kumar-flowers-mat.png",
-    author: "Suresh Kumar M",
-    title: "Flowers Mat",
-    medium: "Natural Wood",
-    size: "39 x 35.5 in",
-    year: "2024"
-  },
-  {
-    id: 22,
-    img: "/images/art/pallavi-nath-energy.png",
-    author: "Pallavi Nath",
-    title: "Energy",
-    medium: "Acrylic on canvas",
-    size: "36 x 36 in",
-    year: "2020"
-  },
-  {
-    id: 23,
-    isGroup: true,
-    images: [
-      "/images/art/pallavi-nath-mask-1.png",
-      "/images/art/pallavi-nath-mask-2.png",
-      "/images/art/pallavi-nath-mask-3.png",
-      "/images/art/pallavi-nath-mask-4.png"
-    ],
-    author: "Pallavi Nath",
-    title: "A Rhythm of Mask",
-    medium: "Acrylic on canvas",
-    size: "24 x 24 in (each)",
-    year: "2020"
-  },
-  {
-    id: 24,
-    img: "/images/art/santosh-jain-sankat-mochan.png",
-    author: "Santosh Jain",
-    title: "Sankat Mochan II",
-    medium: "Photography Mixed Media on Archival Paper",
-    size: "24 x 16 in",
-    year: "2018"
-  },
-  {
-    id: 25,
-    img: "/images/art/arunima-sanyal-triptych.png",
-    author: "Arunima Sanyal",
-    title: "Triptych",
-    medium: "Acrylic on canvas (triptych)",
-    size: "12 x 12 in (each)",
-    year: "2011"
-  },
-  {
-    id: 26,
-    img: "/images/art/chanchal-chakrabarti-tree-of-life.png",
-    author: "Chanchal Chakrabarti",
-    title: "Rectangle Tree of Life",
-    medium: "Cast brass with Patina finish, lacquered and heat treated",
-    size: "42 x 24 in",
-    year: "2024"
-  },
-  {
-    id: 27,
-    img: "/images/art/anaushka-rao-ophelia.png",
-    author: "Anaushka Rao",
-    title: "Ophelia and Amrita",
-    medium: "Digital",
-    size: "16 x 11.3 in",
-    year: "2024"
-  },
-  {
-    id: 28,
-    isGroup: true,
-    images: [
-      "/images/art/jitendra-thorat-1.png",
-      "/images/art/jitendra-thorat-2.png",
-      "/images/art/jitendra-thorat-3.png",
-      "/images/art/jitendra-thorat-4.png"
-    ],
-    author: "Jitendra Thorat",
-    medium: "Mix media on paper",
-    size: "24 x 38 in",
-    year: "2024"
-  }
-];
+// Only the selected works are shown on the homepage (the full collection lives at
+// /arthakya). Edit the selection in src/app/lib/homepage.js.
+const workItems = ARTHAKYA_SELECTED;
 
 const isVideo = (src) => {
   if (!src) return false;
@@ -348,145 +93,141 @@ function GroupedCardContent({ item, onImageClick, onHover, onLeave }) {
   );
 }
 
-function CardContent({ item, onImageClick, onHover, onLeave }) {
+function CardContent({ item, duplicate = false, onImageClick, onHover, onLeave }) {
   if (item.isGroup) {
     return <GroupedCardContent item={item} onImageClick={onImageClick} onHover={onHover} onLeave={onLeave} />;
   }
 
   const isItemVideo = isVideo(item.img);
+  const label = [item.author, item.title && item.title.toLowerCase() !== 'untitled' ? item.title : null]
+    .filter(Boolean)
+    .join(', ');
 
   return (
-    <div className="p-0 ml-0 rounded-lg w-[200px]">
-      {isItemVideo ? (
-        <video
-          src={item.img}
-          className="rounded-md object-contain mx-auto ml-0 cursor-pointer hover:opacity-80 transition-opacity w-[200px] h-[400px]"
-          autoPlay
-          muted
-          loop
-          playsInline
-          onClick={() => onImageClick(item)}
-          onMouseEnter={onHover}
-          onMouseLeave={onLeave}
-        />
-      ) : (
-        <Image
-          src={item.img}
-          alt={item.title || "Artwork"}
-          width={200}
-          height={400}
-          className="rounded-md object-contain mx-auto ml-0 cursor-pointer hover:opacity-80 transition-opacity w-[200px] h-[400px]"
-          onClick={() => onImageClick(item)}
-          onMouseEnter={onHover}
-          onMouseLeave={onLeave}
-        />
-      )}
+    <div className="p-0 ml-0 w-[200px]">
+      <button
+        type="button"
+        onClick={() => onImageClick(item)}
+        onMouseEnter={onHover}
+        onMouseLeave={onLeave}
+        onFocus={onHover}
+        onBlur={onLeave}
+        aria-label={`View details: ${label || 'Artwork'}`}
+        tabIndex={duplicate ? -1 : undefined}
+        className="block w-[200px] cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3c597B]"
+      >
+        {isItemVideo ? (
+          <video
+            src={item.img}
+            className="rounded-md object-contain w-[200px] h-[clamp(260px,42vh,400px)] hover:opacity-85 transition-opacity"
+            autoPlay
+            muted
+            loop
+            playsInline
+          />
+        ) : (
+          <Image
+            src={item.img}
+            alt={`${item.author}${item.title ? `, ${item.title}` : ''}`}
+            width={200}
+            height={400}
+            sizes="200px"
+            className="rounded-md object-contain w-[200px] h-[clamp(260px,42vh,400px)] hover:opacity-85 transition-opacity"
+          />
+        )}
+      </button>
+      <p className="mt-3 text-[13px] leading-snug text-[#1e1e1e]/80 pr-2" style={{ fontFamily: 'Optima' }}>
+        <span className="block text-[#1e1e1e]">{item.author}</span>
+        {item.year && <span className="text-[#1e1e1e]/60">{item.year}</span>}
+      </p>
     </div>
   );
 }
 
-export default function Work() {
+function ViewWorkLink({ catalogueId, title }) {
+  const href = `/works/${catalogueId}`;
+  const onClick = useTransitionLinkHandler(href, title || 'Artwork');
+  return (
+    <a
+      href={href}
+      onClick={onClick}
+      className="inline-flex items-center gap-2 mt-4 text-[#3c597B] border-b border-[#3c597B]/40 hover:border-[#3c597B] pb-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3c597B]"
+    >
+      View the work <span aria-hidden="true">→</span>
+    </a>
+  );
+}
+
+export default function Art() {
   const [selectedImage, setSelectedImage] = useState(null);
   const [isPaused, setIsPaused] = useState(false);
   const scrollTrackRef = useRef(null);
 
-  const handleMouseEnter = () => {
-    setIsPaused(true);
-  };
-
-  const handleMouseLeave = () => {
-    setIsPaused(false);
-  };
+  const handleMouseEnter = () => setIsPaused(true);
+  const handleMouseLeave = () => setIsPaused(false);
 
   const handleImageClick = (item, imageIndex = null) => {
-    if (item.isGroup && imageIndex !== null) {
-      // For grouped images, show the specific image clicked
-      setSelectedImage({
-        ...item,
-        currentImage: item.images[imageIndex],
-        imageIndex
-      });
-    } else if (item.isGroup) {
-      // For grouped images without specific index, show first image
-      setSelectedImage({
-        ...item,
-        currentImage: item.images[0],
-        imageIndex: 0
-      });
+    if (item.isGroup) {
+      const idx = imageIndex ?? 0;
+      setSelectedImage({ ...item, currentImage: item.images[idx], imageIndex: idx });
     } else {
-      // For single images, use popup_image if available, otherwise use img
-      console.log(item.popup_image)
-      console.log(item)
-      setSelectedImage({
-        ...item,
-        currentImage: item.popup_image || item.img
-      });
+      setSelectedImage({ ...item, currentImage: item.popup_image || item.img });
     }
   };
 
-  const closePopup = () => {
-    setSelectedImage(null);
-  };
+  const closePopup = () => setSelectedImage(null);
+
+  // Close the popup with Escape.
+  useEffect(() => {
+    if (!selectedImage) return;
+    const onKey = (e) => { if (e.key === 'Escape') setSelectedImage(null); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [selectedImage]);
+
+  // Enough copies that one loop is always wider than the widest screen.
+  const copies = Math.max(4, Math.ceil(12 / Math.max(workItems.length, 1)) * 2);
+  const loopShare = 100 / copies;
 
   return (
     <>
       <style jsx>{`
-        @keyframes scroll {
-          0% {
-            transform: translateX(0);
-          }
-          100% {
-            transform: translateX(-25%);
-          }
+        @keyframes arthakya-scroll {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-${loopShare}%); }
         }
 
-        .work-scroll-container {
+        .arthakya-scroll-container {
           overflow: hidden;
           width: 100vw;
-          height: 100%;
           position: relative;
           margin-left: calc(-50vw + 50%);
         }
-        
-        .work-scroll-track {
+
+        .arthakya-scroll-track {
           display: flex;
           width: fit-content;
-          align-items: flex-start;
+          align-items: stretch;
           height: 100%;
-          animation: scroll 120s linear infinite;
+          animation: arthakya-scroll ${Math.max(workItems.length, 1) * 7}s linear infinite;
         }
 
-        @media (max-width: 768px) {
-          .work-scroll-track {
-            height: 75%;
-          }
-        }
-        
-        .work-card {
+        .arthakya-card {
           flex-shrink: 0;
-          margin: 0 0px !important;
           height: 100%;
           display: flex;
-          padding-bottom: 0px !important;
-          margin-bottom : 0px !important ;
           flex-direction: column;
           border-right: 1px solid #f1d394;
           padding-left: 30px;
-          border-left: none;
-        }
-        
-        .work-card.card-up {
-          justify-content: flex-start;
-          padding-top: 0px;
-        }
-        
-        .work-card.card-down {
-          justify-content: flex-end;
-          padding-bottom: 0px;
+          padding-right: 10px;
         }
 
-        body {
-          overflow-x: hidden;
+        .arthakya-card.card-up { justify-content: flex-start; }
+        .arthakya-card.card-down { justify-content: flex-end; }
+
+        @media (prefers-reduced-motion: reduce) {
+          .arthakya-scroll-track { animation: none; }
+          .arthakya-scroll-container { overflow-x: auto; }
         }
       `}</style>
 
@@ -495,41 +236,57 @@ export default function Work() {
         <MobileStoryView
           items={workItems}
           sectionLogoSrc="/images/art/arth2.svg"
+          sectionLogoAlt="Arthakya"
+          description={ARTHAKYA_DESCRIPTION}
+          ctaHref="/arthakya"
+          ctaLabel="Arthakya"
           nextSectionId="work-section"
           onItemClick={(item) => handleImageClick(item)}
         />
       </div>
 
       {/* Desktop View */}
-      <div className="hidden md:flex h-screen bg-[#F3F0ED] overflow-x-hidden flex-col --bg-red-200">
-        <div className="rounded-xl overflow-hidden pt-32 mb-5 --bg-red-200 flex items-center justify-center">
+      <section
+        aria-labelledby="arthakya-heading"
+        className="hidden md:flex min-h-screen bg-[#F3F0ED] overflow-x-hidden flex-col pt-24 lg:pt-28 pb-10"
+      >
+        <header className="flex flex-col items-center text-center px-8">
+          <h2 id="arthakya-heading" className="sr-only">Arthakya</h2>
           <Image
             src="/images/art/arth2.svg"
-            alt="artthakya"
+            alt=""
+            aria-hidden="true"
             width={750}
             height={250}
-            className="m-0! object-contain w-full pt-[34px] --bg-red-200 h-[75px] sm:h-[60px] md:h-[80px] lg:h-[90px] xl:h-[110px]"
+            className="object-contain w-full h-[70px] lg:h-[86px] xl:h-[100px]"
           />
-        </div>
-
-        <div className="flex-1 flex items-center h-24!  -bg-green-200 mt-0!" style={{ fontFamily: 'Optima' }}>
-          <div
-            className="work-scroll-container --bg-blue-200"
+          <p
+            className="mt-4 text-base lg:text-lg text-[#1e1e1e]/80 max-w-2xl"
+            style={{ fontFamily: 'Optima' }}
           >
+            {ARTHAKYA_DESCRIPTION}
+          </p>
+          <DelveLink href="/arthakya" label="Arthakya" className="mt-5" />
+        </header>
+
+        <div className="flex-1 flex items-center mt-8 lg:mt-10" style={{ fontFamily: 'Optima' }}>
+          <div className="arthakya-scroll-container h-[clamp(340px,56vh,500px)]">
             <div
               ref={scrollTrackRef}
-              className="work-scroll-track"
+              className="arthakya-scroll-track"
               style={{ animationPlayState: isPaused ? 'paused' : 'running' }}
             >
-              {/* Create multiple copies for true infinite scroll */}
-              {[...workItems, ...workItems, ...workItems, ...workItems].map((item, i) => (
+              {Array.from({ length: copies }, () => workItems).flat().map((item, i) => (
                 <div
                   key={i}
-                  className={`work-card ${item.isGroup ? 'grouped' : ''} ${i % 2 === 0 ? 'card-up' : 'card-down'
-                    }`}
+                  className={`arthakya-card ${i % 2 === 0 ? 'card-up' : 'card-down'}`}
+                  // Repeated copies are visual duplicates: hidden from assistive tech and the
+                  // tab order, but still clickable with the mouse.
+                  aria-hidden={i >= workItems.length ? true : undefined}
                 >
                   <CardContent
                     item={item}
+                    duplicate={i >= workItems.length}
                     onImageClick={handleImageClick}
                     onHover={handleMouseEnter}
                     onLeave={handleMouseLeave}
@@ -539,117 +296,103 @@ export default function Work() {
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* Image Popup Modal */}
       {selectedImage && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+        <div
+          className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+          onClick={closePopup}
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedImage.author || 'Artwork'}
+        >
           <div
-            className="fixed inset-0 bg-blur bg-opacity-80 flex items-center justify-center z-50 p-4"
-            onClick={closePopup}
+            className="relative max-w-4xl max-h-[90vh] overflow-y-auto bg-[#F3F0ED] rounded-lg"
+            onClick={(e) => e.stopPropagation()}
           >
-            <div
-              className="relative max-w-4xl max-h-[90vh] bg-white rounded-lg overflow-hidden"
-              onClick={(e) => e.stopPropagation()}
+            <button
+              onClick={closePopup}
+              autoFocus
+              aria-label="Close"
+              className="absolute top-4 right-4 bg-black/50 text-white rounded-full w-8 h-8 flex items-center justify-center hover:bg-black/70 transition-colors z-10"
             >
-              {/* Close button */}
-              <button
-                onClick={closePopup}
-                className="absolute top-4 right-4 bg-black bg-opacity-50 text-white rounded-full w-8 h-8 flex items-center justify-center hover:bg-opacity-70 transition-all z-10"
-              >
-                ×
-              </button>
+              ×
+            </button>
 
-              {/* Image */}
-              <div className="flex flex-col lg:flex-row bg-[#F3F0ED]">
-                <div className="flex-1 flex items-center justify-center p-4">
-                  {isVideo(selectedImage.currentImage || selectedImage.img) ? (
-                    <video
-                      src={selectedImage.currentImage || selectedImage.img}
-                      className="max-w-full max-h-[70vh] object-contain rounded-md"
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                    />
-                  ) : (
-                    <Image
-                      src={selectedImage.currentImage || selectedImage.img}
-                      alt={selectedImage.title || "Artwork"}
-                      width={600}
-                      height={800}
-                      className="max-w-full max-h-[70vh] object-contain rounded-md"
-                    />
-                  )}
-                </div>
+            <div className="flex flex-col lg:flex-row">
+              <div className="flex-1 flex items-center justify-center p-4">
+                {isVideo(selectedImage.currentImage || selectedImage.img) ? (
+                  <video
+                    src={selectedImage.currentImage || selectedImage.img}
+                    className="max-w-full max-h-[70vh] object-contain rounded-md"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                  />
+                ) : (
+                  <Image
+                    src={selectedImage.currentImage || selectedImage.img}
+                    alt={`${selectedImage.author || ''}${selectedImage.title ? `, ${selectedImage.title}` : ''}` || 'Artwork'}
+                    width={600}
+                    height={800}
+                    sizes="(max-width: 1024px) 90vw, 600px"
+                    className="max-w-full w-auto h-auto max-h-[70vh] object-contain rounded-md"
+                  />
+                )}
+              </div>
 
-                {/* Info Panel */}
-                <div className="lg:w-80 p-6" style={{ fontFamily: 'Optima' }}>
-                  {selectedImage.author && (
-                    <div className="text-xl font-bold text-gray-800 mb-3">{selectedImage.author}</div>
-                  )}
-                  {selectedImage.title && selectedImage.title.toLowerCase() !== 'untitled' && (
-                    <div className="text-lg text-gray-700 mb-2">
-                      <span className="font-semibold">Title:</span> {selectedImage.title}
-                    </div>
-                  )}
-                  {(selectedImage.medium || selectedImage.material) && (
-                    <div className="text-base text-gray-600 mb-2 leading-relaxed">
-                      <span className="font-semibold">Material:</span> {selectedImage.medium || selectedImage.material}
-                    </div>
-                  )}
-                  {selectedImage.size && (
-                    <div className="text-base text-gray-600 mb-2">
-                      <span className="font-semibold">Size:</span> {selectedImage.size}
-                    </div>
-                  )}
+              <div className="lg:w-80 p-6" style={{ fontFamily: 'Optima' }}>
+                {selectedImage.author && (
+                  <div className="text-xl font-bold text-gray-800 mb-3">{selectedImage.author}</div>
+                )}
+                {selectedImage.title && selectedImage.title.toLowerCase() !== 'untitled' && (
+                  <div className="text-lg text-gray-700 mb-2">
+                    <span className="font-semibold">Title:</span> {selectedImage.title}
+                  </div>
+                )}
+                {(selectedImage.medium || selectedImage.material) && (
+                  <div className="text-base text-gray-600 mb-2 leading-relaxed">
+                    <span className="font-semibold">Material:</span> {selectedImage.medium || selectedImage.material}
+                  </div>
+                )}
+                {selectedImage.size && (
+                  <div className="text-base text-gray-600 mb-2">
+                    <span className="font-semibold">Size:</span> {selectedImage.size}
+                  </div>
+                )}
+                {selectedImage.year && (
+                  <div className="text-base text-gray-600 mb-2">
+                    <span className="font-semibold">Year:</span> {selectedImage.year}
+                  </div>
+                )}
+                {selectedImage.catalogueId && (
+                  <ViewWorkLink catalogueId={selectedImage.catalogueId} title={selectedImage.title} />
+                )}
 
-                  {/* For grouped images, show navigation */}
-                  {selectedImage.isGroup && (
-                    <div className="mt-6 pt-4 border-t border-gray-300">
-                      <div className="text-sm text-gray-600 mb-3">
-                        Image {(selectedImage.imageIndex || 0) + 1} of {selectedImage.images.length}
-                      </div>
-                      <div className="flex gap-2">
-                        {selectedImage.images.map((imgSrc, index) => {
-                          const isThumbVideo = isVideo(imgSrc);
-                          return (
-                            <button
-                              key={index}
-                              onClick={() => setSelectedImage({
-                                ...selectedImage,
-                                currentImage: imgSrc,
-                                imageIndex: index
-                              })}
-                              className={`relative overflow-hidden rounded border-2 transition-all ${index === selectedImage.imageIndex
-                                ? 'border-blue-500 ring-2 ring-blue-200'
-                                : 'border-gray-300 hover:border-gray-400'
-                                }`}
-                            >
-                              {isThumbVideo ? (
-                                <video
-                                  src={imgSrc}
-                                  className="object-cover w-[60px] h-[80px]"
-                                  muted
-                                  loop
-                                  playsInline
-                                />
-                              ) : (
-                                <Image
-                                  src={imgSrc}
-                                  alt={`${selectedImage.title} ${index + 1}`}
-                                  width={60}
-                                  height={80}
-                                  className="object-cover"
-                                />
-                              )}
-                            </button>
-                          )
-                        })}
-                      </div>
+                {selectedImage.isGroup && (
+                  <div className="mt-6 pt-4 border-t border-gray-300">
+                    <div className="text-sm text-gray-600 mb-3">
+                      Image {(selectedImage.imageIndex || 0) + 1} of {selectedImage.images.length}
                     </div>
-                  )}
-                </div>
+                    <div className="flex gap-2">
+                      {selectedImage.images.map((imgSrc, index) => (
+                        <button
+                          key={index}
+                          onClick={() => setSelectedImage({ ...selectedImage, currentImage: imgSrc, imageIndex: index })}
+                          aria-label={`Image ${index + 1}`}
+                          className={`relative overflow-hidden rounded border-2 transition-all ${index === selectedImage.imageIndex
+                            ? 'border-[#3c597B]'
+                            : 'border-gray-300 hover:border-gray-400'
+                            }`}
+                        >
+                          <Image src={imgSrc} alt="" width={60} height={80} className="object-cover" />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>

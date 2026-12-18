@@ -80,20 +80,18 @@ const Navbar = () => {
             aria-expanded={menuOpen}
             className="menu-trigger group relative flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 m-1 sm:m-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3c597B] rounded-full"
           >
-            {menuOpen ? (
-              // Close state: a simple cross
-              <span className="relative block w-6 h-6" aria-hidden="true">
-                <span className="absolute left-0 top-1/2 w-6 h-[2px] -translate-y-1/2 rotate-45 bg-[#3c597B] rounded-full" />
-                <span className="absolute left-0 top-1/2 w-6 h-[2px] -translate-y-1/2 -rotate-45 bg-[#3c597B] rounded-full" />
-              </span>
-            ) : (
-              // Closed state: a single dot with a continuous ripple
-              <span className="relative flex items-center justify-center w-6 h-6" aria-hidden="true">
-                <span className="menu-ripple absolute inset-0 rounded-full border border-[#3c597B]" />
-                <span className="menu-ripple menu-ripple-delay absolute inset-0 rounded-full border border-[#3c597B]" />
-                <span className="relative block w-3 h-3 rounded-full bg-[#3c597B] transition-transform duration-300 group-hover:scale-125" />
-              </span>
-            )}
+            {/* Three short elongated bars (hamburger); they fold into a cross when open. No ripple. */}
+            <span className="relative block w-[18px] h-[18px]" aria-hidden="true">
+              <span
+                className={`absolute left-0 w-[18px] h-[3px] rounded-full bg-gray-600 transition-all duration-300 ${menuOpen ? 'top-[7.5px] rotate-45' : 'top-[2px]'}`}
+              />
+              <span
+                className={`absolute left-0 top-[7.5px] w-[18px] h-[3px] rounded-full bg-gray-600 transition-opacity duration-200 ${menuOpen ? 'opacity-0' : 'opacity-100'}`}
+              />
+              <span
+                className={`absolute left-0 w-[18px] h-[3px] rounded-full bg-gray-600 transition-all duration-300 ${menuOpen ? 'top-[7.5px] -rotate-45' : 'top-[13px]'}`}
+              />
+            </span>
           </button>
         </div>
       </nav>
@@ -163,11 +161,32 @@ const Navbar = () => {
                   Our Essence
                 </a>
                 <a
+                  href="/arthakya"
+                  onClick={(e) => handleNavigation(e, '/arthakya', 'Arthakya')}
+                  className="hover:text-gray-600 transition-colors"
+                >
+                  Arthakya
+                </a>
+                <a
+                  href="/navankalpa"
+                  onClick={(e) => handleNavigation(e, '/navankalpa', 'Navankalpa')}
+                  className="hover:text-gray-600 transition-colors"
+                >
+                  Navankalpa
+                </a>
+                <a
                   href="/insights"
                   onClick={(e) => handleNavigation(e, '/insights', 'Insights')}
                   className="hover:text-gray-600 transition-colors"
                 >
                   Insights
+                </a>
+                <a
+                  href="/journal"
+                  onClick={(e) => handleNavigation(e, '/journal', 'Journal')}
+                  className="hover:text-gray-600 transition-colors"
+                >
+                  Journal
                 </a>
                 <a
                   href="/media"

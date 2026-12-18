@@ -145,3 +145,29 @@ Independent review before the Vercel preview. Fixed: empty newsletter heading in
 until `NEXT_PUBLIC_MAILCHIMP_ACTION` is set), footer bottom bar wrapping at 768 px, Terms page email now reads from
 `lib/contact.js`, testimonial 21 stays up 20 s (others 4 s). Known and left: the menu dot is low-contrast on the dark
 program pages; testimonial 21 still changes the section height.
+
+## Round 2 decisions (Satvik, 19 Dec 2026)
+
+Satvik answered every open approval question so round 2 can be built in one go.
+
+- **Point 10 overridden:** no ripple anywhere. The menu trigger is three short elongated bars (hamburger) that fold into a cross. Do not "fix" this back to the client's single-dot wording.
+- **Privacy policy (5):** general policy written by us (DPDP Act 2023 / IT Act 2000 basis). Histare's legal adviser should review before it goes live.
+- **Contact email:** `info@histare.net` (histare.in has no MX record, so info@histare.in bounced). Phone +91-11-40158326 matches Akhil's signature.
+- **Missing copy (8, 18, 20, 29, 30, 39):** we draft it from existing site copy and Histare's May 2026 "Histare Website.xlsx" plan; every drafted line is listed below for Histare to correct.
+- **Missing photos (9, 32, 37):** stand-ins. Initials monograms for testimonial people, existing site images on the History timeline, CSS velvet texture for concept notes, current logo files kept.
+- **Testimonial #21:** trimmed to a short excerpt in his own words; same 4 s timing as the rest.
+- **Catalogue split (25-31):** the 73-work catalogue is split: 2D works (painting, paper, prints, mixed media, digital, photography) join Arthakya; the 12 sculptures join Navankalpa. One work per screen; Arthakya image-left/details-right, Navankalpa large image or video on top with details beneath.
+- **RangaVistra (21):** four tall colour panels (2x2 on phones), logo, name, one-liner, "Delve Deeper".
+- **Program pages (6-8, 22-24):** logo lock-up placed higher, then full-screen photo gallery, then concept note on velvet, then Chronicles open with editions, then "Delve Deeper" / more programs.
+- **Chronicles editions (24):** numbered by date: earliest event = Edition 1.
+- **In the Spotlight (41):** one article per screen, publication logo left, headline/date/summary right.
+- **Partners (44):** headline row (larger, static): Forbes, Mercedes-Benz, INTACH, IGNCA, The Economic Times, Sotheby's, Artsy; everyone else in a smaller marquee below.
+- **Blog (45):** build a simple `/journal` now (posts as files in the code) with one sample post.
+- **Newsletter (14):** form built, hidden until a Mailchimp form URL is set in Vercel.
+- **Homepage selections (16-17):** we pick the featured Arthakya works and the 5 dossier highlight images, in one editable list.
+- **Visuals (19, 33-35):** clean line diagrams in the site's navy and cream.
+- **Deploy:** when built and checked, push `dev` and redeploy histare-dev.vercel.app. histare.net is not touched.
+
+### Note to send Histare (when Satvik approves an email)
+- The newsletter sign-up needs a Mailchimp account (or a similar service); beyond the free tier this is a paid service on Histare's side.
+- The Journal is set up so a developer adds posts. For Histare's team to publish posts themselves, a CMS has to be set up, which takes time and may need a paid plan.

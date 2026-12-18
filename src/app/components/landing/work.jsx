@@ -3,6 +3,8 @@ import React, { useState, useRef } from "react";
 import Image from "next/image";
 import MobileStoryView from "./mobile-story-view";
 import { useTransition } from "../../context/TransitionContext";
+import DelveLink from "./delve-link";
+import { NAVANKALPA_DESCRIPTION } from "../../lib/homepage";
 
 const workItems = [
   {
@@ -310,7 +312,7 @@ export default function Work() {
   return (
     <>
       <style jsx>{`
-        @keyframes scroll {
+        @keyframes navankalpa-scroll {
           0% {
             transform: translateX(0);
           }
@@ -322,7 +324,7 @@ export default function Work() {
         .work-scroll-container {
           overflow: hidden;
           width: 100vw;
-          height: 100%;
+          height: clamp(480px, 62vh, 600px);
           position: relative;
           margin-left: calc(-50vw + 50%);
         }
@@ -331,8 +333,13 @@ export default function Work() {
           display: flex;
           width: fit-content;
           align-items: flex-start;
-          height: 85%;
-          animation: scroll 100s linear infinite;
+          height: 100%;
+          animation: navankalpa-scroll 100s linear infinite;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .work-scroll-track { animation: none; }
+          .work-scroll-container { overflow-x: auto; }
         }
 
         @media (max-width: 768px) {
@@ -387,26 +394,36 @@ export default function Work() {
         <MobileStoryView
           items={workItems}
           sectionLogoSrc="/images/art/nav.svg"
+          sectionLogoAlt="Navankalpa"
+          description={NAVANKALPA_DESCRIPTION}
+          ctaHref="/navankalpa"
+          ctaLabel="Navankalpa"
           nextSectionId="partnership-section"
           onItemClick={(item) => handleImageClick(item)}
         />
       </div>
 
       {/* Desktop View */}
-      <div className="hidden md:flex h-screen bg-[#F3F0ED] overflow-x-hidden flex-col --bg-red-200">
-        <div className="rounded-xl overflow-hidden pt-5 md:pt-5 pt-32 mb-5 --bg-red-200 flex items-center justify-center">
+      <div className="hidden md:flex min-h-screen bg-[#F3F0ED] overflow-x-hidden flex-col pt-24 lg:pt-28 pb-8">
+        <header className="flex flex-col items-center text-center px-8 mb-6">
+          <h2 className="sr-only">Navankalpa</h2>
           <Image
             src="/images/art/nav.svg"
-            alt="navankalpa"
+            alt=""
+            aria-hidden="true"
             width={800}
             height={250}
-            className="!m-0 object-contain w-full pt-[34px] --bg-red-200 h-[75px] sm:h-[60px] md:h-[80px] lg:h-[90px] xl:h-[110px]"
+            className="!m-0 object-contain w-full h-[70px] lg:h-[86px] xl:h-[100px]"
           />
-        </div>
+          <p className="mt-4 text-base lg:text-lg text-[#1e1e1e]/80 max-w-2xl" style={{ fontFamily: 'Optima' }}>
+            {NAVANKALPA_DESCRIPTION}
+          </p>
+          <DelveLink href="/navankalpa" label="Navankalpa" className="mt-5" />
+        </header>
 
-        <div className="flex-1 flex items-center !h-24  -bg-green-200 !mt-0" style={{ fontFamily: 'Optima' }}>
+        <div className="flex-1 flex items-center" style={{ fontFamily: 'Optima' }}>
           <div
-            className="work-scroll-container --bg-blue-200"
+            className="work-scroll-container"
           >
             <div
               ref={scrollTrackRef}

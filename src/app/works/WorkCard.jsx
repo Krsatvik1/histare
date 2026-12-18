@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { useTransition } from '../context/TransitionContext';
+import { displayImages } from './data/collections';
 
 // Shared artwork card used by the PLP grid and the detail "You may also like" row.
 // Artwork fills the cream tile (object-cover), matching Figma's filled-card treatment.
@@ -10,7 +11,8 @@ import { useTransition } from '../context/TransitionContext';
 export default function WorkCard({ work }) {
   const { navigate } = useTransition();
   const [imgError, setImgError] = useState(false);
-  const showImage = work.hasImage && work.image && !imgError;
+  const cover = displayImages(work)[0];
+  const showImage = Boolean(cover) && !imgError;
 
   return (
     <a
@@ -25,13 +27,13 @@ export default function WorkCard({ work }) {
       <div className="relative w-full aspect-[4/5] overflow-hidden bg-[rgba(255,253,251,0.5)]">
         {showImage ? (
           <Image
-            src={work.image}
+            src={cover}
             alt={work.title}
             fill
             quality={60}
             sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
             onError={() => setImgError(true)}
-            className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+            className="object-cover object-center motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
           />
         ) : (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-[#3c597B]">

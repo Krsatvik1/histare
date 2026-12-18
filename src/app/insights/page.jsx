@@ -4,7 +4,8 @@ import React from 'react';
 import Footer from '../components/footerblank';
 
 // Each report opens in a new tab. `note` is the short "what this is about"
-// line shown under the cover. TODO(Histare): supply a note for each report.
+// line shown under the cover (point 39). All notes are drafts inferred from
+// each PDF's opening pages; Histare to confirm.
 
 const reports = [
   {
@@ -12,6 +13,10 @@ const reports = [
     title: 'A Reflection',
     type: 'Impact Report',
     img: "/images/insights/Reflection_TEP_Histare.jpg",
+    w: 553,
+    h: 412,
+    // DRAFT copy — Histare to confirm
+    note: 'A look back at The Erbe Project, our September 2024 exhibition of Indian crafts in New Delhi: who came, how it was received and where it leads next.',
     pdf: "/pdf/Reflection_TEP_Histare.pdf",
     pdf_title: "Reflection_TEP_Histare.pdf"
   },
@@ -20,6 +25,10 @@ const reports = [
     title: 'The Art Gestalt',
     type: 'Craft practices Report',
     img: "/images/insights/The-Art-GestaltCraftPractiseReport_Histare.jpg",
+    w: 553,
+    h: 415,
+    // DRAFT copy — Histare to confirm
+    note: 'A craft-practice report, made with the Indian Institute of Art and Design, documenting Khakhan, the batik of Kachchh: its community, motifs and printing process.',
     pdf: "/pdf/The Art GestaltCraftPractiseReport_Histare.pdf",
     pdf_title: "The Art GestaltCraftPractiseReport_Histare.pdf"
   },
@@ -28,6 +37,10 @@ const reports = [
     title: 'Arthakya',
     type: 'Case Study',
     img: "/images/insights/Collection-Building-Case-study.jpg",
+    w: 500,
+    h: 355,
+    // DRAFT copy — Histare to confirm
+    note: 'How we helped a private collector manage and build a collection, from documentation and authentication to valuation, insurance and sales.',
     pdf: "/pdf/Collection Building Case study.pdf",
   },
   {
@@ -35,6 +48,10 @@ const reports = [
     title: 'The Vitrine',
     type: 'Case Study',
     img: "/images/insights/The-Vitrine-case-study.jpg",
+    w: 500,
+    h: 354,
+    // DRAFT copy — Histare to confirm
+    note: 'How we created a contemporary art programme for Mercedes-Benz patrons, pairing an abstract art display with live music.',
     pdf: "/pdf/The Vitrine case study.pdf",
   },
   {
@@ -42,6 +59,10 @@ const reports = [
     title: 'Art Gestalt',
     type: 'Market Research Report',
     img: "/images/insights/MRR---Art-Gestalt.jpg",
+    w: 553,
+    h: 553,
+    // DRAFT copy — Histare to confirm
+    note: 'Our market research on the Indian and global art markets, from dealers and auctions to modern and contemporary art, with insights from our own programmes.',
     pdf: "/pdf/MRR - Art Gestalt.pdf",
   },
   {
@@ -49,6 +70,10 @@ const reports = [
     title: 'How Sustainability Has Shaped Up In Traditional Culture',
     type: 'Exploratory Report',
     img: "/images/insights/How-Sustainability-Has-Shaped-Up-in-Traditional-Culture.jpg",
+    w: 500,
+    h: 498,
+    // DRAFT copy — Histare to confirm
+    note: 'An exploration of how sustainable thinking has long been woven into India\'s traditional cultural practices.',
     pdf: "/pdf/How Sustainability Has Shaped Up in Traditional Culture.pdf",
   },
   {
@@ -56,6 +81,10 @@ const reports = [
     title: 'Digital Paintings',
     type: 'Exploratory Report',
     img: "/images/insights/Digital-Paintings-.jpg",
+    w: 500,
+    h: 177,
+    // DRAFT copy — Histare to confirm
+    note: 'A study of digital painting and the part it may play in the future of art.',
     pdf: "/pdf/Digital Paintings .pdf",
   },
   {
@@ -63,6 +92,10 @@ const reports = [
     title: 'Abstract Expressionism',
     type: 'Exploratory Report',
     img: "/images/insights/Abstract-Expressionism.jpg",
+    w: 500,
+    h: 501,
+    // DRAFT copy — Histare to confirm
+    note: 'A study of Abstract Expressionism, the post-war movement that opened a new chapter in modern art.',
     pdf: "/pdf/Abstract Expressionism.pdf",
   },
   {
@@ -70,6 +103,10 @@ const reports = [
     title: 'Cubism',
     type: 'Exploratory Report',
     img: "/images/insights/Cubism.jpg",
+    w: 500,
+    h: 500,
+    // DRAFT copy — Histare to confirm
+    note: 'A study of Cubism, the turning point of modern art.',
     pdf: "/pdf/Cubism.pdf",
   },
   {
@@ -77,6 +114,10 @@ const reports = [
     title: 'Market Research Report',
     type: 'Market Research Report',
     img: "/images/insights/MARKET-RESEARCH-REPORT.jpg",
+    w: 553,
+    h: 788,
+    // DRAFT copy — Histare to confirm
+    note: 'A market study of Indian arts and crafts, with an overview of the handloom and handicraft sectors and what drives their growth.',
     pdf: "/pdf/MARKET RESEARCH REPORT_4 SEPT.pdf",
   },
   {
@@ -84,6 +125,10 @@ const reports = [
     title: 'Building 42 Years of Habitat for Humanity India',
     type: 'Coffee Table Book',
     img: "/images/insights/Habitat-CTB.jpg",
+    w: 500,
+    h: 281,
+    // DRAFT copy — Histare to confirm
+    note: 'A coffee table book celebrating 42 years of Habitat for Humanity India and the homes, families and communities it has helped build.',
     pdf: "/pdf/Habitat CTB.pdf",
   },
   {
@@ -91,6 +136,10 @@ const reports = [
     title: 'Post Auction - Habitat for Humanity',
     type: 'Impact Report',
     img: "/images/insights/Post-Auction_Habitat-for-Humanity.jpg",
+    w: 553,
+    h: 354,
+    // DRAFT copy — Histare to confirm
+    note: 'An impact analysis of Art for Shelter, the benefit exhibition and auction we held for Habitat for Humanity India.',
     pdf: "/pdf/Post Auction_Habitat for Humanity.pdf",
   },
 ];
@@ -135,8 +184,11 @@ export default function Insights() {
                 <img
                   src={report.img}
                   alt={`Cover of ${report.title}`}
+                  width={report.w}
+                  height={report.h}
                   loading="lazy"
-                  className="w-full h-auto max-h-[80vh] object-contain object-left transition-opacity duration-300 group-hover:opacity-85"
+                  decoding="async"
+                  className="w-full h-auto max-h-[80vh] object-contain object-left transition-opacity duration-300 motion-reduce:transition-none group-hover:opacity-85"
                 />
                 <p className="mt-5 text-xs uppercase tracking-[0.2em] text-gray-500" style={{ fontFamily: 'Optima' }}>
                   {report.type}
@@ -158,7 +210,7 @@ export default function Insights() {
           {/* Section 4: Footer - No padding, full width */}
           <section className="snap-start">
             <Footer
-              prevPage={{ label: "Our Essence", href: "/essence" }}
+              prevPage={{ label: "Journal", href: "/journal" }}
               nextPage={{ label: "In the Spotlight", href: "/media" }}
             />
           </section>

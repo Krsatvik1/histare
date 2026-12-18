@@ -2,7 +2,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { ChevronRight } from 'lucide-react';
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import DelveLink from './delve-link';
 
 const isVideo = (src) => {
     if (!src) return false;
@@ -10,7 +11,18 @@ const isVideo = (src) => {
     return ext === 'mp4' || ext === 'webm';
 };
 
-export default function MobileStoryView({ items, sectionLogoSrc, nextSectionId, onItemClick, onViewAll }) {
+export default function MobileStoryView({
+    items,
+    sectionLogoSrc,
+    sectionLogoAlt = '',
+    description,
+    ctaHref,
+    ctaLabel,
+    nextSectionId,
+    onItemClick,
+    onViewAll,
+}) {
+    const reduceMotion = useReducedMotion();
     // Flatten items to handle grouped images as individual slides
     const flatItems = React.useMemo(() => {
         const flat = [];
@@ -43,9 +55,10 @@ export default function MobileStoryView({ items, sectionLogoSrc, nextSectionId, 
     const DURATION = 5000; // 5 seconds per slide
     const UPDATE_INTERVAL = 20; // Update every 20ms
 
+    const offset = reduceMotion ? 0 : 1000;
     const variants = {
         enter: (direction) => ({
-            x: direction > 0 ? 1000 : -1000,
+            x: direction > 0 ? offset : -offset,
             opacity: 0
         }),
         center: {
@@ -55,7 +68,7 @@ export default function MobileStoryView({ items, sectionLogoSrc, nextSectionId, 
         },
         exit: (direction) => ({
             zIndex: 0,
-            x: direction < 0 ? 1000 : -1000,
+            x: direction < 0 ? offset : -offset,
             opacity: 0
         })
     };
@@ -137,19 +150,31 @@ export default function MobileStoryView({ items, sectionLogoSrc, nextSectionId, 
             onTouchEnd={onTouchEnd}
         >
             {/* Header & Progress */}
-            <div className="w-full flex flex-col gap-4 mb-4 shrink-0">
+            <div className="w-full flex flex-col gap-3 mb-3 shrink-0 pt-[4.5rem]">
                 {/* Logo */}
-                <div className="flex justify-center items-center h-[60px]">
+                <div className="flex justify-center items-center h-[52px]">
                     {sectionLogoSrc && (
                         <Image
                             src={sectionLogoSrc}
-                            alt="Section Logo"
+                            alt={sectionLogoAlt}
                             width={200}
                             height={60}
-                            className="object-contain h-full"
+                            className="object-contain h-full w-auto"
                         />
                     )}
                 </div>
+
+                {/* One-line description + Delve Deeper */}
+                {(description || ctaHref) && (
+                    <div className="flex flex-col items-center gap-2.5 text-center px-2" style={{ fontFamily: 'Optima' }}>
+                        {description && (
+                            <p className="text-[13px] leading-snug text-[#1e1e1e]/80">{description}</p>
+                        )}
+                        {ctaHref && (
+                            <DelveLink href={ctaHref} label={ctaLabel || 'Delve Deeper'} className="!px-4 !py-1.5 !text-[13px]" />
+                        )}
+                    </div>
+                )}
 
                 {/* View All Works CTA */}
                 {onViewAll && (
@@ -196,8 +221,8 @@ export default function MobileStoryView({ items, sectionLogoSrc, nextSectionId, 
                         }}
                         className="absolute inset-0 flex flex-col w-full h-full"
                     >
-                        {/* Image Card */}
-                        <div className="w-full flex justify-center items-center bg-gray-100/50 rounded-xl overflow-hidden mb-4 relative shrink-0" style={{ height: '50dvh' }}>
+                        {/* Image Card: takes whatever height is left, so the details never clip */}
+                        <div className="w-full flex-1 min-h-[120px] flex justify-center items-center bg-gray-100/50 rounded-xl overflow-hidden mb-3 relative">
                             {isCurrentVideo ? (
                                 <video
                                     src={currentItem.img}
@@ -212,14 +237,14 @@ export default function MobileStoryView({ items, sectionLogoSrc, nextSectionId, 
                                     src={currentItem.img}
                                     alt={currentItem.title || "Artwork"}
                                     fill
+                                    sizes="100vw"
                                     className="object-contain"
-                                    priority
                                 />
                             )}
                         </div>
 
                         {/* Details Section */}
-                        <div className="flex-1 flex flex-col justify-between" style={{ fontFamily: 'Optima' }}>
+                        <div className="shrink-0 flex flex-col justify-between" style={{ fontFamily: 'Optima' }}>
                             <div className="text-black text-center">
                                 {currentItem.title && currentItem.title.toLowerCase() !== 'untitled' && (
                                     <div className="text-lg font-semibold mb-1">{currentItem.title}</div>
@@ -243,7 +268,7 @@ export default function MobileStoryView({ items, sectionLogoSrc, nextSectionId, 
                                     e.stopPropagation();
                                     if (onItemClick) onItemClick(currentItem);
                                 }}
-                                className="w-full bg-gray-200 text-black py-4 rounded-lg font-semibold text-lg mt-4 hover:bg-gray-300 transition-colors shrink-0"
+                                className="w-full bg-gray-200 text-black py-3 rounded-lg font-semibold text-lg mt-3 hover:bg-gray-300 transition-colors shrink-0"
                             >
                                 {currentItem.author || "View Details"}
                             </button>

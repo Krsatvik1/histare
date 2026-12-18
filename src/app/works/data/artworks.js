@@ -16,10 +16,10 @@ const artworks = [
     "imageIncluded": true,
     "slug": "1_ophelia-and-amrita-millais-and-amrita-shergill",
     "mediumCategory": "Digital",
-    "image": "/images/art/hires/01.png",
+    "image": "/images/art/hires/01.webp",
     "images": [
-      "/images/art/hires/01.png",
-      "/images/art/hires/1.png"
+      "/images/art/hires/01.webp",
+      "/images/art/hires/1.webp"
     ],
     "hasImage": true,
     "isHiRes": true,
@@ -59,9 +59,9 @@ const artworks = [
     "imageIncluded": true,
     "slug": "3_its-not-broken",
     "mediumCategory": "Sculpture",
-    "image": "/images/art/hires/3.png",
+    "image": "/images/art/hires/3.webp",
     "images": [
-      "/images/art/hires/3.png"
+      "/images/art/hires/3.webp"
     ],
     "hasImage": true,
     "isHiRes": true,
@@ -80,9 +80,9 @@ const artworks = [
     "imageIncluded": true,
     "slug": "4_life-on-the-flame",
     "mediumCategory": "Sculpture",
-    "image": "/images/art/hires/4.png",
+    "image": "/images/art/hires/4.webp",
     "images": [
-      "/images/art/hires/4.png"
+      "/images/art/hires/4.webp"
     ],
     "hasImage": true,
     "isHiRes": true,
@@ -101,9 +101,9 @@ const artworks = [
     "imageIncluded": true,
     "slug": "5_powerful-onion",
     "mediumCategory": "Sculpture",
-    "image": "/images/art/hires/5.png",
+    "image": "/images/art/hires/5.webp",
     "images": [
-      "/images/art/hires/5.png"
+      "/images/art/hires/5.webp"
     ],
     "hasImage": true,
     "isHiRes": true,
@@ -143,9 +143,9 @@ const artworks = [
     "imageIncluded": true,
     "slug": "7_untitled",
     "mediumCategory": "Painting",
-    "image": "/images/art/hires/7.png",
+    "image": "/images/art/hires/7.webp",
     "images": [
-      "/images/art/hires/7.png"
+      "/images/art/hires/7.webp"
     ],
     "hasImage": true,
     "isHiRes": true,
@@ -164,9 +164,9 @@ const artworks = [
     "imageIncluded": true,
     "slug": "8_untitled",
     "mediumCategory": "Works on Paper",
-    "image": "/images/art/hires/8.png",
+    "image": "/images/art/hires/8.webp",
     "images": [
-      "/images/art/hires/8.png"
+      "/images/art/hires/8.webp"
     ],
     "hasImage": true,
     "isHiRes": true,
@@ -248,10 +248,10 @@ const artworks = [
     "imageIncluded": true,
     "slug": "12_flow-of-inner-spirit",
     "mediumCategory": "Mixed Media",
-    "image": "/images/art/hires/12A.png",
+    "image": "/images/art/hires/12A.webp",
     "images": [
-      "/images/art/hires/12A.png",
-      "/images/art/hires/12B.png"
+      "/images/art/hires/12A.webp",
+      "/images/art/hires/12B.webp"
     ],
     "hasImage": true,
     "isHiRes": true,
@@ -270,13 +270,13 @@ const artworks = [
     "imageIncluded": true,
     "slug": "13_impression-i-ii-iii-iv-v",
     "mediumCategory": "Mixed Media",
-    "image": "/images/art/hires/13A.png",
+    "image": "/images/art/hires/13A.webp",
     "images": [
-      "/images/art/hires/13A.png",
-      "/images/art/hires/13B.png",
-      "/images/art/hires/13C.png",
-      "/images/art/hires/13D.png",
-      "/images/art/hires/13E.png"
+      "/images/art/hires/13A.webp",
+      "/images/art/hires/13B.webp",
+      "/images/art/hires/13C.webp",
+      "/images/art/hires/13D.webp",
+      "/images/art/hires/13E.webp"
     ],
     "hasImage": true,
     "isHiRes": true,
@@ -337,12 +337,12 @@ const artworks = [
     "imageIncluded": true,
     "slug": "16_a-rhythm-of-mask",
     "mediumCategory": "Painting",
-    "image": "/images/art/hires/16A.png",
+    "image": "/images/art/hires/16A.webp",
     "images": [
-      "/images/art/hires/16A.png",
-      "/images/art/hires/16B.png",
-      "/images/art/hires/16C.png",
-      "/images/art/hires/16D.png"
+      "/images/art/hires/16A.webp",
+      "/images/art/hires/16B.webp",
+      "/images/art/hires/16C.webp",
+      "/images/art/hires/16D.webp"
     ],
     "hasImage": true,
     "isHiRes": true,
@@ -361,9 +361,9 @@ const artworks = [
     "imageIncluded": true,
     "slug": "17_energy",
     "mediumCategory": "Painting",
-    "image": "/images/art/hires/17.png",
+    "image": "/images/art/hires/17.webp",
     "images": [
-      "/images/art/hires/17.png"
+      "/images/art/hires/17.webp"
     ],
     "hasImage": true,
     "isHiRes": true,
@@ -382,10 +382,10 @@ const artworks = [
     "imageIncluded": true,
     "slug": "18_silent-network",
     "mediumCategory": "Sculpture",
-    "image": "/images/art/hires/18.png",
+    "image": "/images/art/hires/18.webp",
     "images": [
-      "/images/art/hires/18.png",
-      "/images/art/hires/18A.png"
+      "/images/art/hires/18.webp",
+      "/images/art/hires/18A.webp"
     ],
     "hasImage": true,
     "isHiRes": true,
@@ -425,9 +425,9 @@ const artworks = [
     "imageIncluded": true,
     "slug": "20_sankat-mochan-ii",
     "mediumCategory": "Photography",
-    "image": "/images/art/hires/20.png",
+    "image": "/images/art/hires/20.webp",
     "images": [
-      "/images/art/hires/20.png"
+      "/images/art/hires/20.webp"
     ],
     "hasImage": true,
     "isHiRes": true,
@@ -467,11 +467,11 @@ const artworks = [
     "imageIncluded": true,
     "slug": "22_horizon-i-horizon-ii-horizon-iii",
     "mediumCategory": "Printmaking",
-    "image": "/images/art/hires/22A.png",
+    "image": "/images/art/hires/22A.webp",
     "images": [
-      "/images/art/hires/22A.png",
-      "/images/art/hires/22B.png",
-      "/images/art/hires/22C.png"
+      "/images/art/hires/22A.webp",
+      "/images/art/hires/22B.webp",
+      "/images/art/hires/22C.webp"
     ],
     "hasImage": true,
     "isHiRes": true,
@@ -490,9 +490,9 @@ const artworks = [
     "imageIncluded": true,
     "slug": "23_55",
     "mediumCategory": "Mixed Media",
-    "image": "/images/art/hires/23.jpg",
+    "image": "/images/art/hires/23.webp",
     "images": [
-      "/images/art/hires/23.jpg"
+      "/images/art/hires/23.webp"
     ],
     "hasImage": true,
     "isHiRes": true,
@@ -511,9 +511,9 @@ const artworks = [
     "imageIncluded": true,
     "slug": "24_amma",
     "mediumCategory": "Printmaking",
-    "image": "/images/art/hires/24.jpg",
+    "image": "/images/art/hires/24.webp",
     "images": [
-      "/images/art/hires/24.jpg"
+      "/images/art/hires/24.webp"
     ],
     "hasImage": true,
     "isHiRes": true,
@@ -553,9 +553,9 @@ const artworks = [
     "imageIncluded": true,
     "slug": "26_listen-to-your-conscience",
     "mediumCategory": "Mixed Media",
-    "image": "/images/art/hires/26.jpg",
+    "image": "/images/art/hires/26.webp",
     "images": [
-      "/images/art/hires/26.jpg"
+      "/images/art/hires/26.webp"
     ],
     "hasImage": true,
     "isHiRes": true,
@@ -574,9 +574,9 @@ const artworks = [
     "imageIncluded": true,
     "slug": "27_power-of-kali",
     "mediumCategory": "Mixed Media",
-    "image": "/images/art/hires/27.jpg",
+    "image": "/images/art/hires/27.webp",
     "images": [
-      "/images/art/hires/27.jpg"
+      "/images/art/hires/27.webp"
     ],
     "hasImage": true,
     "isHiRes": true,
@@ -595,9 +595,9 @@ const artworks = [
     "imageIncluded": true,
     "slug": "28_riverbank",
     "mediumCategory": "Printmaking",
-    "image": "/images/art/hires/28.jpg",
+    "image": "/images/art/hires/28.webp",
     "images": [
-      "/images/art/hires/28.jpg"
+      "/images/art/hires/28.webp"
     ],
     "hasImage": true,
     "isHiRes": true,
@@ -637,9 +637,9 @@ const artworks = [
     "imageIncluded": true,
     "slug": "30_stain-stories",
     "mediumCategory": "Mixed Media",
-    "image": "/images/art/hires/30.jpg",
+    "image": "/images/art/hires/30.webp",
     "images": [
-      "/images/art/hires/30.jpg"
+      "/images/art/hires/30.webp"
     ],
     "hasImage": true,
     "isHiRes": true,
@@ -721,9 +721,9 @@ const artworks = [
     "imageIncluded": true,
     "slug": "34_with-in",
     "mediumCategory": "Printmaking",
-    "image": "/images/art/hires/34.png",
+    "image": "/images/art/hires/34.webp",
     "images": [
-      "/images/art/hires/34.png"
+      "/images/art/hires/34.webp"
     ],
     "hasImage": true,
     "isHiRes": true,
@@ -952,9 +952,9 @@ const artworks = [
     "imageIncluded": true,
     "slug": "45_a-bond-in-a-boundary",
     "mediumCategory": "Painting",
-    "image": "/images/art/hires/45.png",
+    "image": "/images/art/hires/45.webp",
     "images": [
-      "/images/art/hires/45.png"
+      "/images/art/hires/45.webp"
     ],
     "hasImage": true,
     "isHiRes": true,
@@ -973,9 +973,9 @@ const artworks = [
     "imageIncluded": true,
     "slug": "46_energy",
     "mediumCategory": "Painting",
-    "image": "/images/art/hires/46.png",
+    "image": "/images/art/hires/46.webp",
     "images": [
-      "/images/art/hires/46.png"
+      "/images/art/hires/46.webp"
     ],
     "hasImage": true,
     "isHiRes": true,
@@ -994,9 +994,9 @@ const artworks = [
     "imageIncluded": true,
     "slug": "47_yaad-shehar",
     "mediumCategory": "Painting",
-    "image": "/images/art/hires/47.png",
+    "image": "/images/art/hires/47.webp",
     "images": [
-      "/images/art/hires/47.png"
+      "/images/art/hires/47.webp"
     ],
     "hasImage": true,
     "isHiRes": true,
@@ -1015,9 +1015,9 @@ const artworks = [
     "imageIncluded": false,
     "slug": "48_untitled",
     "mediumCategory": "Painting",
-    "image": "/images/art/hires/48.png",
+    "image": "/images/art/hires/48.webp",
     "images": [
-      "/images/art/hires/48.png"
+      "/images/art/hires/48.webp"
     ],
     "hasImage": true,
     "isHiRes": true,
@@ -1162,9 +1162,9 @@ const artworks = [
     "imageIncluded": true,
     "slug": "55_soft-layer-of-time",
     "mediumCategory": "Sculpture",
-    "image": "/images/art/hires/55.jpg",
+    "image": "/images/art/hires/55.webp",
     "images": [
-      "/images/art/hires/55.jpg"
+      "/images/art/hires/55.webp"
     ],
     "hasImage": true,
     "isHiRes": true,
@@ -1204,17 +1204,17 @@ const artworks = [
     "imageIncluded": true,
     "slug": "57_silent-cells",
     "mediumCategory": "Sculpture",
-    "image": "/images/art/hires/57A.jpg",
+    "image": "/images/art/hires/57A.webp",
     "images": [
-      "/images/art/hires/57A.jpg",
-      "/images/art/hires/57B.jpg",
-      "/images/art/hires/57C.jpg",
-      "/images/art/hires/57D.jpg",
-      "/images/art/hires/57E.jpg",
-      "/images/art/hires/57F.jpg",
-      "/images/art/hires/57G.jpg",
-      "/images/art/hires/57H.jpg",
-      "/images/art/hires/57I.jpg"
+      "/images/art/hires/57A.webp",
+      "/images/art/hires/57B.webp",
+      "/images/art/hires/57C.webp",
+      "/images/art/hires/57D.webp",
+      "/images/art/hires/57E.webp",
+      "/images/art/hires/57F.webp",
+      "/images/art/hires/57G.webp",
+      "/images/art/hires/57H.webp",
+      "/images/art/hires/57I.webp"
     ],
     "hasImage": true,
     "isHiRes": true,
@@ -1233,9 +1233,9 @@ const artworks = [
     "imageIncluded": true,
     "slug": "58_imprint-of-nature",
     "mediumCategory": "Sculpture",
-    "image": "/images/art/hires/58.png",
+    "image": "/images/art/hires/58.webp",
     "images": [
-      "/images/art/hires/58.png"
+      "/images/art/hires/58.webp"
     ],
     "hasImage": true,
     "isHiRes": true,
@@ -1296,9 +1296,9 @@ const artworks = [
     "imageIncluded": true,
     "slug": "61_pleasure",
     "mediumCategory": "Mixed Media",
-    "image": "/images/art/hires/61.jpeg",
+    "image": "/images/art/hires/61.webp",
     "images": [
-      "/images/art/hires/61.jpeg"
+      "/images/art/hires/61.webp"
     ],
     "hasImage": true,
     "isHiRes": true,
@@ -1317,9 +1317,9 @@ const artworks = [
     "imageIncluded": true,
     "slug": "62_untitled",
     "mediumCategory": "Mixed Media",
-    "image": "/images/art/hires/62.jpeg",
+    "image": "/images/art/hires/62.webp",
     "images": [
-      "/images/art/hires/62.jpeg"
+      "/images/art/hires/62.webp"
     ],
     "hasImage": true,
     "isHiRes": true,
@@ -1380,9 +1380,9 @@ const artworks = [
     "imageIncluded": true,
     "slug": "65_beyond-the-visible-order",
     "mediumCategory": "Painting",
-    "image": "/images/art/hires/65.png",
+    "image": "/images/art/hires/65.webp",
     "images": [
-      "/images/art/hires/65.png"
+      "/images/art/hires/65.webp"
     ],
     "hasImage": true,
     "isHiRes": true,
@@ -1401,9 +1401,9 @@ const artworks = [
     "imageIncluded": true,
     "slug": "66_oneness",
     "mediumCategory": "Painting",
-    "image": "/images/art/hires/66.png",
+    "image": "/images/art/hires/66.webp",
     "images": [
-      "/images/art/hires/66.png"
+      "/images/art/hires/66.webp"
     ],
     "hasImage": true,
     "isHiRes": true,
@@ -1422,9 +1422,9 @@ const artworks = [
     "imageIncluded": true,
     "slug": "67_spectrum-of-the-unseen",
     "mediumCategory": "Painting",
-    "image": "/images/art/hires/67.png",
+    "image": "/images/art/hires/67.webp",
     "images": [
-      "/images/art/hires/67.png"
+      "/images/art/hires/67.webp"
     ],
     "hasImage": true,
     "isHiRes": true,
@@ -1443,9 +1443,9 @@ const artworks = [
     "imageIncluded": true,
     "slug": "68_interbeing",
     "mediumCategory": "Painting",
-    "image": "/images/art/hires/68.png",
+    "image": "/images/art/hires/68.webp",
     "images": [
-      "/images/art/hires/68.png"
+      "/images/art/hires/68.webp"
     ],
     "hasImage": true,
     "isHiRes": true,

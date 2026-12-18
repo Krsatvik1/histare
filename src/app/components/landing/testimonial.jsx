@@ -1,11 +1,12 @@
 'use client';
 
-import React, { useEffect, useState, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { TESTIMONIALS_DESCRIPTION } from '../../lib/homepage';
 
 // Source: "Website Testimonials" sheet from Histare (13 Dec 2026), rows 1-21, verbatim.
-// Optional `photo` (path under /public) shows a portrait beside the quote.
-// TODO(Histare): portraits for each person (revision G6).
+// Optional `photo` (path under /public) shows a portrait; until then an initials monogram
+// stands in. TODO(Histare): portraits for each person (revision G6).
 const testimonials = [
   {
     text: "It is fascinating to see how a young man like Akhil is redefining the art world. By bringing technology and science (AI) to arts, Akhil is truly revolutionizing the creative world. His holistic approach of promoting sustainable innovations backed by solid research and cutting-edge technology will certainly draw in more art patrons and support artists and artisans. Akhil and Histare Group are sure to lead the way towards the new art world.",
@@ -108,129 +109,170 @@ const testimonials = [
     role: "Art Lover"
   },
   {
-    text: "Dear Mr. Akhil Vadehra, On behalf of Habitat for Humanity India, I would like to thank you and the HISTARE team for your support towards the Habitat Impact Gala 2025, held as part of our 42nd anniversary celebrations and attended by distinguished leaders, partners and supporters of Habitat's mission. We acknowledge HISTARE's efforts in supporting the production of the Habitat Impact Gala Coffee Table Book, as well as the artworks provided for our Art for Shelter initiative. These contributions added value to the occasion and supported the overall presentation of the event. We also appreciate the commemorative plaques curated by HISTARE, which were well received by our supporters and guests during the event. We are thankful for the time, effort and collaboration extended by your team in support of this important milestone. We are pleased to acknowledge the support extended by HISTARE towards Habitat Impact Gala 2025 and thank you for your contribution to making the event a memorable occasion. We wish you and your team continued success in your future endeavours.",
+    // Excerpt (his own words, cuts marked "…"). Full letter, verbatim from the sheet:
+    // "Dear Mr. Akhil Vadehra, On behalf of Habitat for Humanity India, I would like to thank you and the HISTARE team for your support towards the Habitat Impact Gala 2025, held as part of our 42nd anniversary celebrations and attended by distinguished leaders, partners and supporters of Habitat's mission. We acknowledge HISTARE's efforts in supporting the production of the Habitat Impact Gala Coffee Table Book, as well as the artworks provided for our Art for Shelter initiative. These contributions added value to the occasion and supported the overall presentation of the event. We also appreciate the commemorative plaques curated by HISTARE, which were well received by our supporters and guests during the event. We are thankful for the time, effort and collaboration extended by your team in support of this important milestone. We are pleased to acknowledge the support extended by HISTARE towards Habitat Impact Gala 2025 and thank you for your contribution to making the event a memorable occasion. We wish you and your team continued success in your future endeavours."
+    text: "On behalf of Habitat for Humanity India, I would like to thank you and the HISTARE team for your support towards the Habitat Impact Gala 2025 … We acknowledge HISTARE's efforts in supporting the production of the Habitat Impact Gala Coffee Table Book, as well as the artworks provided for our Art for Shelter initiative. … We also appreciate the commemorative plaques curated by HISTARE, which were well received by our supporters and guests during the event.",
     name: "Anand Kumar Bolimera",
-    role: "National Director, Habitat for Humanity India",
-    // Much longer than the rest: excluded from the card-height calculation so
-    // it doesn't leave the other cards half empty.
-    extended: true
+    role: "National Director, Habitat for Humanity India"
   }
 ];
 
 
+// Initials for the monogram: drops honorifics; "A & B" gives one initial per person.
+function initialsFor(name) {
+  const honorifics = /^(mr|mrs|ms|dr|prof|professor|shri|smt)\.?$/i;
+  const people = name.split('&').map((p) => p.trim()).filter(Boolean);
+  if (people.length > 1) {
+    return people.map((p) => p.split(/\s+/).find((w) => !honorifics.test(w))?.[0] ?? '').join('').toUpperCase();
+  }
+  const words = name.split(/\s+/).filter((w) => w && !honorifics.test(w));
+  if (words.length === 0) return '';
+  const first = words[0][0];
+  const last = words.length > 1 ? words[words.length - 1][0] : '';
+  return (first + last).toUpperCase();
+}
+
+// Stand-in until portraits arrive: an initials monogram in navy and cream.
+function Monogram({ name, photo }) {
+  if (photo) {
+    return (
+      <img
+        src={photo}
+        alt=""
+        className="w-12 h-12 md:w-14 md:h-14 rounded-full object-cover flex-shrink-0"
+      />
+    );
+  }
+  return (
+    <span
+      aria-hidden="true"
+      className="relative flex-shrink-0 w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#3c597B] text-[#F3F0ED] flex items-center justify-center"
+    >
+      <span className="absolute inset-[3px] rounded-full border border-[#F3F0ED]/40" />
+      <span className="text-[15px] md:text-lg tracking-[0.06em]" style={{ fontFamily: 'Rofane' }}>
+        {initialsFor(name)}
+      </span>
+    </span>
+  );
+}
+
+// One card's content. Used for both the visible card and the invisible sizers, so the
+// sizers measure exactly what is shown.
+function CardBody({ t }) {
+  return (
+    <>
+      <p className="text-sm md:text-lg leading-relaxed mb-5 md:mb-6" style={{ fontFamily: 'Optima' }}>
+        {t.text}
+      </p>
+      <div className="flex items-center justify-end gap-3 md:gap-4">
+        <p className="text-right font-semibold text-[#1e1e1e] text-xs md:text-base" style={{ fontFamily: 'Optima' }}>
+          {t.name}
+          <br />
+          <span className="font-normal text-xs whitespace-pre-line">{t.role}</span>
+        </p>
+        <Monogram name={t.name} photo={t.photo} />
+      </div>
+    </>
+  );
+}
+
+const CARD_CLASSES = 'col-start-1 row-start-1 w-full border-2 rounded-lg p-4 md:p-8';
+
 function Testimonial() {
   const [index, setIndex] = useState(0);
-  const [direction, setDirection] = useState(1); // Slide direction
+  const [direction, setDirection] = useState(1);
+  const [paused, setPaused] = useState(false);
+  const reduceMotion = useReducedMotion();
 
-  // Find the longest testimonial to set container height
-  const longestTestimonial = useMemo(() => {
-    return testimonials.filter((t) => !t.extended).reduce((prev, current) => {
-      const prevLen = prev.text.length + prev.name.length + prev.role.length;
-      const currLen = current.text.length + current.name.length + current.role.length;
-      return currLen > prevLen ? current : prev;
-    }, testimonials[0]);
-  }, []);
-
-  // 4 s per slide; the one much longer testimonial stays up long enough to read.
+  // 4 s per slide for every testimonial. Pauses while hovered or focused.
   useEffect(() => {
-    const dwell = testimonials[index].extended ? 20000 : 4000;
+    if (paused) return;
     const timer = setTimeout(() => {
-      setDirection(1); // always right to left
+      setDirection(1);
       setIndex((prev) => (prev + 1) % testimonials.length);
-    }, dwell);
-
+    }, 4000);
     return () => clearTimeout(timer);
-  }, [index]);
+  }, [index, paused]);
 
+  // A short slide-and-fade; old and new cards overlap in the same grid cell, so the box is
+  // never empty between testimonials.
+  const distance = reduceMotion ? 0 : 40;
   const variants = {
-    enter: (direction) => ({
-      x: direction > 0 ? 1000 : -1000,
-      opacity: 0
-    }),
-    center: {
-      x: 0,
-      opacity: 1
-    },
-    exit: (direction) => ({
-      x: direction > 0 ? -1000 : 1000,
-      opacity: 0
-    }),
+    enter: (dir) => ({ x: dir > 0 ? distance : -distance, opacity: 0 }),
+    center: { x: 0, opacity: 1 },
+    exit: (dir) => ({ x: dir > 0 ? -distance : distance, opacity: 0 }),
   };
 
   return (
-    <div className="flex items-center min-h-screen md:min-h-screen justify-center px-4 py-8 md:py-16">
-      <div className="w-full max-w-4xl --bg-blue-200 flex flex-col align-center">
+    <section
+      aria-labelledby="testimonials-heading"
+      className="flex items-center min-h-screen justify-center px-4 pt-24 pb-10 md:py-16"
+    >
+      <div className="w-full max-w-4xl flex flex-col">
         <h2
-          className="text-3xl md:text-5xl mb-8 md:mb-16 text-[#3c597B] text-center"
+          id="testimonials-heading"
+          className="text-3xl md:text-5xl text-[#3c597B] text-center"
           style={{ fontFamily: 'Playfair Display' }}
         >
           Testimonials
         </h2>
+        <p className="mt-3 mb-8 md:mb-14 text-center text-sm md:text-base text-[#1e1e1e]/70" style={{ fontFamily: 'Optima' }}>
+          {TESTIMONIALS_DESCRIPTION}
+        </p>
 
-        {/* Testimonial Card Container - CSS Grid for Centering */}
-        <div className="grid grid-cols-1 grid-rows-1 place-items-center w-full overflow-hidden">
+        {/* Every testimonial is stacked invisibly in the same grid cell, so the cell is always
+            as tall as the tallest one at the current width: the section never jumps. */}
+        <div
+          className="grid grid-cols-1 grid-rows-1 place-items-center w-full overflow-hidden"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+        >
+          {testimonials.map((t, i) => (
+            <div
+              key={`sizer-${i}`}
+              aria-hidden="true"
+              className={`${CARD_CLASSES} invisible pointer-events-none border-transparent self-stretch`}
+            >
+              <CardBody t={t} />
+            </div>
+          ))}
 
-          {/* Ghost Element (Longest Testimonial) to set height */}
-          <div className="col-start-1 row-start-1 invisible opacity-0 pointer-events-none w-full border-2 border-transparent p-4 md:p-8">
-            <p className="text-sm md:text-lg leading-relaxed mb-4 md:mb-6">{longestTestimonial.text}</p>
-            <p className="text-right font-semibold text-xs md:text-base">
-              {longestTestimonial.name}
-              <br />
-              <span className="font-normal text-xs whitespace-pre-line">
-                {longestTestimonial.role}
-              </span>
-            </p>
-          </div>
-
-          {/* Animated Active Testimonial */}
-          <AnimatePresence custom={direction} mode="wait">
-            <motion.div
+          <AnimatePresence custom={direction} initial={false}>
+            <motion.figure
               key={index}
               custom={direction}
               variants={variants}
               initial="enter"
               animate="center"
               exit="exit"
-              transition={{ duration: 0.6, ease: 'easeInOut' }}
-              className="col-start-1 row-start-1 w-full h-fit z-10 border-2 border-[#f1d394] rounded-lg p-4 md:p-8 text-[#333] bg-[#F3F0ED]"
+              transition={{ duration: reduceMotion ? 0.25 : 0.5, ease: 'easeInOut' }}
+              className={`${CARD_CLASSES} h-full z-10 border-[#f1d394] text-[#333] bg-[#F3F0ED] flex flex-col justify-center`}
             >
-              <p className="text-sm md:text-lg leading-relaxed mb-4 md:mb-6">{testimonials[index].text}</p>
-              <div className="flex items-center justify-end gap-4">
-              {testimonials[index].photo && (
-                <img
-                  src={testimonials[index].photo}
-                  alt={testimonials[index].name}
-                  className="w-12 h-12 md:w-16 md:h-16 rounded-full object-cover flex-shrink-0"
-                />
-              )}
-              <p className="text-right font-semibold text-[#1e1e1e] text-xs md:text-base">
-                {testimonials[index].name}
-                <br />
-                <span className="font-normal text-xs whitespace-pre-line">
-                  {testimonials[index].role}
-                </span>
-              </p>
-              </div>
-            </motion.div>
+              <CardBody t={testimonials[index]} />
+            </motion.figure>
           </AnimatePresence>
         </div>
 
-        {/* Dot Indicators */}
-        <div className="flex justify-center mt-4 gap-2">
-          {testimonials.map((_, i) => (
+        {/* Dot indicators */}
+        <div className="flex justify-center flex-wrap mt-4 gap-1" role="group" aria-label="Choose a testimonial">
+          {testimonials.map((t, i) => (
             <button
               key={i}
+              type="button"
               onClick={() => {
                 setDirection(i > index ? 1 : -1);
                 setIndex(i);
               }}
-              className={`h-2 w-2 rounded-full ${i === index ? 'bg-[#3c597B]' : 'bg-gray-300'
-                }`}
-            />
+              aria-label={`Testimonial ${i + 1}: ${t.name}`}
+              aria-current={i === index ? 'true' : undefined}
+              className="p-1.5 rounded-full focus-visible:outline-2 focus-visible:outline-[#3c597B]"
+            >
+              <span className={`block h-2 w-2 rounded-full ${i === index ? 'bg-[#3c597B]' : 'bg-gray-300'}`} />
+            </button>
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 

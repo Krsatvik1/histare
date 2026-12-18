@@ -3,236 +3,115 @@
 import React from 'react';
 import Image from 'next/image';
 
-
-
 import Footer from '../components/footerblank';
 
-const icons = Array.from({ length: 10 }, (_, i) => `/images/essence/e${i + 1}.png`);
+// The ten fair-trade principles. Each icon image carries its own caption, so the
+// name is used for alt text only. w/h are the files' native pixel sizes: icons
+// are shown at (or below) native size so they never blur.
+const principles = [
+  { src: '/images/essence/e1.png', w: 149, h: 142, name: 'Opportunities for economically marginalised producers' },
+  { src: '/images/essence/e2.png', w: 129, h: 151, name: 'Transparency and accountability' },
+  { src: '/images/essence/e3.png', w: 151, h: 122, name: 'Fair trade practices' },
+  { src: '/images/essence/e4.png', w: 127, h: 129, name: 'Fair payment' },
+  { src: '/images/essence/e5.png', w: 154, h: 149, name: 'No child labour, no forced labour' },
+  { src: '/images/essence/e6.png', w: 169, h: 151, name: 'No discrimination, gender equity, freedom of association' },
+  { src: '/images/essence/e7.png', w: 143, h: 146, name: 'Good working conditions' },
+  { src: '/images/essence/e8.png', w: 107, h: 144, name: 'Capacity building' },
+  { src: '/images/essence/e9.png', w: 108, h: 147, name: 'Promote fair trade' },
+  { src: '/images/essence/e10.png', w: 138, h: 157, name: 'Climate action and protection of the environment' },
+];
+
+// Shared two-column block so both statements align identically at every width:
+// statement on the left, eyebrow + paragraph on the right; stacked and
+// left-aligned on phones.
+function StatementBlock({ statement, eyebrow, children }) {
+  return (
+    <div className="w-full max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-16 items-start">
+      <div className="text-3xl sm:text-4xl md:text-5xl leading-tight text-[#3c597B]" style={{ fontFamily: 'Rofane' }}>
+        {statement}
+      </div>
+      <div className="space-y-3 md:pt-2">
+        <h3 className="uppercase tracking-[0.18em] text-sm md:text-base text-[#2c3e50]" style={{ fontFamily: 'Optima' }}>
+          {eyebrow}
+        </h3>
+        <p className="text-base md:text-lg leading-relaxed text-[#2c3e50] text-left md:text-justify" style={{ fontFamily: 'Optima' }}>
+          {children}
+        </p>
+      </div>
+    </div>
+  );
+}
 
 export default function FullPageEssence() {
   return (
-    <div className="h-screen overflow-y-scroll scroll-smooth snap-y snap-proximity">
-
+    <div className="h-screen overflow-y-scroll scroll-smooth motion-reduce:scroll-auto snap-y snap-proximity">
 
       {/* Section 1: Title */}
-      <section className="snap-start snap-always h-screen flex items-center  justify-center text-[#3c597B] px-4">
-        <h1
-          className="text-4xl md:text-8xl text-[#3c597B] text-center"
-          style={{ fontFamily: 'Rofane' }}
-        >
-          <span className="font-normal italic">Our&nbsp;</span>
-          <span>Essence</span>
+      <section className="snap-start min-h-screen flex items-center justify-center px-6 md:px-20">
+        <h1 className="text-4xl md:text-8xl text-[#3c597B] text-center" style={{ fontFamily: 'Rofane' }}>
+          <span className="font-normal italic">Our </span>
+          <span className="font-normal not-italic">Essence</span>
         </h1>
       </section>
 
-      {/* Section 2: Ethical World + Carousel */}
-      <section className="snap-start snap-always h-screen flex flex-col --bg-red-200 justify-center items-center text-[#3c597B] px-4 pt-16">
-        <style jsx>{`
-          @keyframes scrollIcons {
-            0% {
-              transform: translateX(0);
-            }
-            100% {
-              transform: translateX(-50%);
-            }
-          }
+      {/* Section 2: Creating an Ethical World + the ten principles */}
+      <section className="snap-start min-h-screen flex flex-col justify-center px-6 md:px-20 py-24 gap-14 md:gap-20">
+        <StatementBlock
+          eyebrow="Creating an Ethical World"
+          statement={<>Integrity <span className="italic">Shapes</span><br />Existence</>}
+        >
+          The world requires to bring change within the principles of traditional trade practices
+          and set up businesses that put people first to build a more sustainable future for all.
+        </StatementBlock>
 
-          .icons-scroll-container {
-            overflow: hidden;
-            width: 100%;
-            mask: linear-gradient(
-              90deg,
-              transparent,
-              white 10%,
-              white 90%,
-              transparent
-            );
-            -webkit-mask: linear-gradient(
-              90deg,
-              transparent,
-              white 10%,
-              white 90%,
-              transparent
-            );
-          }
-
-          .icons-scroll-track {
-            display: flex;
-            animation: scrollIcons 40s linear infinite;
-            width: fit-content;
-            align-items: center;
-            gap: 80px;
-          }
-
-          .icons-scroll-track:hover {
-            animation-play-state: paused;
-          }
-
-          .icon-item {
-            flex-shrink: 0;
-            width: 480px;
-            height: 150px;
-            object-fit: contain;
-            transition: transform 0.3s ease;
-          }
-
-          .icon-item:hover {
-            transform: scale(1.1);
-          }
-
-          @media (max-width: 1024px) {
-            .icon-item {
-              width: 420px;
-              height: 120px;
-            }
-            .icons-scroll-track {
-              gap: 70px;
-            }
-          }
-
-          @media (max-width: 768px) {
-            .icon-item {
-              width: 300px;
-              height: 90px;
-            }
-            .icons-scroll-track {
-              gap: 60px;
-            }
-          }
-
-          @media (max-width: 480px) {
-            .icon-item {
-              width: 225px;
-              height: 68px;
-            }
-            .icons-scroll-track {
-              gap: 45px;
-            }
-          }
-        `}</style>
-
-        {/* Top Half - Ethical World Content */}
-        <div className="md:flex-1 flex mb-16 min-height items-center justify-center mb-0 md:mb-2 --bg-blue-200 !py-0">
-          <div className="--bg-blue-400 w-full max-w-5xl mx-auto flex flex-col-reverse md:flex-row justify-between items-center md:items-start text-center md:text-left gap-10">
-            {/* Left Side - Text */}
-            <div className="md:w-1/2 space-y-2">
-              <h3 className="uppercase text-[#2c3e50] font-medium text-base md:text-lg">
-                Creating an Ethical World
-              </h3>
-              <p className="text-[#2c3e50] text-base md:text-lg leading-tight text-justify">
-                The world requires to bring change within the principles of traditional trade practices
-                and set up businesses that put people first to build a more sustainable future for all.
-              </p>
-            </div>
-
-            {/* Right Side - Statement */}
-            <div
-              className="md:w-1/2 text-4xl md:text-5xl font-serif text-center md:text-right"
-              style={{ fontFamily: 'Rofane' }}
-            >
-              Integrity <span className="italic">Shapes</span><br />
-              <span className="font-normal">Existence</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Half - Icons Carousel */}
-        <div className=" --bg-green-200 --flex-1 flex items-start md:items-center justify-center pt-0 md:pt-0 max-w-[90vw] p-0">
-          <div className="w-full py-1 md:py-8 icons-scroll-container">
-            <div className="icons-scroll-track">
-              {/* First set of icons */}
-              {icons.map((src, index) => (
-                <Image
-                  key={`first-${index}`}
-                  src={src}
-                  alt={`icon-${index + 1}`}
-                  width={960}
-                  height={300}
-                  className="icon-item"
-                  style={{ objectFit: 'contain' }}
-                />
-              ))}
-              {/* Second set of icons for seamless loop */}
-              {icons.map((src, index) => (
-                <Image
-                  key={`second-${index}`}
-                  src={src}
-                  alt={`icon-${index + 1}`}
-                  width={960}
-                  height={300}
-                  className="icon-item"
-                  style={{ objectFit: 'contain' }}
-                />
-              ))}
-              {/* Third set for extra smoothness */}
-              {icons.map((src, index) => (
-                <Image
-                  key={`third-${index}`}
-                  src={src}
-                  alt={`icon-${index + 1}`}
-                  width={480}
-                  height={150}
-                  className="icon-item"
-                  style={{ objectFit: 'contain' }}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
+        <ul
+          className="w-full max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-10 md:gap-y-12"
+          aria-label="Our fair trade principles"
+        >
+          {principles.map((p) => (
+            <li key={p.src} className="flex items-end justify-center h-[150px]">
+              <Image
+                src={p.src}
+                alt={p.name}
+                width={p.w}
+                height={p.h}
+                loading="lazy"
+                sizes={`${p.w}px`}
+                className="w-auto h-auto max-w-full max-h-[150px]"
+              />
+            </li>
+          ))}
+        </ul>
       </section>
 
-      {/* Section 3: Enduring Balance + Bottom Image */}
-      <section className="--bg-red-200 snap-start snap-always h-screen flex flex-col items-center justify-center text-[#3c597B] px-4 pt-16">
-        {/* Top Half - Enduring Balance Content */}
-        <div className="md:flex-1 flex items-center justify-center mb-2 md:mb-8 --bg-blue-200">
-          <div className="w-full max-w-5xl mx-auto flex flex-col md:flex-row justify-between align-center md:items-start text-center md:text-left gap-6 md:gap-10">
-            {/* Left - Title */}
-            <div className="md:w-1/2">
-              <h2
-                className="text-4xl md:text-5xl font-light text-[#3c597B]"
-                style={{ fontFamily: 'Rofane', fontStyle: 'italic' }}
-              >
-                <span className="italic">Enduring&nbsp;</span>
-                <span className="hidden md:inline"><br /></span>
+      {/* Section 3: Enduring Balance + diagram */}
+      <section className="snap-start min-h-screen flex flex-col justify-center px-6 md:px-20 py-24 gap-12 md:gap-16">
+        <StatementBlock
+          eyebrow="Indian Culture for a Sustainable Future"
+          statement={<><span className="italic">Enduring</span><br className="hidden md:inline" /> Balance</>}
+        >
+          Histare incorporates India&rsquo;s cultural inheritance within the SDG framework.
+          A cultural model is valuable for the creation of collective narratives and has
+          the ability to bind people.
+        </StatementBlock>
 
-
-                <span className="not-italic">Balance</span>
-              </h2>
-            </div>
-
-            {/* Right - Text */}
-            <div className="md:w-1/2 text-base md:text-lg space-y-2 mb-4">
-              <h3 className="uppercase font-medium text-base md:text-lg text-[#2c3e50]">
-                Indian Culture for a Sustainable Future
-              </h3>
-              <p className="text-[#2c3e50] text-justify leading-tight" style={{ fontFamily: 'Optima' }}>
-                Histare incorporates India's cultural inheritance within the SDG framework.
-                A cultural model is valuable for the creation of collective narratives and has
-                the ability to bind people.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Half - Bottom Image */}
-        <div className="md:flex-1 flex items-start md:items-center justify-center pb-4 md:pb-12 --bg-green-200">
-          <div className="w-full max-w-5xl px-4">
-            <Image
-              src="/images/essence/bottom.svg"
-              alt="Cultural Innovation"
-              width={500}
-              height={300}
-              className="w-full h-auto max-h-[30vh] md:max-h-[50vh] object-contain"
-            />
-          </div>
+        <div className="w-full max-w-5xl mx-auto">
+          <Image
+            src="/images/essence/bottom.svg"
+            alt="Diagram: Cultural Innovation in the Creative Economy, linking environmental sustainability, creative and artistic innovation, social equity and inclusion, and economic growth and employment"
+            width={775}
+            height={407}
+            loading="lazy"
+            className="w-full h-auto max-h-[55vh] object-contain"
+          />
         </div>
       </section>
 
       {/* Footer Section */}
-      <section className="snap-start snap-always h-auto">
+      <section className="snap-start">
         <Footer
           prevPage={{ label: "Our Vision in Action", href: "/vision" }}
-          nextPage={{ label: "Insights", href: "/insights" }}
+          nextPage={{ label: "Arthakya", href: "/arthakya" }}
         />
       </section>
     </div>

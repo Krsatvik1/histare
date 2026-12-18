@@ -2,60 +2,79 @@
 
 import React from 'react';
 
-
 import Footer from '../components/footerblank';
+import { HistoryTimeline, PeopleStrip } from '../components/about/HistoryTimeline';
 
 export default function History() {
   return (
-    <div className=" snap-y snap-proximity overflow-y-scroll scroll-smooth h-screen w-full">
+    <div className="snap-y snap-proximity overflow-y-scroll scroll-smooth motion-reduce:scroll-auto h-screen w-full">
 
       {/* Section 1 - Header */}
       <div className="snap-start min-h-screen w-full flex flex-col">
-        <div className="flex-1 flex items-center justify-center px-6 md:px-20 --pt-24 --bg-red-200">
-          <h2
-            className="text-4xl md:text-8xl text-[#3c597B] text-center"
-            style={{ fontFamily: "Rofane", fontStyle: "italic" }}
-          >
+        <div className="flex-1 flex items-center justify-center px-6 md:px-20">
+          <h1 className="text-4xl md:text-8xl text-[#3c597B] text-center" style={{ fontFamily: 'Rofane' }}>
             <span className="italic font-normal">Our </span>
             <span className="not-italic font-normal">History</span>
-          </h2>
+          </h1>
         </div>
       </div>
 
       {/* Section 2 - Content */}
-      <div className="snap-start min-h-screen w-full flex items-center justify-center px-6 md:px-20">
+      <div className="snap-start min-h-screen w-full flex items-center justify-center px-6 md:px-20 py-24">
         <div className="max-w-5xl w-full">
-          <p className="text-base md:text-lg leading-tight text-[#1e1e1e] text-justify " style={{ fontFamily: 'Optima' }}>
-            The Histare Group revives the legacy of 'Roshan Lal Sita Ram,' founded in the 1930s by the family of Late
+          <p className="text-base md:text-lg leading-relaxed text-[#1e1e1e] text-justify" style={{ fontFamily: 'Optima' }}>
+            The Histare Group revives the legacy of &lsquo;Roshan Lal Sita Ram,&rsquo; founded in the 1930s by the family of Late
             Smt. Roop Rani Seth Vadehra and Late Shri Sita Ram Vadehra. Established in 2019 by the late Smt. Simran
             Wahi Vadehra, Histare honours this profound cultural heritage while propelling it forward into the future.
             <br /><br /> Histare is more than just a tribute to the past; it is a vibrant continuation of this rich legacy,
-            dedicated to ensuring the growth and preservation of India's artisanal traditions. The organization is built
+            dedicated to ensuring the growth and preservation of India&rsquo;s artisanal traditions. The organisation is built
             on the belief that tradition and innovation can coexist, allowing the artistry and creativity of past
             generations to remain both relevant and inspiring for future creators.
           </p>
         </div>
       </div>
+
+      {/* Section 3 - Timeline (point 32) */}
+      <section
+        className="snap-start min-h-screen w-full flex flex-col items-center justify-center px-6 md:px-20 py-24"
+        aria-labelledby="history-timeline-title"
+      >
+        <div className="max-w-6xl w-full">
+          <h2
+            id="history-timeline-title"
+            className="text-3xl md:text-5xl text-[#3c597B] mb-12 md:mb-16 text-left md:text-center"
+            style={{ fontFamily: 'Rofane' }}
+          >
+            {/* DRAFT copy — Histare to confirm */}
+            <span className="italic font-normal">Our </span>Journey
+          </h2>
+          <HistoryTimeline />
+        </div>
+      </section>
+
+      {/* Section 4 - People */}
+      <section
+        className="snap-start min-h-screen w-full flex flex-col items-center justify-center px-6 md:px-20 py-24"
+        aria-labelledby="history-people-title"
+      >
+        <div className="max-w-5xl w-full">
+          <h2
+            id="history-people-title"
+            className="text-3xl md:text-5xl text-[#3c597B] mb-12 md:mb-16 text-center"
+            style={{ fontFamily: 'Rofane' }}
+          >
+            {/* DRAFT copy — Histare to confirm */}
+            <span className="italic font-normal">The </span>People
+            <span className="italic font-normal"> behind the </span>Legacy
+          </h2>
+          <PeopleStrip />
+        </div>
+      </section>
+
       <Footer
         prevPage={{ label: "Our Framework", href: "/framework" }}
-        nextPage={{ label: "The Value of Partnership", href: "/partnerships" }}
+        nextPage={{ label: "The Value of Partnerships", href: "/partnerships" }}
       />
-
-      {/* Custom CSS for smooth scrolling */}
-      <style jsx>{`
-        /* Ensure smooth scroll behavior */
-        html {
-          scroll-behavior: smooth;
-        }
-        
-        /* Mobile-specific improvements */
-        @media (max-width: 768px) {
-          .touch-manipulation {
-            touch-action: manipulation;
-          }
-        }
-      `}</style>
-
     </div>
   );
 }

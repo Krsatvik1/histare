@@ -6,21 +6,10 @@ import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Footer from '../../components/footerblank';
 import WorkCard from '../WorkCard';
+import WorkDetails from '../WorkDetails';
 import { useTransition } from '../../context/TransitionContext';
 import artworks from '../data/artworks';
-
-// availability badge styling for the real data values
-const badgeClass = (availability) => {
-  switch (availability) {
-    case 'Sold out':
-      return 'bg-[#3c597B] text-[#F3F0ED] border border-[#3c597B]';
-    case 'For Enquiry':
-      return 'border border-gray-400 text-gray-500';
-    case 'For Sale':
-    default:
-      return 'border border-[#3c597B] text-[#3c597B]';
-  }
-};
+import { collectionFor, displayImages, statusLabel } from '../data/collections';
 
 function recommend(current, n = 4) {
   const exclude = new Set([current.id]);
@@ -34,9 +23,13 @@ function recommend(current, n = 4) {
       }
     }
   };
-  add(artworks.filter((w) => w.artist === current.artist));
-  add(artworks.filter((w) => w.mediumCategory === current.mediumCategory));
-  add([...artworks].sort(() => Math.random() - 0.5));
+  // Stay within the same collection (Arthakya = 2D, Navankalpa = sculpture).
+  const sameCollection = artworks.filter(
+    (w) => (w.mediumCategory === 'Sculpture') === (current.mediumCategory === 'Sculpture')
+  );
+  add(sameCollection.filter((w) => w.artist === current.artist));
+  add(sameCollection.filter((w) => w.mediumCategory === current.mediumCategory));
+  add(sameCollection);
   return picks;
 }
 
@@ -56,9 +49,7 @@ export default function WorkDetailPage() {
   }, [params.id]);
 
   const images = useMemo(() => {
-    if (!work) return [];
-    if (Array.isArray(work.images) && work.images.length) return work.images;
-    return work.image ? [work.image] : [];
+    return displayImages(work);
   }, [work]);
 
   const related = useMemo(() => (work ? recommend(work) : []), [work]);
@@ -72,43 +63,56 @@ export default function WorkDetailPage() {
         style={{ fontFamily: 'Optima' }}
       >
         <p className="text-[20px] text-[#333] mb-6">Work not found.</p>
-        <button
-          onClick={() => navigate('/', 'Home')}
-          className="border border-[#3c597B] text-[#3c597B] rounded-[25px] px-8 py-3 text-[13px] uppercase tracking-wide hover:bg-[#3c597B] hover:text-[#F3F0ED]"
-        >
-          Back to Home
-        </button>
+        <div className="flex flex-wrap justify-center gap-3">
+          <button
+            onClick={() => navigate('/arthakya', 'Arthakya')}
+            className="border border-[#3c597B] text-[#3c597B] rounded-[25px] px-8 py-3 text-[13px] uppercase tracking-wide hover:bg-[#3c597B] hover:text-[#F3F0ED]"
+          >
+            Back to Arthakya
+          </button>
+          <button
+            onClick={() => navigate('/navankalpa', 'Navankalpa')}
+            className="border border-[#3c597B] text-[#3c597B] rounded-[25px] px-8 py-3 text-[13px] uppercase tracking-wide hover:bg-[#3c597B] hover:text-[#F3F0ED]"
+          >
+            Back to Navankalpa
+          </button>
+        </div>
       </div>
     );
   }
 
   const hasImage = images.length > 0 && !imgError;
   const multi = images.length > 1;
-  const specLine = [work.medium, work.size, work.yearLabel].filter(Boolean).join('  |  ');
+  const back = collectionFor(work);
+  const details = {
+    title: work.title,
+    artist: work.artist,
+    medium: work.medium,
+    size: work.size,
+    year: work.yearLabel || (work.year ? String(work.year) : ''),
+    status: statusLabel(work.availability),
+    caption: work.note || '',
+  };
 
   return (
     <div className="min-h-screen w-full bg-[#F3F0ED]" style={{ fontFamily: 'Optima' }}>
       <div className="pt-24 sm:pt-28 md:pt-32 px-6 md:px-20">
+        <div className="max-w-6xl mx-auto mb-8 md:mb-10">
+          <a
+            href={back.href}
+            onClick={(e) => {
+              e.preventDefault();
+              navigate(back.href, back.label);
+            }}
+            className="inline-flex items-center gap-2 text-[12px] md:text-[13px] uppercase tracking-widest text-[#3c597B] hover:text-gray-600 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3c597B] rounded-sm"
+          >
+            <span aria-hidden="true">←</span> Back to {back.label}
+          </a>
+        </div>
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row gap-10 md:gap-16 items-start">
           {/* Text block */}
           <div className="order-2 md:order-1 w-full md:w-2/5">
-            <p className="text-[13px] uppercase tracking-wide text-[#3c597B]">{work.artist}</p>
-            <h1 className="text-[28px] md:text-[34px] leading-tight text-[#333333] mt-1">{work.title}</h1>
-            {specLine && <p className="text-[14px] text-gray-600 mt-2">{specLine}</p>}
-
-            <span
-              className={`inline-flex rounded-[25px] px-4 py-1 mt-4 text-[12px] uppercase tracking-wide ${badgeClass(
-                work.availability
-              )}`}
-            >
-              {work.availability}
-            </span>
-
-            {work.note && (
-              <p className="text-[15px] leading-relaxed text-[#1e1e1e] text-justify mt-6 max-w-prose">
-                {work.note}
-              </p>
-            )}
+            <WorkDetails work={details} as="h1" />
 
             <button
               onClick={() => navigate('/contact', 'Contact Us')}

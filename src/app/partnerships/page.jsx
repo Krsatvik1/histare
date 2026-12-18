@@ -2,55 +2,87 @@
 
 import React from 'react';
 
-
 import Footer from '../components/footerblank';
+import { PartnershipDiagram } from '../components/about/AboutDiagrams';
+import PartnerLogos from '../components/about/PartnerLogos';
 
 export default function Partnerships() {
   return (
-    <div className="h-screen overflow-y-scroll scroll-smooth snap-y snap-proximity">
+    <div className="h-screen overflow-y-scroll scroll-smooth motion-reduce:scroll-auto snap-y snap-proximity">
 
-
-      {/* Section 1 - Title */}
-      <section className="snap-start --bg-red-200 snap-always min-h-screen flex items-center justify-center px-6 md:px-20">
-        <h2
-          className="text-4xl md:text-8xl text-[#3c597B] text-center"
-          style={{ fontFamily: 'Playfair Display' }}
-        >
-          <span className="italic font-normal" style={{ fontFamily: 'Playfair Display' }}>The </span>Value
-          <span className="italic font-normal " style={{ fontFamily: 'Playfair Display' }}> of </span>
-          <span style={{ fontFamily: 'Playfair Display' }}>Partnerships</span>
-        </h2>
+      {/* Section 1 - Title.
+          Point 35: set in Rofane like every other About title (it was Playfair
+          Display, so the page "changed" after the Rofane transition overlay).
+          The italics are static spans: italic from the first render, no animation. */}
+      <section className="snap-start min-h-screen flex items-center justify-center px-6 md:px-20">
+        <h1 className="text-4xl md:text-8xl text-[#3c597B] text-center" style={{ fontFamily: 'Rofane' }}>
+          <span className="italic font-normal">The </span>
+          <span className="not-italic font-normal">Value</span>
+          <span className="italic font-normal"> of </span>
+          <span className="not-italic font-normal">Partnerships</span>
+        </h1>
       </section>
 
       {/* Section 2 - Content */}
-      <section className="snap-start snap-always min-h-screen flex items-center justify-center px-6 md:px-20 pt-9">
-        <div className="text-base md:text-lg leading-tight text-[#1e1e1e] space-y-2 max-w-5xl mx-auto font-sans text-justify pt-0" style={{ fontFamily: 'Optima' }}>
+      <section className="snap-start min-h-screen flex items-center justify-center px-6 md:px-20 py-24">
+        <div className="text-base md:text-lg leading-relaxed text-[#1e1e1e] space-y-6 max-w-5xl mx-auto text-justify" style={{ fontFamily: 'Optima' }}>
           <p>
             Histare bridges the divide between tradition and innovation in the art world, reshaping the conversation
             around cultural heritage and creativity.
-          </p><br />
-
+          </p>
           <p>
             With a vision that blends diverse art forms and modern design principles, Histare is deeply committed to
-            sustainability and fair trade practices, ensuring that every creator's work is honored and valued.
-          </p><br />
-
+            sustainability and fair trade practices, ensuring that every creator&rsquo;s work is honoured and valued.
+          </p>
           <p>
             Histare goes beyond to transform art into a powerful catalyst for change. By fostering collaboration among
             creators, designers, and visionaries, it creates a space where tradition evolves and contemporary creativity
             flourishes.
-          </p><br />
-
+          </p>
           <p>
-            Rather than simply curating, Histare builds connections—linking the old with the new, the local with the
-            global, and the creator with the patrons. It emphasizes the preservation of cultural heritage while
+            Rather than simply curating, Histare builds connections&mdash;linking the old with the new, the local with the
+            global, and the creator with the patrons. It emphasises the preservation of cultural heritage while
             welcoming new ideas and perspectives in the arts.
-          </p><br />
-
+          </p>
           <p>
-            Histare stands out as the only organization in India that operates at the intersection of diverse art genres
+            Histare stands out as the only organisation in India that operates at the intersection of diverse art genres
             and design principles, pioneering a holistic approach to arts and culture.
           </p>
+        </div>
+      </section>
+
+      {/* Section 3 - How partnerships work (line diagram) */}
+      <section
+        className="snap-start min-h-screen w-full flex items-center justify-center px-6 md:px-20 py-24"
+        aria-labelledby="partnerships-how-title"
+      >
+        <div className="max-w-5xl w-full">
+          <h2
+            id="partnerships-how-title"
+            className="text-3xl md:text-5xl text-[#3c597B] mb-12 md:mb-16 text-center"
+            style={{ fontFamily: 'Rofane' }}
+          >
+            {/* DRAFT copy — Histare to confirm */}
+            <span className="italic font-normal">How </span>Partnerships Work
+          </h2>
+          <PartnershipDiagram />
+        </div>
+      </section>
+
+      {/* Section 4 - Partner logos */}
+      <section
+        className="snap-start min-h-screen w-full flex items-center justify-center px-6 md:px-20 py-24"
+        aria-labelledby="partnerships-logos-title"
+      >
+        <div className="max-w-6xl w-full">
+          <h2
+            id="partnerships-logos-title"
+            className="text-3xl md:text-5xl text-[#3c597B] mb-12 md:mb-16 text-center"
+            style={{ fontFamily: 'Rofane' }}
+          >
+            <span className="italic font-normal">Our </span>Partners
+          </h2>
+          <PartnerLogos />
         </div>
       </section>
 
@@ -58,7 +90,6 @@ export default function Partnerships() {
         prevPage={{ label: "Our History", href: "/history" }}
         nextPage={{ label: "Our Vision in Action", href: "/vision" }}
       />
-
     </div>
   );
 }

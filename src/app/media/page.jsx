@@ -1,310 +1,198 @@
 'use client';
-import React, { useState } from 'react';
+import React from 'react';
 import Image from 'next/image';
-import { Search, Calendar, ExternalLink, Tag, Filter } from 'lucide-react';
 import Footer from '../components/footerblank';
 
+// In the Spotlight (point 41): one article per screen.
+// `summary` is the two-line standfirst shown on the page; `link: '#'` hides "Read more".
+// Newest first.
 const mediaArticles = [
   {
     id: 1,
-    title: "Histare Unveils The Erbe Project",
-    date: "September 23, 2024",
-    excerpt: "The Histare Group is committed to empowering communities, protecting the environment, and celebrating India's rich and diverse heritage.",
-    category: "Project Launch",
-    tags: ["Erbe Project", "Heritage", "Community"],
-    image: "/images/media/hindustan_times.jpg",
-    link: "https://www.hindustantimes.com/brand-stories/histare-unveils-the-erbe-project-101727087388509.html"
+    publication: 'Hindustan Times',
+    title: 'Histare Unveils The Erbe Project',
+    date: 'September 23, 2024',
+    // DRAFT copy — Histare to confirm
+    summary: "The Erbe Project brings together Histare's commitment to empowering communities, protecting the environment and celebrating India's diverse heritage.",
+    image: '/images/media/hindustan_times.jpg',
+    link: 'https://www.hindustantimes.com/brand-stories/histare-unveils-the-erbe-project-101727087388509.html',
   },
   {
     id: 2,
-    title: "IIAD partners with Histare Group for Khakhan Batik showcase in New Delhi",
-    date: "September 23, 2024",
-    excerpt: "The Indian Institute of Art and Design partnered with The Histare Group to hold an exhibition in New Delhi of 'Khakhan' Batik textiles from the Kachch region, made by IIAD students.",
-    category: "Partnership",
-    tags: ["IIAD", "Khakhan", "Batik", "Exhibition"],
-    image: "/images/media/fashion_network.jpg",
-    link: "https://in.fashionnetwork.com/news/Iiad-partners-with-histare-group-for-khakhan-batik-showcase-in-new-delhi,1664689.html"
+    publication: 'FashionNetwork',
+    title: 'IIAD partners with Histare Group for Khakhan Batik showcase in New Delhi',
+    date: 'September 23, 2024',
+    // DRAFT copy — Histare to confirm
+    summary: 'The Indian Institute of Art and Design and The Histare Group exhibit Khakhan batik textiles from Kachchh, made by IIAD students.',
+    image: '/images/media/fashion_network.jpg',
+    link: 'https://in.fashionnetwork.com/news/Iiad-partners-with-histare-group-for-khakhan-batik-showcase-in-new-delhi,1664689.html',
   },
   {
     id: 3,
-    title: "IIAD Students Showcase Lesser Known Khakhan – Batik Craft of Kachchh for The Erbe Project",
-    date: "September 23, 2024",
-    excerpt: "Celebrating 2024-25 as the International Year of Batik, Indian Institute of Art and Design (IIAD) partnered with The Histare Group to present an exclusive exhibition showcasing KHAKHAN, the Batik of Kachch.",
-    category: "Exhibition",
-    tags: ["IIAD", "Khakhan", "Batik", "Kachchh", "Mercedes-Benz"],
-    image: "/images/media/business_news_this_week.jpg",
-    link: "https://businessnewsthisweek.com/business/iiad-students-showcase-lesser-known-khakhan-batik-craft-of-kachchh-for-the-erbe-project-in-collaboration-with-the-histare-group/"
-  },
-  // {
-  //   id: 4,
-  //   title: "Unveiling India's Craft Renaissance: Histare and PubliqueSpace Lead Charge in Cultural Revival",
-  //   date: "April 2, 2024",
-  //   excerpt: "Indian history is replete with the mysteries and magnificence of Indian arts and craft. From ornate jewellery to intricate sculptures, they reflect the diverse cultures of the country...",
-  //   category: "Cultural Initiative",
-  //   tags: ["Craft Renaissance", "PubliqueSpace", "Cultural Revival", "The Week"],
-  //   image: "/images/media/the_week_logo.jpg",
-  //   link: "#"
-  // },
-  {
-    id: 5,
-    title: "Celebrating India's 75th Republic day",
-    date: "January 26, 2024",
-    excerpt: "Histare, represented by Akhil Vadehra, got a chance to become a part of the republic day parade and participate in a motivating exchange of ideas with Shri. Piyush Goyal, Hon'ble Minister of Commerce and Industry,  Consumer Affairs, Food and Public Distribution and Textiles.",
-    category: "Recognition",
-    tags: ["Republic Day", "Akhil Vadehra", "Creative Economy"],
-    image: "/images/media/republic_day_celebrations.jpg",
-    link: "#"
-  },
-  {
-    id: 6,
-    title: "The Histare Group envisions India's Creativity through disruptive methodologies",
-    date: "March 30, 2021",
-    excerpt: "The Histare Group is a new-age organization that envisions formulating value-based relationships to synergize the combined potential focussed on creating sustainable solutions for exponential cultural and business growth.",
-    category: "Vision",
-    tags: ["Innovation", "Methodology", "Sustainability"],
-    image: "/images/media/mint.jpg",
-    link: "https://www.livemint.com/brand-post/the-histare-group-will-shape-india-s-creativity-through-disruptive-methodologies-11617105025892.html"
-  },
-  {
-    id: 7,
-    title: "Noida International Literature Festival",
-    date: "October 9, 2017",
-    excerpt: "A unique celebration of the written words, celebrating the literature and writers from across the globe. The festival took place against the stunning backdrop of Noida city.",
-    category: "Event",
-    tags: ["Literature", "Festival", "Noida"],
-    image: "/images/media/travel_and_deal.jpg",
-    // The original article URL now redirects to an unrelated spam domain; link hidden until Histare supplies a working one.
-    link: "#"
-  },
-  {
-    id: 8,
-    title: "Collectors' Affaire",
-    date: "May 2017",
-    excerpt: "Akhil Vadehra, Daljit Sean Singh and Sahil Madan hosted an evening with Splurge at Taksim, Ansal Plaza, with curated art pieces from galleries like The Egg Studio, Delhi.",
-    category: "Event",
-    tags: ["Collectors", "Art", "Gallery", "Taksim"],
-    image: "/images/media/outlook_splurge.jpg",
-    link: "#"
+    publication: 'Business News This Week',
+    title: 'IIAD Students Showcase Lesser Known Khakhan – Batik Craft of Kachchh for The Erbe Project',
+    date: 'September 23, 2024',
+    // DRAFT copy — Histare to confirm
+    summary: 'Marking 2024–25 as the International Year of Batik, IIAD students present Khakhan, the little-known batik of Kachchh, at The Erbe Project.',
+    image: '/images/media/business_news_this_week.jpg',
+    link: 'https://businessnewsthisweek.com/business/iiad-students-showcase-lesser-known-khakhan-batik-craft-of-kachchh-for-the-erbe-project-in-collaboration-with-the-histare-group/',
   },
   {
     id: 9,
+    publication: 'The Week',
     title: "Unveiling India's Craft Renaissance: Histare and PubliqueSpace Lead Charge in Cultural Revival",
-    date: "April 2, 2024",
-    excerpt: "Indian history is replete with the mysteries and magnificence of Indian arts and craft. From ornate jewellery to intricate sculptures, they reflect the diverse cultures of the country...",
-    category: "Cultural Initiative",
-    tags: ["Craft Renaissance", "PubliqueSpace", "Cultural Revival", "The Week"],
-    image: "/images/media/the_week_logo.jpg",
-    link: "#"
+    date: 'April 2, 2024',
+    // DRAFT copy — Histare to confirm
+    summary: "How Histare and PubliqueSpace are reviving India's arts and crafts, from ornate jewellery to intricate sculpture.",
+    image: '/images/media/the_week_logo.jpg',
+    link: '#',
+  },
+  {
+    id: 5,
+    publication: 'Republic Day 2024',
+    title: "Celebrating India's 75th Republic Day",
+    date: 'January 26, 2024',
+    // DRAFT copy — Histare to confirm
+    summary: 'Represented by Akhil Vadehra, Histare joined the Republic Day celebrations and an exchange of ideas with Shri Piyush Goyal, Minister of Commerce and Industry.',
+    image: '/images/media/republic_day_celebrations.jpg',
+    imageIsPhoto: true,
+    imageAlt: 'The Histare delegation at the 75th Republic Day celebrations',
+    link: '#',
+  },
+  {
+    id: 6,
+    publication: 'Mint',
+    title: "The Histare Group envisions India's Creativity through disruptive methodologies",
+    date: 'March 30, 2021',
+    // DRAFT copy — Histare to confirm
+    summary: 'A new-age organisation building value-based relationships to create sustainable solutions for cultural and business growth.',
+    image: '/images/media/mint.jpg',
+    link: 'https://www.livemint.com/brand-post/the-histare-group-will-shape-india-s-creativity-through-disruptive-methodologies-11617105025892.html',
+  },
+  {
+    id: 7,
+    publication: 'Travel & Deal',
+    title: 'Noida International Literature Festival',
+    date: 'October 9, 2017',
+    // DRAFT copy — Histare to confirm
+    summary: 'A celebration of the written word and of writers from across the globe, set against the backdrop of Noida.',
+    image: '/images/media/travel_and_deal.jpg',
+    // The original article URL now redirects to an unrelated spam domain; link hidden until Histare supplies a working one.
+    link: '#',
   },
   {
     id: 10,
+    publication: 'Gee Kaul',
     title: "Collectors' Affaire at Taksim",
-    date: "May 25, 2017",
-    excerpt: "A unique occasion at the awesome Restro Bar Taksim, at Ansal Plaza in New Delhi, featuring curated art collections and meeting enterprising people in the art community.",
-    category: "Event Coverage",
-    tags: ["Collectors", "Taksim", "Art Community"],
-    image: "/images/media/geekaul.jpg",
-    link: "https://gcaffe.wordpress.com/2017/05/25/collectors-affair-at-taksim/"
-  }
+    date: 'May 25, 2017',
+    // DRAFT copy — Histare to confirm
+    summary: 'An evening of curated art collections and enterprising members of the art community at Taksim, Ansal Plaza, New Delhi.',
+    image: '/images/media/geekaul.jpg',
+    link: 'https://gcaffe.wordpress.com/2017/05/25/collectors-affair-at-taksim/',
+  },
+  {
+    id: 8,
+    publication: 'Outlook Splurge',
+    title: "Collectors' Affaire",
+    date: 'May 2017',
+    // DRAFT copy — Histare to confirm
+    summary: 'Akhil Vadehra, Daljit Sean Singh and Sahil Madan host an evening with Splurge at Taksim, with art from galleries such as The Egg Studio, Delhi.',
+    image: '/images/media/outlook_splurge.jpg',
+    link: '#',
+  },
 ];
 
-const categories = ['All', 'Project Launch', 'Partnership', 'Exhibition', 'Cultural Initiative', 'Recognition', 'Vision', 'Event', 'Event Coverage'];
-
-export default function MediaPage() {
-  const [filteredArticles, setFilteredArticles] = useState(mediaArticles);
-  const [selectedCategory, setSelectedCategory] = useState('All');
-  const [searchQuery, setSearchQuery] = useState('');
-
-  React.useEffect(() => {
-    let filtered = mediaArticles;
-
-    // Filter by category
-    if (selectedCategory !== 'All') {
-      filtered = filtered.filter(article => article.category === selectedCategory);
-    }
-
-    // Filter by search query
-    if (searchQuery) {
-      filtered = filtered.filter(article =>
-        article.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        article.excerpt.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        article.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()))
-      );
-    }
-
-    setFilteredArticles(filtered);
-  }, [selectedCategory, searchQuery]);
-
-  const ArticleCard = ({ article }) => {
-    // Check if this article should show full description instead of "Read more"
-    const showFullDescription = [5, 8, 9].includes(article.id);
-
-    return (
-      <div className="bg-white rounded-lg shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group">
-        <div className="relative h-48 overflow-hidden">
+function ArticleScreen({ article, index, total }) {
+  const hasLink = article.link && article.link !== '#';
+  const headingId = `spotlight-${article.id}`;
+  return (
+    <article
+      className="snap-start min-h-screen w-full flex items-center justify-center px-6 md:px-20 py-24"
+      aria-labelledby={headingId}
+    >
+      <div className="w-full max-w-6xl grid grid-cols-1 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-10 md:gap-16 lg:gap-24 items-center">
+        {/* Publication logo, large, on the left (stacked above on phones) */}
+        <div className="relative w-full max-w-[220px] sm:max-w-[280px] md:max-w-[420px] aspect-square overflow-hidden">
           <Image
             src={article.image}
-            alt={article.title}
+            alt={article.imageAlt || `${article.publication} logo`}
             fill
-            className="object-cover group-hover:scale-105 transition-transform duration-300"
+            loading="lazy"
+            sizes="(min-width: 768px) 35vw, 280px"
+            className="object-cover"
           />
-          <div className="absolute top-4 left-4">
-            {/* <span className="bg-[#3c597B] text-white px-3 py-1 rounded-full text-xs font-medium">
-              {article.category}
-            </span> */}
-          </div>
         </div>
 
-        <div className="p-6">
-          <div className="flex items-center text-gray-500 text-sm mb-3">
-            <Calendar className="w-4 h-4 mr-2" />
-            {article.date}
-          </div>
-
-          <h3 className="text-xl font-bold text-gray-900 mb-3 line-clamp-2 group-hover:text-[#3c597B] transition-colors">
-            {article.title}
-          </h3>
-
-          <p className={`text-gray-600 mb-4 ${showFullDescription ? '' : 'line-clamp-3'}`}>
-            {article.excerpt}
+        {/* Headline, date, summary, read more */}
+        <div className="min-w-0">
+          <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-xs md:text-sm uppercase tracking-[0.2em] text-[#3c597B]/80" style={{ fontFamily: 'Optima' }}>
+            <span>{article.publication}</span>
+            <span aria-hidden="true" className="inline-block w-6 h-px bg-[#3c597B]/40 translate-y-[-3px]" />
+            <time>{article.date}</time>
           </p>
 
+          <h2
+            id={headingId}
+            className="mt-5 text-3xl sm:text-4xl lg:text-5xl leading-[1.15] text-[#3c597B]"
+            style={{ fontFamily: 'Rofane' }}
+          >
+            {article.title}
+          </h2>
 
-          <div className="flex justify-between items-center">
-            {article.link !== "#" && !showFullDescription && (
+          <p className="mt-6 text-base md:text-lg leading-relaxed text-[#1e1e1e] max-w-[52ch]" style={{ fontFamily: 'Optima' }}>
+            {article.summary}
+          </p>
+
+          <div className="mt-8 flex items-center justify-between gap-6">
+            {hasLink ? (
               <a
                 href={article.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center text-[#3c597B] font-medium hover:text-[#2a4261] transition-colors"
+                className="inline-flex items-center gap-2 text-base md:text-lg text-[#3c597B] border-b border-[#3c597B]/40 pb-1 hover:border-[#3c597B] transition-colors motion-reduce:transition-none"
+                style={{ fontFamily: 'Optima' }}
               >
-                Read more
-                <ExternalLink className="w-4 h-4 ml-1" />
+                Read more <span aria-hidden="true">&rarr;</span>
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
+            ) : (
+              <span />
             )}
-
-            <button className="text-gray-400 hover:text-gray-600 transition-colors" suppressHydrationWarning={true}>
-              {/* <Tag className="w-4 h-4" /> */}
-            </button>
+            <span className="text-xs tracking-[0.2em] text-[#3c597B]/60 tabular-nums" style={{ fontFamily: 'Optima' }} aria-hidden="true">
+              {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+            </span>
           </div>
         </div>
       </div>
-    );
-  };
+    </article>
+  );
+}
 
+export default function MediaPage() {
   return (
-    <>
+    <div className="h-screen overflow-y-scroll scroll-smooth motion-reduce:scroll-auto snap-y snap-proximity overflow-x-hidden">
+      {/* Title */}
+      <section className="snap-start min-h-screen w-full flex items-center justify-center px-6 md:px-20">
+        <h1
+          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl text-[#3c597B] text-center leading-tight"
+          style={{ fontFamily: 'Rofane' }}
+        >
+          <span className="italic font-normal">In the </span>
+          <span className="not-italic font-normal">Spotlight</span>
+        </h1>
+      </section>
 
-      <div className="min-h-screen --bg-gray-50">
-        {/* Header - Made Responsive */}
-        <section className='min-h-screen'>
-          <div className="min-h-screen w-screen --bg-white --shadow-sm flex align-center items-center">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 --bg-blue-200">
-              <div className="text-center">
-                <h1
-                  className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl --font-bold text-[#3c597B] mb-4 leading-tight"
-                  style={{ fontFamily: "Rofane", fontStyle: "italic" }}
-                >
-                  <span className="italic">In The</span>{' '}
-                  <span className="not-italic">Spotlight</span>
-                </h1>
-                {/* <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Discover our latest initiatives, partnerships, and cultural projects that celebrate India's rich heritage and drive creative innovation
-            </p> */}
-              </div>
-            </div>
-          </div>
-        </section>
+      {/* One article per screen */}
+      {mediaArticles.map((article, i) => (
+        <ArticleScreen key={article.id} article={article} index={i} total={mediaArticles.length} />
+      ))}
 
-        {/* Filters and Search */}
-        <section>
-          <div className="max-w-7xl mx-auto px-4 py-8">
-            <div className="flex flex-col md:flex-row gap-4 mb-8">
-              {/* Search */}
-              {/* <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
-            <input
-              type="text"
-              placeholder="Search articles, projects, and initiatives..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#3c597B] focus:border-transparent text-lg"
-              suppressHydrationWarning={true}
-            />
-          </div> */}
-
-              {/* Category Filter */}
-              {/* <div className="flex items-center space-x-2 min-w-max">
-            <Filter className="text-gray-400 w-5 h-5" />
-            <select
-              value={selectedCategory}
-              onChange={(e) => setSelectedCategory(e.target.value)}
-              className="border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-[#3c597B] focus:border-transparent text-lg min-w-48"
-              suppressHydrationWarning={true}
-            >
-              {categories.map(category => (
-                <option key={category} value={category}>{category}</option>
-              ))}
-            </select>
-          </div> */}
-            </div>
-
-            {/* Results count */}
-            {/* <div className="flex justify-between items-center mb-8">
-          <p className="text-gray-600 text-lg">
-            Showing {filteredArticles.length} of {mediaArticles.length} articles
-          </p>
-          
-          {(searchQuery || selectedCategory !== 'All') && (
-            <button
-              onClick={() => {
-                setSearchQuery('');
-                setSelectedCategory('All');
-              }}
-              className="text-[#3c597B] hover:text-[#2a4261] font-medium"
-            >
-              Clear all filters
-            </button>
-          )}
-        </div> */}
-
-            {/* Articles Grid */}
-            {filteredArticles.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {filteredArticles.map(article => (
-                  <ArticleCard key={article.id} article={article} />
-                ))}
-              </div>
-            ) : (
-              <div className="text-center py-16">
-                <div className="max-w-md mx-auto">
-                  <div className="bg-gray-200 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-6">
-                    <Search className="w-12 h-12 text-gray-400" />
-                  </div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">No articles found</h3>
-                  <p className="text-gray-600 mb-6">
-                    We couldn't find any articles matching your search criteria. Try adjusting your filters or search terms.
-                  </p>
-                  <button
-                    onClick={() => {
-                      setSearchQuery('');
-                      setSelectedCategory('All');
-                    }}
-                    className="bg-[#3c597B] text-white px-6 py-3 rounded-lg hover:bg-[#2a4261] transition-colors"
-                  >
-                    View all articles
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
-        </section>
-
-      </div>
-      <Footer
-        prevPage={{ label: "Insights", href: "/insights" }}
-        nextPage={{ label: "G.O.I. Recognition", href: "/goi" }}
-      />
-    </>
+      <section className="snap-start">
+        <Footer
+          prevPage={{ label: "Insights", href: "/insights" }}
+          nextPage={{ label: "G.O.I. Recognition", href: "/goi" }}
+        />
+      </section>
+    </div>
   );
 }
