@@ -319,3 +319,10 @@ body {
 [style*="text-align: justify"] {
   hyphens: auto;
 }
+
+/* Every page scrolls inside its own snap container. Make that container the containing
+   block, so absolutely positioned children (e.g. screen-reader-only labels) stay inside
+   it instead of stretching the window and adding a second scrollbar. */
+.snap-y {
+  position: relative;
+}
