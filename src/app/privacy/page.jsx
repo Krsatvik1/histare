@@ -102,7 +102,7 @@ const SECTIONS = [
 export default function PrivacyPolicyPage() {
   return (
     <div className="w-full min-h-screen text-gray-700">
-      <div className="max-w-8xl mx-auto px-4 md:px-28 pt-36 pb-16">
+      <div className="max-w-3xl mx-auto px-5 md:px-8 pt-36 pb-16">
         <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#3c5978] text-center mb-4" style={{ fontFamily: 'Rofane' }}>
           Privacy Policy
         </h1>

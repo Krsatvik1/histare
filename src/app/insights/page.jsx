@@ -181,15 +181,19 @@ export default function Insights() {
                 className="group flex flex-col"
                 aria-label={`${report.title} (${report.type}), opens in a new tab`}
               >
-                <img
-                  src={report.img}
-                  alt={`Cover of ${report.title}`}
-                  width={report.w}
-                  height={report.h}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-auto max-h-[80vh] object-contain object-left transition-opacity duration-300 motion-reduce:transition-none group-hover:opacity-85"
-                />
+                {/* Same-size frame for every cover so titles line up across a row; the
+                    whole cover still shows (object-contain), sitting on the frame's base. */}
+                <div className="w-full aspect-[4/5]">
+                  <img
+                    src={report.img}
+                    alt={`Cover of ${report.title}`}
+                    width={report.w}
+                    height={report.h}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-contain object-bottom transition-opacity duration-300 motion-reduce:transition-none group-hover:opacity-85"
+                  />
+                </div>
                 <p className="mt-5 text-xs uppercase tracking-[0.2em] text-gray-500" style={{ fontFamily: 'Optima' }}>
                   {report.type}
                 </p>

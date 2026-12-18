@@ -305,3 +305,17 @@ body {
     transform: rotate(360deg);
   }
 }
+
+/* Justified text opens wide gaps between words on narrow screens: keep it left-aligned
+   on phones, and let justified text hyphenate on larger screens. */
+@media (max-width: 767px) {
+  .text-justify,
+  [style*="text-align: justify"],
+  [style*="text-align:justify"] {
+    text-align: left !important;
+  }
+}
+.text-justify,
+[style*="text-align: justify"] {
+  hyphens: auto;
+}

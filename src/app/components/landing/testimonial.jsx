@@ -253,23 +253,33 @@ function Testimonial() {
           </AnimatePresence>
         </div>
 
-        {/* Dot indicators */}
-        <div className="flex justify-center flex-wrap mt-4 gap-1" role="group" aria-label="Choose a testimonial">
-          {testimonials.map((t, i) => (
-            <button
-              key={i}
-              type="button"
-              onClick={() => {
-                setDirection(i > index ? 1 : -1);
-                setIndex(i);
-              }}
-              aria-label={`Testimonial ${i + 1}: ${t.name}`}
-              aria-current={i === index ? 'true' : undefined}
-              className="p-1.5 rounded-full focus-visible:outline-2 focus-visible:outline-[#3c597B]"
-            >
-              <span className={`block h-2 w-2 rounded-full ${i === index ? 'bg-[#3c597B]' : 'bg-gray-300'}`} />
-            </button>
-          ))}
+        {/* Previous / next with a counter: 21 dots wrapped onto two rows on phones. */}
+        <div className="flex items-center justify-center gap-5 mt-5" style={{ fontFamily: 'Optima' }}>
+          <button
+            type="button"
+            onClick={() => {
+              setDirection(-1);
+              setIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+            }}
+            aria-label="Previous testimonial"
+            className="w-10 h-10 rounded-full border border-[#3c597B]/40 text-[#3c597B] flex items-center justify-center hover:bg-[#3c597B] hover:text-[#F3F0ED] transition-colors focus-visible:outline-2 focus-visible:outline-[#3c597B]"
+          >
+            <span aria-hidden="true">&larr;</span>
+          </button>
+          <p className="text-sm tracking-[0.15em] text-[#3c597B] tabular-nums min-w-[5.5ch] text-center" aria-live="polite">
+            {String(index + 1).padStart(2, '0')} / {String(testimonials.length).padStart(2, '0')}
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setDirection(1);
+              setIndex((prev) => (prev + 1) % testimonials.length);
+            }}
+            aria-label="Next testimonial"
+            className="w-10 h-10 rounded-full border border-[#3c597B]/40 text-[#3c597B] flex items-center justify-center hover:bg-[#3c597B] hover:text-[#F3F0ED] transition-colors focus-visible:outline-2 focus-visible:outline-[#3c597B]"
+          >
+            <span aria-hidden="true">&rarr;</span>
+          </button>
         </div>
       </div>
     </section>

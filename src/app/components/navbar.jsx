@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -18,33 +19,28 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const { navigate } = useTransition();
 
+  const pathname = usePathname();
+
+  // Every page scrolls inside its own container, not the window, so listen in the
+  // capture phase for scrolls anywhere. Once the page is scrolled the bar gets a
+  // cream backdrop: content no longer runs under the logo and menu button, and the
+  // dark icon stays visible over the coloured program sections.
   useEffect(() => {
-    const handleScroll = () => {
-      // ✅ Only apply scroll effect on mobile (screens smaller than 768px)
-      const isMobile = window.innerWidth < 768;
-      if (isMobile) {
-        const scrollHeight = window.scrollY;
-        setScrolled(scrollHeight > 0); // turn opaque as soon as scrolling starts
-      } else {
-        setScrolled(false);
-      }
+    const handleScroll = (e) => {
+      const el = e.target === document ? document.scrollingElement : e.target;
+      if (!el || typeof el.scrollTop !== 'number') return;
+      // Ignore sideways scrollers (galleries, marquees).
+      if (el.scrollHeight <= el.clientHeight + 1) return;
+      setScrolled(el.scrollTop > 8);
     };
-
-    const handleResize = () => {
-      handleScroll(); // recalc on resize
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    window.addEventListener('resize', handleResize);
-
-    // Check initial state
-    handleScroll();
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleResize);
-    };
+    document.addEventListener('scroll', handleScroll, { capture: true, passive: true });
+    return () => document.removeEventListener('scroll', handleScroll, { capture: true });
   }, []);
+
+  // A new page starts at the top.
+  useEffect(() => {
+    setScrolled(false);
+  }, [pathname]);
 
 
   // Custom Navigation Handler
@@ -58,7 +54,7 @@ const Navbar = () => {
     <>
       {/* Navbar */}
       <nav
-        className={`fixed top-2.5 md:top-0 left-0 w-full flex items-center justify-between p-5 --bg-red-200 py-0 sm:p-6 z-50 pointer-events-none transition-all duration-300 ${scrolled ? 'bg-[#F3F0ED] --backdrop-blur-sm --shadow-sm' : 'bg-transparent'
+        className={`fixed top-0 pt-2.5 left-0 w-full flex items-center justify-between p-5 --bg-red-200 py-0 sm:p-6 z-50 pointer-events-none transition-all duration-300 ${scrolled ? 'bg-[#F3F0ED]/95 backdrop-blur-sm shadow-[0_1px_0_rgba(0,0,0,0.06)]' : 'bg-transparent'
           }`}
       >
         <div className="pointer-events-auto">
