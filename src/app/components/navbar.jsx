@@ -22,10 +22,17 @@ const Navbar = () => {
 
   const pathname = usePathname();
 
-  // Once the page is scrolled the bar gets a cream backdrop: content no longer runs
-  // under the logo and menu button, and the dark icon stays visible over coloured sections.
+  // No bar background (it would take too much height). Instead, once the page is scrolled:
+  // - the logo shows only near the top of the page (and while the menu is open), so text
+  //   never sits under it;
+  // - the menu icon sits on its own small cream disc, so it stays visible over any colour.
+  const [hideLogo, setHideLogo] = useState(false);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 8);
+      setHideLogo(y > 80);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -40,6 +47,7 @@ const Navbar = () => {
   // A new page starts at the top.
   useEffect(() => {
     setScrolled(window.scrollY > 8);
+    setHideLogo(false);
     setMenuOpen(false);
   }, [pathname]);
 
@@ -55,10 +63,11 @@ const Navbar = () => {
     <>
       {/* Navbar */}
       <nav
-        className={`fixed top-0 pt-2.5 left-0 w-full flex items-center justify-between p-5 --bg-red-200 py-0 sm:p-6 z-50 pointer-events-none transition-all duration-300 ${scrolled ? 'bg-[#F3F0ED]/95 backdrop-blur-sm shadow-[0_1px_0_rgba(0,0,0,0.06)]' : 'bg-transparent'
-          }`}
+        className={`fixed top-0 pt-2.5 left-0 w-full flex items-center justify-between p-5 --bg-red-200 py-0 sm:p-6 z-50 pointer-events-none bg-transparent`}
       >
-        <div className="pointer-events-auto">
+        <div
+          className={`transition-all duration-300 ${hideLogo && !menuOpen ? 'opacity-0 -translate-y-4 pointer-events-none' : 'opacity-100 translate-y-0 pointer-events-auto'}`}
+        >
           <a
             href="/"
             onClick={(e) => handleNavigation(e, '/', HOME_LABEL)}
@@ -78,6 +87,10 @@ const Navbar = () => {
             className="menu-trigger group relative flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 m-1 sm:m-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3c597B] rounded-full"
           >
             {/* Three short elongated bars (hamburger); they fold into a cross when open. No ripple. */}
+            <span
+              aria-hidden="true"
+              className={`absolute inset-0 m-auto w-11 h-11 rounded-full transition-all duration-300 ${scrolled && !menuOpen ? 'bg-[#F3F0ED]/90 backdrop-blur-sm shadow-[0_2px_10px_rgba(0,0,0,0.12)]' : 'bg-transparent'}`}
+            />
             <span className="relative block w-[18px] h-[18px]" aria-hidden="true">
               <span
                 className={`absolute left-0 w-[18px] h-[3px] rounded-full bg-gray-600 transition-all duration-300 ${menuOpen ? 'top-[7.5px] rotate-45' : 'top-[2px]'}`}
