@@ -196,3 +196,20 @@ Satvik answered every open approval question so round 2 can be built in one go.
 - **Highlights open the same work pop-up** as the Arthakya carousel (shared `WorkPopup.jsx`).
 - **Weight:** homepage first load 21 MB → ~10 MB (YouTube player loads when scrolled to; flower
   video 3.2 MB → 0.9 MB; PNGs inside title SVGs re-encoded as WebP, e.g. ERBE.svg 3.4 MB → 0.4 MB).
+
+## Round 4 fixes (Satvik's review, 19 Dec 2026)
+
+- **Top bar is transparent** (a solid bar took too much height). The logo shows near the top of the
+  page and when the menu is open; once scrolled, the menu button sits on a small cream disc.
+- **Every artwork has its own page and opens it directly.** No pop-ups: clicking a work on the
+  homepage (Arthakya strip, Navankalpa strip, Highlights), Arthakya or Navankalpa goes to its work
+  page. Commissions and homepage-only works got pages at `/works/<key>` (`collectionOnlyWork` in
+  `works/data/collections.js`). Every listed work shows "View the work". Work pages are pre-built.
+  `WorkPopup.jsx` removed.
+- **Loader waits for every image and autoplay video** on the page, the homepage hero film included
+  (`lib/pageReady.js`, 15 s cap so a very slow connection still gets the page).
+- **Smoother page changes:** the old page no longer jumps to the top before the next page arrives;
+  links are fetched when hovered or touched; privacy and terms are prefetched.
+- **Highlights shadow:** lighter on desktop, none on phones.
+- **Note to Histare drafted** as a Gmail draft (not sent): Mailchimp prices in INR from
+  mailchimp.com/pricing/marketing/?currency=INR on 19 Dec 2026, CMS note, no request for hi-res photos.
