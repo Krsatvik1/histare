@@ -3,6 +3,7 @@
 import React from 'react';
 import Footer from '../components/footerblank';
 
+import PageSubtitle from '../components/PageSubtitle';
 // Each report opens in a new tab. `note` is the short "what this is about"
 // line shown under the cover (point 39). All notes are drafts inferred from
 // each PDF's opening pages; Histare to confirm.
@@ -147,21 +148,25 @@ const reports = [
 export default function Insights() {
   return (
     <>
-      <div className="overflow-x-hidden h-screen snap-y snap-proximity overflow-y-scroll">
+      <div className="overflow-x-clip min-h-screen">
 
 
         {/* Section 1: Title */}
-        <section className="h-screen snap-start flex items-center justify-center text-[#1e1e1e] px-6 md:px-20">
-          <h2
-            className="text-4xl md:text-8xl text-[#3c597B] text-center"
-            style={{ fontFamily: 'Rofane', fontStyle: 'italic' }}
-          >
-            <span className="not-italic font-normal">Insights</span>
-          </h2>
+        <section className="h-screen flex items-center justify-center text-[#1e1e1e] px-6 md:px-20">
+          <div className="flex flex-col items-center text-center">
+            <h1
+              className="text-4xl md:text-8xl text-[#3c597B] text-center"
+              style={{ fontFamily: 'Rofane', fontStyle: 'italic' }}
+            >
+              <span className="not-italic font-normal">Insights</span>
+            </h1>
+            {/* DRAFT copy — Histare to confirm */}
+            <PageSubtitle>Reports, research and case studies</PageSubtitle>
+          </div>
         </section>
 
         {/* Section 2: Description */}
-        <section className="h-screen snap-start flex items-center text-[#1e1e1e] px-6 md:px-20">
+        <section className="h-screen flex items-center text-[#1e1e1e] px-6 md:px-20">
           <p className="text-base md:text-lg text-[#1e1e1e] max-w-3xl mx-auto leading-relaxed justify-self-auto text-justify" style={{ fontFamily: 'Optima' }}>
             Histare conducts extensive research to explore diverse aspects of the Indian creative industry, aiming to
             uncover innovative strategies for bolstering arts support with a targeted approach. Additionally, we generate
@@ -212,10 +217,8 @@ export default function Insights() {
 
         <div className="w-full">
           {/* Section 4: Footer - No padding, full width */}
-          <section className="snap-start">
+          <section className="">
             <Footer
-              prevPage={{ label: "Journal", href: "/journal" }}
-              nextPage={{ label: "In the Spotlight", href: "/media" }}
             />
           </section>
 

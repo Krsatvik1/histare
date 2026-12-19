@@ -10,7 +10,7 @@ export default function DelveDeeper({ program }) {
     <Velvet
       color={program.velvet}
       aria-label="Delve deeper"
-      className="snap-start w-full px-6 sm:px-10 py-28 md:py-36 flex items-center justify-center text-white"
+      className="w-full px-6 sm:px-10 py-28 md:py-36 flex items-center justify-center text-white"
     >
       <div className="max-w-xl text-center">
         <p className="text-base md:text-lg leading-relaxed text-white/80" style={{ fontFamily: 'Optima' }}>

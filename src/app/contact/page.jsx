@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import Footer from '../components/footerblank';
 
 
+import PageSubtitle from '../components/PageSubtitle';
 const ContactPage = () => {
   const [formData, setFormData] = useState({
     firstName: '',
@@ -61,12 +62,16 @@ const ContactPage = () => {
         <div className="max-w-md sm:max-w-lg md:max-w-2xl lg:max-w-4xl mx-auto">
           {/* Title */}
           <div className="text-center mb-8 md:mb-12">
-            <h2
-              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#3c597B] leading-tight"
-              style={{ fontFamily: "Rofane", fontStyle: "italic" }}
-            >
-              <span className="not-italic font-normal">Contact Us</span>
-            </h2>
+            <div className="flex flex-col items-center text-center">
+              <h1
+                className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#3c597B] leading-tight"
+                style={{ fontFamily: "Rofane", fontStyle: "italic" }}
+              >
+                <span className="not-italic font-normal">Contact Us</span>
+              </h1>
+              {/* DRAFT copy — Histare to confirm */}
+              <PageSubtitle>Write to us, call or visit</PageSubtitle>
+            </div>
           </div>
 
           {/* Form */}
@@ -83,8 +88,7 @@ const ContactPage = () => {
                   value={formData.firstName}
                   onChange={handleInputChange}
                   required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-md 
-                             focus:outline-none focus:ring-2 focus:ring-[#3C597B] focus:border-transparent"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#3C597B] focus:border-transparent"
                 />
               </div>
               <div>
@@ -97,8 +101,7 @@ const ContactPage = () => {
                   value={formData.lastName}
                   onChange={handleInputChange}
                   required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-md 
-                             focus:outline-none focus:ring-2 focus:ring-[#3C597B] focus:border-transparent"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#3C597B] focus:border-transparent"
                 />
               </div>
             </div>
@@ -115,8 +118,7 @@ const ContactPage = () => {
                   value={formData.email}
                   onChange={handleInputChange}
                   required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-md 
-                             focus:outline-none focus:ring-2 focus:ring-[#3C597B] focus:border-transparent"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#3C597B] focus:border-transparent"
                 />
               </div>
               <div>
@@ -128,8 +130,7 @@ const ContactPage = () => {
                   name="contact"
                   value={formData.contact}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-md 
-                             focus:outline-none focus:ring-2 focus:ring-[#3C597B] focus:border-transparent"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#3C597B] focus:border-transparent"
                 />
               </div>
             </div>
@@ -144,8 +145,7 @@ const ContactPage = () => {
                 value={formData.message}
                 onChange={handleInputChange}
                 rows={5}
-                className="w-full px-4 py-3 border border-gray-300 rounded-md 
-                           focus:outline-none focus:ring-2 focus:ring-[#3C597B] focus:border-transparent resize-vertical"
+                className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#3C597B] focus:border-transparent resize-vertical"
                 placeholder="Your message..."
                 required
               />
@@ -155,9 +155,7 @@ const ContactPage = () => {
             <div className="flex flex-col items-center space-y-3 pt-4">
               <button
                 type="submit"
-                className="w-full sm:w-auto bg-[#3C597B] hover:bg-[#2a4261] 
-                           text-white font-medium py-3 px-8 rounded-md transition-colors 
-                           focus:outline-none focus:ring-2 focus:ring-[#3C597B] focus:ring-offset-2"
+                className="w-full sm:w-auto bg-[#3C597B] hover:bg-[#2a4261] text-white font-medium py-3 px-8 rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-[#3C597B] focus:ring-offset-2"
               >
                 Send Message
               </button>

@@ -5,22 +5,27 @@ import React from 'react';
 import Footer from '../components/footerblank';
 import { HistoryTimeline, PeopleStrip } from '../components/about/HistoryTimeline';
 
+import PageSubtitle from '../components/PageSubtitle';
 export default function History() {
   return (
-    <div className="snap-y snap-proximity overflow-y-scroll scroll-smooth motion-reduce:scroll-auto h-screen w-full">
+    <div className="w-full min-h-screen">
 
       {/* Section 1 - Header */}
-      <div className="snap-start min-h-screen w-full flex flex-col">
+      <div className="min-h-screen w-full flex flex-col">
         <div className="flex-1 flex items-center justify-center px-6 md:px-20">
-          <h1 className="text-4xl md:text-8xl text-[#3c597B] text-center" style={{ fontFamily: 'Rofane' }}>
-            <span className="italic font-normal">Our </span>
-            <span className="not-italic font-normal">History</span>
-          </h1>
+          <div className="flex flex-col items-center text-center">
+            <h1 className="text-4xl md:text-8xl text-[#3c597B] text-center" style={{ fontFamily: 'Rofane' }}>
+              <span className="italic font-normal">Our </span>
+              <span className="not-italic font-normal">History</span>
+            </h1>
+            {/* DRAFT copy — Histare to confirm */}
+            <PageSubtitle>A family legacy, carried forward</PageSubtitle>
+          </div>
         </div>
       </div>
 
       {/* Section 2 - Content */}
-      <div className="snap-start min-h-screen w-full flex items-center justify-center px-6 md:px-20 py-24">
+      <div className="min-h-screen w-full flex items-center justify-center px-6 md:px-20 py-24">
         <div className="max-w-5xl w-full">
           <p className="text-base md:text-lg leading-relaxed text-[#1e1e1e] text-justify" style={{ fontFamily: 'Optima' }}>
             The Histare Group revives the legacy of &lsquo;Roshan Lal Sita Ram,&rsquo; founded in the 1930s by the family of Late
@@ -36,7 +41,7 @@ export default function History() {
 
       {/* Section 3 - Timeline (point 32) */}
       <section
-        className="snap-start min-h-screen w-full flex flex-col items-center justify-center px-6 md:px-20 py-24"
+        className="min-h-screen w-full flex flex-col items-center justify-center px-6 md:px-20 py-24"
         aria-labelledby="history-timeline-title"
       >
         <div className="max-w-6xl w-full">
@@ -54,7 +59,7 @@ export default function History() {
 
       {/* Section 4 - People */}
       <section
-        className="snap-start min-h-screen w-full flex flex-col items-center justify-center px-6 md:px-20 py-24"
+        className="min-h-screen w-full flex flex-col items-center justify-center px-6 md:px-20 py-24"
         aria-labelledby="history-people-title"
       >
         <div className="max-w-5xl w-full">
@@ -72,8 +77,6 @@ export default function History() {
       </section>
 
       <Footer
-        prevPage={{ label: "Our Framework", href: "/framework" }}
-        nextPage={{ label: "The Value of Partnerships", href: "/partnerships" }}
       />
     </div>
   );

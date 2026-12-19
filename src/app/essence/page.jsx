@@ -5,6 +5,7 @@ import Image from 'next/image';
 
 import Footer from '../components/footerblank';
 
+import PageSubtitle from '../components/PageSubtitle';
 // The ten fair-trade principles. Each icon image carries its own caption, so the
 // name is used for alt text only. w/h are the files' native pixel sizes: icons
 // are shown at (or below) native size so they never blur.
@@ -44,18 +45,22 @@ function StatementBlock({ statement, eyebrow, children }) {
 
 export default function FullPageEssence() {
   return (
-    <div className="h-screen overflow-y-scroll scroll-smooth motion-reduce:scroll-auto snap-y snap-proximity">
+    <div className="min-h-screen">
 
       {/* Section 1: Title */}
-      <section className="snap-start min-h-screen flex items-center justify-center px-6 md:px-20">
-        <h1 className="text-4xl md:text-8xl text-[#3c597B] text-center" style={{ fontFamily: 'Rofane' }}>
-          <span className="font-normal italic">Our </span>
-          <span className="font-normal not-italic">Essence</span>
-        </h1>
+      <section className="min-h-screen flex items-center justify-center px-6 md:px-20">
+        <div className="flex flex-col items-center text-center">
+          <h1 className="text-4xl md:text-8xl text-[#3c597B] text-center" style={{ fontFamily: 'Rofane' }}>
+            <span className="font-normal italic">Our </span>
+            <span className="font-normal not-italic">Essence</span>
+          </h1>
+          {/* DRAFT copy — Histare to confirm */}
+          <PageSubtitle>The values we work by</PageSubtitle>
+        </div>
       </section>
 
       {/* Section 2: Creating an Ethical World + the ten principles */}
-      <section className="snap-start min-h-screen flex flex-col justify-center px-6 md:px-20 py-24 gap-14 md:gap-20">
+      <section className="min-h-screen flex flex-col justify-center px-6 md:px-20 py-24 gap-14 md:gap-20">
         <StatementBlock
           eyebrow="Creating an Ethical World"
           statement={<>Integrity <span className="italic">Shapes</span><br />Existence</>}
@@ -85,7 +90,7 @@ export default function FullPageEssence() {
       </section>
 
       {/* Section 3: Enduring Balance + diagram */}
-      <section className="snap-start min-h-screen flex flex-col justify-center px-6 md:px-20 py-24 gap-12 md:gap-16">
+      <section className="min-h-screen flex flex-col justify-center px-6 md:px-20 py-24 gap-12 md:gap-16">
         <StatementBlock
           eyebrow="Indian Culture for a Sustainable Future"
           statement={<><span className="italic">Enduring</span><br className="hidden md:inline" /> Balance</>}
@@ -108,10 +113,8 @@ export default function FullPageEssence() {
       </section>
 
       {/* Footer Section */}
-      <section className="snap-start">
+      <section className="">
         <Footer
-          prevPage={{ label: "Our Vision in Action", href: "/vision" }}
-          nextPage={{ label: "Arthakya", href: "/arthakya" }}
         />
       </section>
     </div>

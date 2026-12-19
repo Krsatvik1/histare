@@ -171,3 +171,28 @@ Satvik answered every open approval question so round 2 can be built in one go.
 ### Note to send Histare (when Satvik approves an email)
 - The newsletter sign-up needs a Mailchimp account (or a similar service); beyond the free tier this is a paid service on Histare's side.
 - The Journal is set up so a developer adds posts. For Histare's team to publish posts themselves, a CMS has to be set up, which takes time and may need a paid plan.
+
+## Round 3 fixes (Satvik's review, 19 Dec 2026)
+
+- **No snapping anywhere.** Pages scroll the window; no inner scroll containers, so one scrollbar.
+  Exception kept on purpose: the sideways swipe of the programme photo galleries still lands
+  each photo in place (remove `snap-x` in `ProgramGallery.jsx` if that should go too).
+- **Menu open locks the page** (`html.menu-open`), so only one scrollbar shows.
+- **One page order**, `src/app/lib/siteNav.js`: the menu, footer links and every page's
+  back/next are built from it. Unveiling Histare added to the menu, first.
+  Order: Unveiling Histare, Our Framework, Our History, The Value of Partnerships, Our Vision in
+  Action, Our Essence, Arthakya, Navankalpa, Insights, Journal, In the Spotlight, G.O.I. Recognition.
+  Journal posts: back = Journal, next = older post, else In the Spotlight.
+- **Page changes:** the rotating logo covers the page (page-out), the next page loads behind it,
+  then the loader fades and the page rises in (page-in). Every internal link uses it. Menu and
+  programme pages are prefetched. Click-to-content about 0.5–0.7 s (was a fixed 1.7 s+).
+- **Same subtext under every page title** (`components/PageSubtitle.jsx`). DRAFT copy — Histare to confirm:
+  Unveiling Histare "Stories that span generations"; Our Framework "Vision, mission and purpose";
+  Our History "A family legacy, carried forward"; The Value of Partnerships "Building culture together";
+  Our Vision in Action "Culture for a sustainable future"; Our Essence "The values we work by";
+  Insights "Reports, research and case studies"; Journal "Notes, stories and launches";
+  In the Spotlight "Histare in the press"; G.O.I. Recognition "Recognised by the Government of India";
+  Contact Us "Write to us, call or visit".
+- **Highlights open the same work pop-up** as the Arthakya carousel (shared `WorkPopup.jsx`).
+- **Weight:** homepage first load 21 MB → ~10 MB (YouTube player loads when scrolled to; flower
+  video 3.2 MB → 0.9 MB; PNGs inside title SVGs re-encoded as WebP, e.g. ERBE.svg 3.4 MB → 0.4 MB).

@@ -164,6 +164,8 @@ export const HIGHLIGHTS_DESCRIPTION = 'A few moments from the Histare dossier, s
 export const HIGHLIGHTS = [
   {
     src: '/images/art/hires/18.webp',
+    // Catalogue record (works/data/artworks.js) shown in the same work pop-up as the carousel.
+    work: {"catalogueId": 18, "artist": "Rinku Chauhan", "title": "Silent Network", "medium": "Paper Mache, Iron, Rice Paper", "size": "48 in x 108 in x 6 in", "year": "2025", "images": ["/images/art/hires/18.webp", "/images/art/hires/18A.webp"]},
     width: 2048,
     height: 1365,
     alt: 'Rinku Chauhan, Silent Network, a wall sculpture of linked papier-mâché forms, 2025',
@@ -172,6 +174,8 @@ export const HIGHLIGHTS = [
   },
   {
     src: '/images/art/hires/34.webp',
+    // Catalogue record (works/data/artworks.js) shown in the same work pop-up as the carousel.
+    work: {"catalogueId": 34, "artist": "Toral Pandya", "title": "With In", "medium": "Woodcut Print on Acid free paper", "size": "42 in x 42 in", "year": "2025", "images": ["/images/art/hires/34.webp"]},
     width: 1448,
     height: 2048,
     alt: 'Toral Pandya, With In, a circular woodcut print in coral and blue, 2025',
@@ -188,6 +192,8 @@ export const HIGHLIGHTS = [
   },
   {
     src: '/images/art/hires/69.jpg',
+    // Catalogue record (works/data/artworks.js) shown in the same work pop-up as the carousel.
+    work: {"catalogueId": 69, "artist": "Chameli Ramachandran", "title": "Untitled", "medium": "Chinese Ink & Watercolour on Paper", "size": "15 in x 11 in", "year": "2020", "images": ["/images/art/hires/69.jpg"]},
     width: 1539,
     height: 2048,
     alt: 'Chameli Ramachandran, Untitled, Chinese ink and watercolour on paper showing a pink peony',
@@ -196,6 +202,8 @@ export const HIGHLIGHTS = [
   },
   {
     src: '/images/art/hires/25.jpg',
+    // Catalogue record (works/data/artworks.js) shown in the same work pop-up as the carousel.
+    work: {"catalogueId": 25, "artist": "Santosh Jain", "title": "Divine Radiance", "medium": "Mixed Media on Archival Monet", "size": "28 in x 54 in", "year": "2016", "images": ["/images/art/hires/25.jpg"]},
     width: 2048,
     height: 1067,
     alt: 'Santosh Jain, Divine Radiance, a mixed-media panorama of classical figures, 2016',

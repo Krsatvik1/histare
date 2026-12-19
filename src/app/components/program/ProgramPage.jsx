@@ -20,7 +20,7 @@ export default function ProgramPage({ id }) {
 
   return (
     <div
-      className={`h-screen w-full overflow-y-scroll snap-y snap-proximity scroll-smooth ${light ? 'text-black' : 'text-gray-100'}`}
+      className={`min-h-screen w-full ${light ? 'text-black' : 'text-gray-100'}`}
       style={{ backgroundColor: program.color }}
     >
       <ProgramLockup program={program} nextId={hasGallery ? 'gallery' : 'concept-note'} />
@@ -30,7 +30,7 @@ export default function ProgramPage({ id }) {
       <Chronicles program={program} />
       <DelveDeeper program={program} />
       <MorePrograms currentProgram={id} />
-      <div className={`snap-start w-full ${light ? 'px-2 md:px-0' : ''}`}>{light ? <Footer /> : <ProFooter />}</div>
+      <div className={`w-full ${light ? 'px-2 md:px-0' : ''}`}>{light ? <Footer /> : <ProFooter />}</div>
     </div>
   );
 }

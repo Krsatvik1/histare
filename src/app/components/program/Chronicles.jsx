@@ -65,7 +65,7 @@ export default function Chronicles({ program }) {
     <section
       id="chronicles"
       aria-labelledby="chronicles-title"
-      className={`snap-start w-full px-6 sm:px-10 pt-28 pb-24 md:pt-32 md:pb-28 ${light ? 'text-[#1e1e1e]' : 'text-white/85'}`}
+      className={`w-full px-6 sm:px-10 pt-28 pb-24 md:pt-32 md:pb-28 ${light ? 'text-[#1e1e1e]' : 'text-white/85'}`}
       style={{ backgroundColor: program.color }}
     >
       <div className="mx-auto w-full max-w-5xl">

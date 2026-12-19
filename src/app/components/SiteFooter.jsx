@@ -12,9 +12,11 @@ import {
 } from 'react-icons/fa6';
 import { useTransition } from '../context/TransitionContext';
 import { CONTACT } from '../lib/contact';
+import { MENU, pagerFor, HOME_LABEL } from '../lib/siteNav';
 
 
 const ABOUT_LINKS = [
+  { href: '/unveiling', label: 'Unveiling Histare' },
   { href: '/framework', label: 'Our Framework' },
   { href: '/history', label: 'Our History' },
   { href: '/partnerships', label: 'The Value of Partnerships' },
@@ -94,9 +96,12 @@ function NewsletterForm({ dark }) {
  * @param {{label:string, href:string}} [nextPage]
  * @param {'light'|'dark'} [theme] dark = light text, for the coloured program pages
  */
-export default function SiteFooter({ prevPage, nextPage, theme = 'light' }) {
+export default function SiteFooter({ prevPage: prevProp, nextPage: nextProp, theme = 'light' }) {
   const { navigate } = useTransition();
   const pathname = usePathname();
+  // Menu pages always follow the menu order; other pages (journal posts, etc.) pass their own.
+  const inMenu = MENU.some((m) => m.href === pathname);
+  const { prevPage, nextPage } = inMenu ? pagerFor(pathname) : { prevPage: prevProp, nextPage: nextProp };
   const dark = theme === 'dark';
 
   const go = (e, href, label) => {
@@ -125,7 +130,7 @@ export default function SiteFooter({ prevPage, nextPage, theme = 'light' }) {
   return (
     <>
       {(prevPage || nextPage) && (
-        <div className="min-h-[50dvh] w-full flex items-center justify-center px-6 md:px-20 snap-start">
+        <div className="min-h-[50dvh] w-full flex items-center justify-center px-6 md:px-20 ">
           <div className="w-full max-w-5xl flex justify-between items-center gap-6">
             <div className="flex-1">
               {prevPage && (
@@ -157,12 +162,12 @@ export default function SiteFooter({ prevPage, nextPage, theme = 'light' }) {
         </div>
       )}
 
-      <footer className={`relative w-full px-6 sm:px-10 md:px-20 pt-16 pb-8 snap-start ${text}`} style={{ fontFamily: 'Optima' }}>
+      <footer className={`relative w-full px-6 sm:px-10 md:px-20 pt-16 pb-8 ${text}`} style={{ fontFamily: 'Optima' }}>
         {pathname !== '/' && (
           <div className="mb-12">
             <a
               href="/"
-              onClick={(e) => go(e, '/', "Envisioning Artistic Mastery Histare nurtures India's primitive and prospective expressions through cultural evolution.")}
+              onClick={(e) => go(e, '/', HOME_LABEL)}
               className={`inline-flex items-center gap-2 text-sm uppercase tracking-widest transition-colors ${link}`}
             >
               <span aria-hidden="true">←</span> Back to Home

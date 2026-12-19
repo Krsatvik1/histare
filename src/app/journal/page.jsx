@@ -3,6 +3,7 @@ import Footer from '../components/footerblank';
 import JournalLink from './JournalLink';
 import { getAllPosts } from './posts';
 
+import PageSubtitle from '../components/PageSubtitle';
 export const metadata = {
   title: 'Journal | Histare',
   description: 'Notes, stories and launches from Histare: art, craft and the people who keep India’s creative traditions alive.',
@@ -12,20 +13,15 @@ export default function JournalIndex() {
   const posts = getAllPosts();
 
   return (
-    <div className="overflow-x-hidden h-screen snap-y snap-proximity overflow-y-scroll bg-[#F3F0ED]">
-      <section className="min-h-[70dvh] snap-start flex flex-col items-center justify-center px-6 md:px-20 pt-28 pb-12 text-center">
-        <h1 className="text-5xl md:text-8xl text-[#3c597B]" style={{ fontFamily: 'Rofane' }}>
+    <div className="overflow-x-clip bg-[#F3F0ED] min-h-screen">
+      <section className="min-h-screen flex flex-col items-center justify-center px-6 md:px-20 pt-28 pb-12 text-center">
+        <h1 className="text-4xl md:text-8xl text-[#3c597B]" style={{ fontFamily: 'Rofane' }}>
           Journal
         </h1>
-        <p
-          className="mt-6 max-w-xl text-base md:text-lg leading-relaxed text-[#1e1e1e]"
-          style={{ fontFamily: 'Optima' }}
-        >
-          Notes, stories and launches from Histare.
-        </p>
+        <PageSubtitle>Notes, stories and launches</PageSubtitle>
       </section>
 
-      <section className="snap-start px-6 md:px-20 pb-24" aria-label="Journal posts">
+      <section className="px-6 md:px-20 pb-24" aria-label="Journal posts">
         <ul className="max-w-5xl mx-auto divide-y divide-[#3c597B]/20 border-t border-b border-[#3c597B]/20">
           {posts.map((post, i) => (
             <li key={post.slug}>
@@ -66,10 +62,8 @@ export default function JournalIndex() {
         </ul>
       </section>
 
-      <section className="snap-start">
+      <section className="">
         <Footer
-          prevPage={{ label: 'Navankalpa', href: '/navankalpa' }}
-          nextPage={{ label: 'Insights', href: '/insights' }}
         />
       </section>
     </div>

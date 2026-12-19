@@ -20,7 +20,7 @@ export default function MorePrograms({ currentProgram }) {
   return (
     <section
       aria-labelledby="more-programs-title"
-      className="snap-start min-h-[100svh] w-full flex flex-col items-center justify-center px-6 md:px-20 py-24"
+      className="min-h-[100svh] w-full flex flex-col items-center justify-center px-6 md:px-20 py-24"
       style={{ backgroundColor: sectionBg }}
     >
       <h2

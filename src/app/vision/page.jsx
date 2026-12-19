@@ -7,20 +7,25 @@ import Footer from '../components/footerblank';
 import { VisionDiagram } from '../components/about/AboutDiagrams';
 import PartnerLogos from '../components/about/PartnerLogos';
 
+import PageSubtitle from '../components/PageSubtitle';
 export default function Vision() {
   return (
-    <div className="h-screen overflow-y-scroll scroll-smooth motion-reduce:scroll-auto snap-y snap-proximity">
+    <div className="min-h-screen">
 
       {/* Section 1 - Title */}
-      <section className="snap-start min-h-screen flex items-center justify-center px-6 md:px-20">
-        <h1 className="text-4xl md:text-8xl text-[#3c597B] text-center" style={{ fontFamily: 'Rofane' }}>
-          <span className="italic font-normal">Our </span>Vision
-          <span className="italic font-normal"> in </span>Action
-        </h1>
+      <section className="min-h-screen flex items-center justify-center px-6 md:px-20">
+        <div className="flex flex-col items-center text-center">
+          <h1 className="text-4xl md:text-8xl text-[#3c597B] text-center" style={{ fontFamily: 'Rofane' }}>
+            <span className="italic font-normal">Our </span>Vision
+            <span className="italic font-normal"> in </span>Action
+          </h1>
+          {/* DRAFT copy — Histare to confirm */}
+          <PageSubtitle>Culture for a sustainable future</PageSubtitle>
+        </div>
       </section>
 
       {/* Section 2 - Content */}
-      <section className="snap-start min-h-screen w-full flex items-center justify-center px-6 md:px-20 py-24">
+      <section className="min-h-screen w-full flex items-center justify-center px-6 md:px-20 py-24">
         <div className="text-base md:text-lg leading-relaxed text-[#1e1e1e] max-w-5xl mx-auto">
           <p className="text-justify" style={{ fontFamily: 'Optima' }}>
             At Histare, we harmonise diverse artistic viewpoints with a profound understanding of our patrons&rsquo; tastes,
@@ -36,7 +41,7 @@ export default function Vision() {
 
       {/* Section 3 - Visual representation (point 34) */}
       <section
-        className="snap-start min-h-screen w-full flex items-center justify-center px-6 md:px-20 py-24"
+        className="min-h-screen w-full flex items-center justify-center px-6 md:px-20 py-24"
         aria-label="Our vision in action, as a diagram"
       >
         <div className="max-w-5xl w-full">
@@ -46,7 +51,7 @@ export default function Vision() {
 
       {/* Section 4 - Our Partnerships (point 34) */}
       <section
-        className="snap-start min-h-screen w-full flex items-center justify-center px-6 md:px-20 py-24"
+        className="min-h-screen w-full flex items-center justify-center px-6 md:px-20 py-24"
         aria-labelledby="vision-partners-title"
       >
         <div className="max-w-6xl w-full">
@@ -82,8 +87,6 @@ export default function Vision() {
       </section>
 
       <Footer
-        prevPage={{ label: "The Value of Partnerships", href: "/partnerships" }}
-        nextPage={{ label: "Our Essence", href: "/essence" }}
       />
     </div>
   );

@@ -3,6 +3,7 @@ import React from 'react';
 import Image from 'next/image';
 import Footer from '../components/footerblank';
 
+import PageSubtitle from '../components/PageSubtitle';
 // In the Spotlight (point 41): one article per screen.
 // `summary` is the two-line standfirst shown on the page; `link: '#'` hides "Read more".
 // Newest first.
@@ -107,7 +108,7 @@ function ArticleScreen({ article, index, total }) {
   const headingId = `spotlight-${article.id}`;
   return (
     <article
-      className="snap-start min-h-screen w-full flex items-center justify-center px-6 md:px-20 py-24"
+      className="min-h-screen w-full flex items-center justify-center px-6 md:px-20 py-24"
       aria-labelledby={headingId}
     >
       <div className="w-full max-w-6xl grid grid-cols-1 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-10 md:gap-16 lg:gap-24 items-center">
@@ -170,16 +171,20 @@ function ArticleScreen({ article, index, total }) {
 
 export default function MediaPage() {
   return (
-    <div className="h-screen overflow-y-scroll scroll-smooth motion-reduce:scroll-auto snap-y snap-proximity overflow-x-hidden">
+    <div className="overflow-x-clip min-h-screen">
       {/* Title */}
-      <section className="snap-start min-h-screen w-full flex items-center justify-center px-6 md:px-20">
-        <h1
-          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl text-[#3c597B] text-center leading-tight"
-          style={{ fontFamily: 'Rofane' }}
-        >
-          <span className="italic font-normal">In the </span>
-          <span className="not-italic font-normal">Spotlight</span>
-        </h1>
+      <section className="min-h-screen w-full flex items-center justify-center px-6 md:px-20">
+        <div className="flex flex-col items-center text-center">
+          <h1
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl text-[#3c597B] text-center leading-tight"
+            style={{ fontFamily: 'Rofane' }}
+          >
+            <span className="italic font-normal">In the </span>
+            <span className="not-italic font-normal">Spotlight</span>
+          </h1>
+          {/* DRAFT copy — Histare to confirm */}
+          <PageSubtitle>Histare in the press</PageSubtitle>
+        </div>
       </section>
 
       {/* One article per screen */}
@@ -187,10 +192,8 @@ export default function MediaPage() {
         <ArticleScreen key={article.id} article={article} index={i} total={mediaArticles.length} />
       ))}
 
-      <section className="snap-start">
+      <section className="">
         <Footer
-          prevPage={{ label: "Insights", href: "/insights" }}
-          nextPage={{ label: "G.O.I. Recognition", href: "/goi" }}
         />
       </section>
     </div>

@@ -18,9 +18,9 @@ export default function NavankalpaView() {
   const total = NAVANKALPA_WORKS.length;
 
   return (
-    <div className="overflow-x-hidden h-screen snap-y snap-proximity overflow-y-scroll bg-[#F3F0ED]">
+    <div className="overflow-x-clip bg-[#F3F0ED] min-h-screen">
       {/* Title */}
-      <section className="h-dvh snap-start flex flex-col items-center justify-center px-6 md:px-20">
+      <section className="h-dvh flex flex-col items-center justify-center px-6 md:px-20">
         <h1 className="sr-only">Navankalpa</h1>
         <img
           src="/images/art/nav.svg"
@@ -31,7 +31,7 @@ export default function NavankalpaView() {
           className="w-[80vw] max-w-[640px] h-auto"
         />
         <p
-          className="mt-6 text-xs md:text-sm uppercase tracking-[0.3em] text-[#3c597B] text-center"
+          className="mt-6 text-xs md:text-[15px] uppercase tracking-[0.25em] text-[#3c597B] text-center"
           style={{ fontFamily: 'Optima' }}
         >
           Large-format sculpture &amp; bespoke commissions
@@ -39,7 +39,7 @@ export default function NavankalpaView() {
       </section>
 
       {/* Concept explanation: centred and airy, in contrast to Arthakya's long note */}
-      <section className="min-h-dvh snap-start flex items-center justify-center px-6 md:px-20 pt-28 pb-16">
+      <section className="min-h-dvh flex items-center justify-center px-6 md:px-20 pt-28 pb-16">
         <div className="max-w-2xl mx-auto text-center" style={{ fontFamily: 'Optima' }}>
           <span className="block mx-auto mb-10 h-px w-16 bg-[#3c597B]/50" aria-hidden="true" />
           <div className="space-y-6 text-base md:text-xl leading-relaxed md:leading-[1.8] text-[#1e1e1e]">
@@ -55,7 +55,7 @@ export default function NavankalpaView() {
       {NAVANKALPA_WORKS.map((work, i) => (
         <section
           key={work.key}
-          className="min-h-dvh snap-start flex flex-col items-center px-6 md:px-16 pt-28 pb-14 md:pb-20"
+          className="min-h-dvh flex flex-col items-center px-6 md:px-16 pt-28 pb-14 md:pb-20"
           aria-labelledby={`nw-${work.key}`}
         >
           {/* The media takes whatever height the details leave, so a work fits one screen. */}
@@ -97,10 +97,8 @@ export default function NavankalpaView() {
         </section>
       ))}
 
-      <section className="snap-start">
+      <section className="">
         <Footer
-          prevPage={{ label: 'Arthakya', href: '/arthakya' }}
-          nextPage={{ label: 'Journal', href: '/journal' }}
         />
       </section>
     </div>

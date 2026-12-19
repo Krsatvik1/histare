@@ -5,7 +5,7 @@ export default function ProgramIntro({ program }) {
   return (
     <section
       aria-label={`About ${program.name}`}
-      className={`snap-start w-full min-h-[100svh] flex items-center justify-center px-6 sm:px-10 py-24 md:py-28 ${
+      className={`w-full min-h-[100svh] flex items-center justify-center px-6 sm:px-10 py-24 md:py-28 ${
         light ? 'text-[#1e1e1e]' : 'text-white/85'
       }`}
       style={{ backgroundColor: program.color }}

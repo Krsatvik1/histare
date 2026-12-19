@@ -14,7 +14,7 @@ export default function ProgramLockup({ program, nextId = 'gallery' }) {
 
   return (
     <section
-      className="snap-start relative w-full min-h-[100svh] flex flex-col items-center px-6 pt-28 sm:pt-32 md:pt-[14vh] pb-24"
+      className="relative w-full min-h-[100svh] flex flex-col items-center px-6 pt-28 sm:pt-32 md:pt-[14vh] pb-24"
       style={{ backgroundColor: program.color }}
     >
       <h1 className="sr-only">{program.name}</h1>

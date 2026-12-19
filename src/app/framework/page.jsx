@@ -5,23 +5,28 @@ import React from 'react';
 import Footer from '../components/footerblank';
 import { FrameworkTriad, FrameworkAims } from '../components/about/FrameworkTriad';
 
+import PageSubtitle from '../components/PageSubtitle';
 export default function Frameworks() {
   return (
-    <div className="snap-y snap-proximity overflow-y-scroll scroll-smooth motion-reduce:scroll-auto h-screen w-full">
+    <div className="w-full min-h-screen">
 
       {/* Section 1 - Header */}
-      <div className="snap-start min-h-screen w-full flex flex-col">
+      <div className="min-h-screen w-full flex flex-col">
         <div className="flex-1 flex items-center justify-center px-6 md:px-20">
-          <h1 className="text-4xl md:text-8xl text-[#3c597B] text-center" style={{ fontFamily: 'Rofane' }}>
-            <span className="italic font-normal">Our </span>
-            <span className="not-italic font-normal">Framework</span>
-          </h1>
+          <div className="flex flex-col items-center text-center">
+            <h1 className="text-4xl md:text-8xl text-[#3c597B] text-center" style={{ fontFamily: 'Rofane' }}>
+              <span className="italic font-normal">Our </span>
+              <span className="not-italic font-normal">Framework</span>
+            </h1>
+            {/* DRAFT copy — Histare to confirm */}
+            <PageSubtitle>Vision, mission and purpose</PageSubtitle>
+          </div>
         </div>
       </div>
 
       {/* Section 2 - Vision, Mission, Purpose as one linked diagram (point 33) */}
       <section
-        className="snap-start min-h-screen w-full flex items-center justify-center px-6 md:px-20 py-24"
+        className="min-h-screen w-full flex items-center justify-center px-6 md:px-20 py-24"
         aria-label="The Vision, The Mission and The Purpose"
       >
         <div className="max-w-6xl w-full">
@@ -31,7 +36,7 @@ export default function Frameworks() {
 
       {/* Section 3 - The four aims that carry the mission */}
       <section
-        className="snap-start min-h-screen w-full flex items-center justify-center px-6 md:px-20 py-24"
+        className="min-h-screen w-full flex items-center justify-center px-6 md:px-20 py-24"
         aria-labelledby="framework-aims-title"
       >
         <div className="max-w-6xl w-full">
@@ -54,7 +59,7 @@ export default function Frameworks() {
         </div>
       </section>
 
-      <Footer nextPage={{ label: "Our History", href: "/history" }} />
+      <Footer />
     </div>
   );
 }

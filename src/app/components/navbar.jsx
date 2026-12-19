@@ -13,6 +13,7 @@ import {
   FaFacebook
 } from 'react-icons/fa6';
 import { useTransition } from '../context/TransitionContext';
+import { MENU, HOME_LABEL } from '../lib/siteNav';
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -21,25 +22,25 @@ const Navbar = () => {
 
   const pathname = usePathname();
 
-  // Every page scrolls inside its own container, not the window, so listen in the
-  // capture phase for scrolls anywhere. Once the page is scrolled the bar gets a
-  // cream backdrop: content no longer runs under the logo and menu button, and the
-  // dark icon stays visible over the coloured program sections.
+  // Once the page is scrolled the bar gets a cream backdrop: content no longer runs
+  // under the logo and menu button, and the dark icon stays visible over coloured sections.
   useEffect(() => {
-    const handleScroll = (e) => {
-      const el = e.target === document ? document.scrollingElement : e.target;
-      if (!el || typeof el.scrollTop !== 'number') return;
-      // Ignore sideways scrollers (galleries, marquees).
-      if (el.scrollHeight <= el.clientHeight + 1) return;
-      setScrolled(el.scrollTop > 8);
-    };
-    document.addEventListener('scroll', handleScroll, { capture: true, passive: true });
-    return () => document.removeEventListener('scroll', handleScroll, { capture: true });
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  // While the menu is open the page behind it must not scroll (one scrollbar only).
+  useEffect(() => {
+    document.documentElement.classList.toggle('menu-open', menuOpen);
+    return () => document.documentElement.classList.remove('menu-open');
+  }, [menuOpen]);
 
   // A new page starts at the top.
   useEffect(() => {
-    setScrolled(false);
+    setScrolled(window.scrollY > 8);
+    setMenuOpen(false);
   }, [pathname]);
 
 
@@ -60,7 +61,7 @@ const Navbar = () => {
         <div className="pointer-events-auto">
           <a
             href="/"
-            onClick={(e) => handleNavigation(e, '/', "Envisioning Artistic Mastery Histare nurtures India's primitive and prospective expressions through cultural evolution.")}
+            onClick={(e) => handleNavigation(e, '/', HOME_LABEL)}
           >
             <img
               src="/images/navbar/logo.png"
@@ -100,7 +101,7 @@ const Navbar = () => {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ duration: 0.5, ease: 'easeInOut' }}
-            className="fixed top-0 right-0 h-full w-full --bg-[#fdfaf7] backdrop-blur-sm shadow-sm  bg-[#F3F0ED] z-40 shadow-xl flex flex-col"
+            className="fixed top-0 right-0 h-full w-full --bg-[#fdfaf7] backdrop-blur-sm shadow-sm bg-[#F3F0ED] z-40 shadow-xl flex flex-col"
           >
             {/* Background Circle */}
             <div className="absolute bottom-0 right-0 w-[500px] sm:w-[600px] md:w-[700px] h-[500px] sm:h-[600px] md:h-[700px] z-0 pointer-events-none overflow-hidden">
@@ -121,83 +122,17 @@ const Navbar = () => {
                 transition={{ delay: 0.3, duration: 0.5 }}
                 className="flex flex-col justify-end px-6 sm:px-8 md:px-10 text-[#333333] text-xl sm:text-xl md:text-2xl font-[Rofane] space-y-3 sm:space-y-3 md:space-y-4 pt-28 sm:pt-32 md:pt-36 pb-10 sm:pb-14 md:pb-16 min-h-full"
               >
-                <a
-                  href="/framework"
-                  onClick={(e) => handleNavigation(e, '/framework', 'Our Framework')}
-                  className="hover:text-gray-600 transition-colors"
-                >
-                  Our Framework
-                </a>
-                <a
-                  href="/history"
-                  onClick={(e) => handleNavigation(e, '/history', 'Our History')}
-                  className="hover:text-gray-600 transition-colors"
-                >
-                  Our History
-                </a>
-                <a
-                  href="/partnerships"
-                  onClick={(e) => handleNavigation(e, '/partnerships', 'The Value of Partnerships')}
-                  className="hover:text-gray-600 transition-colors"
-                >
-                  The Value of Partnerships
-                </a>
-                <a
-                  href="/vision"
-                  onClick={(e) => handleNavigation(e, '/vision', 'Our Vision in Action')}
-                  className="hover:text-gray-600 transition-colors"
-                >
-                  Our Vision in Action
-                </a>
-                <a
-                  href="/essence"
-                  onClick={(e) => handleNavigation(e, '/essence', 'Our Essence')}
-                  className="hover:text-gray-600 transition-colors"
-                >
-                  Our Essence
-                </a>
-                <a
-                  href="/arthakya"
-                  onClick={(e) => handleNavigation(e, '/arthakya', 'Arthakya')}
-                  className="hover:text-gray-600 transition-colors"
-                >
-                  Arthakya
-                </a>
-                <a
-                  href="/navankalpa"
-                  onClick={(e) => handleNavigation(e, '/navankalpa', 'Navankalpa')}
-                  className="hover:text-gray-600 transition-colors"
-                >
-                  Navankalpa
-                </a>
-                <a
-                  href="/insights"
-                  onClick={(e) => handleNavigation(e, '/insights', 'Insights')}
-                  className="hover:text-gray-600 transition-colors"
-                >
-                  Insights
-                </a>
-                <a
-                  href="/journal"
-                  onClick={(e) => handleNavigation(e, '/journal', 'Journal')}
-                  className="hover:text-gray-600 transition-colors"
-                >
-                  Journal
-                </a>
-                <a
-                  href="/media"
-                  onClick={(e) => handleNavigation(e, '/media', 'In the Spotlight')}
-                  className="hover:text-gray-600 transition-colors"
-                >
-                  In the Spotlight
-                </a>
-                <a
-                  href="/goi"
-                  onClick={(e) => handleNavigation(e, '/goi', 'G.O.I. Recognition')}
-                  className="hover:text-gray-600 transition-colors"
-                >
-                  G.O.I. Recognition
-                </a>
+                {MENU.map(({ href, label }) => (
+                  <a
+                    key={href}
+                    href={href}
+                    onClick={(e) => handleNavigation(e, href, label)}
+                    aria-current={pathname === href ? 'page' : undefined}
+                    className={`hover:text-gray-600 transition-colors ${pathname === href ? 'text-[#3c597B]' : ''}`}
+                  >
+                    {label}
+                  </a>
+                ))}
 
                 {/* Year */}
                 <div className="flex justify-end items-start">

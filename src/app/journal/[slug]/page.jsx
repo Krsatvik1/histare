@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
+import { nextAfter } from '../../lib/siteNav';
 import Footer from '../../components/footerblank';
 import JournalLink from '../JournalLink';
 import { getAllPosts, getPost } from '../posts';
@@ -83,8 +84,8 @@ export default async function JournalPost({ params }) {
   const older = posts[idx + 1];
 
   return (
-    <div className="overflow-x-hidden h-screen snap-y snap-proximity overflow-y-scroll bg-[#F3F0ED]">
-      <article className="snap-start px-6 md:px-20 pt-28 md:pt-36 pb-20" style={{ fontFamily: 'Optima' }}>
+    <div className="overflow-x-clip bg-[#F3F0ED] min-h-screen">
+      <article className="px-6 md:px-20 pt-28 md:pt-36 pb-20" style={{ fontFamily: 'Optima' }}>
         <header className="max-w-3xl mx-auto">
           <JournalLink
             href="/journal"
@@ -138,14 +139,14 @@ export default async function JournalPost({ params }) {
         )}
       </article>
 
-      <section className="snap-start">
+      <section className="">
         <Footer
           prevPage={
             newer
               ? { label: newer.title, href: `/journal/${newer.slug}` }
               : { label: 'Journal', href: '/journal' }
           }
-          nextPage={older ? { label: older.title, href: `/journal/${older.slug}` } : undefined}
+          nextPage={older ? { label: older.title, href: `/journal/${older.slug}` } : nextAfter('/journal')}
         />
       </section>
     </div>

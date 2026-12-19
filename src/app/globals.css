@@ -168,25 +168,6 @@ body {
   }
 }
 
-.scroll-container {
-  margin: 0;
-  padding: 0;
-  scroll-snap-type: y mandatory;
-  scroll-padding-top: 500px;
-  /* adds buffer zone for more natural snapping */
-  overscroll-behavior: contain;
-  overflow-y: scroll;
-  height: 100vh;
-}
-
-.section {
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-  /* makes sure scroll snaps only when section is fully in view */
-  height: 100vh;
-}
-
-
 /* Alternative: Use different trigger points for different sections */
 .section:nth-child(1) {
   scroll-margin-top: 15vh;
@@ -280,8 +261,8 @@ body {
   display: flex !important;
   align-items: center;
   justify-content: center;
-  background-color: #FFFFFF !important;
-  transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  background-color: #F3F0ED !important;
+  transition: opacity 0.35s ease;
   opacity: 1;
   pointer-events: all;
 }
@@ -291,19 +272,37 @@ body {
   pointer-events: none;
 }
 
+/* The mark is drawn centred in a square viewBox, so it spins on its own centre.
+   Linear timing: a steady turn, no stall at the end of each rotation. */
 .loader-logo {
-  width: 60px;
-  height: auto;
-  animation: logo-spin 1.8s ease-in-out infinite;
+  display: block;
+  width: 64px;
+  height: 64px;
+  transform-origin: 50% 50%;
+  animation: logo-spin 1.1s linear infinite;
+  will-change: transform;
+}
+
+#global-loader.loader-hidden .loader-logo {
+  animation-play-state: paused;
 }
 
 @keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Page-in: the new page rises in as the loader fades away. */
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+#page-root.page-enter {
+  animation: page-enter 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader-logo { animation-duration: 3s; }
+  #page-root.page-enter { animation: none; }
 }
 
 /* Justified text opens wide gaps between words on narrow screens: keep it left-aligned
@@ -320,9 +319,18 @@ body {
   hyphens: auto;
 }
 
-/* Every page scrolls inside its own snap container. Make that container the containing
-   block, so absolutely positioned children (e.g. screen-reader-only labels) stay inside
-   it instead of stretching the window and adding a second scrollbar. */
-.snap-y {
-  position: relative;
+
+
+/* Pages scroll the window (no inner scroll containers, no snapping). Reserve the
+   scrollbar's space so the layout doesn't shift when the menu locks scrolling. */
+html {
+  scrollbar-gutter: stable;
+  background-color: #F3F0ED;
+}
+html,
+body {
+  overflow-x: clip;
+}
+html.menu-open {
+  overflow: hidden;
 }

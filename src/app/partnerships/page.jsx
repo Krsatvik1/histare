@@ -6,25 +6,30 @@ import Footer from '../components/footerblank';
 import { PartnershipDiagram } from '../components/about/AboutDiagrams';
 import PartnerLogos from '../components/about/PartnerLogos';
 
+import PageSubtitle from '../components/PageSubtitle';
 export default function Partnerships() {
   return (
-    <div className="h-screen overflow-y-scroll scroll-smooth motion-reduce:scroll-auto snap-y snap-proximity">
+    <div className="min-h-screen">
 
       {/* Section 1 - Title.
           Point 35: set in Rofane like every other About title (it was Playfair
           Display, so the page "changed" after the Rofane transition overlay).
           The italics are static spans: italic from the first render, no animation. */}
-      <section className="snap-start min-h-screen flex items-center justify-center px-6 md:px-20">
-        <h1 className="text-4xl md:text-8xl text-[#3c597B] text-center" style={{ fontFamily: 'Rofane' }}>
-          <span className="italic font-normal">The </span>
-          <span className="not-italic font-normal">Value</span>
-          <span className="italic font-normal"> of </span>
-          <span className="not-italic font-normal">Partnerships</span>
-        </h1>
+      <section className="min-h-screen flex items-center justify-center px-6 md:px-20">
+        <div className="flex flex-col items-center text-center">
+          <h1 className="text-4xl md:text-8xl text-[#3c597B] text-center" style={{ fontFamily: 'Rofane' }}>
+            <span className="italic font-normal">The </span>
+            <span className="not-italic font-normal">Value</span>
+            <span className="italic font-normal"> of </span>
+            <span className="not-italic font-normal">Partnerships</span>
+          </h1>
+          {/* DRAFT copy — Histare to confirm */}
+          <PageSubtitle>Building culture together</PageSubtitle>
+        </div>
       </section>
 
       {/* Section 2 - Content */}
-      <section className="snap-start min-h-screen flex items-center justify-center px-6 md:px-20 py-24">
+      <section className="min-h-screen flex items-center justify-center px-6 md:px-20 py-24">
         <div className="text-base md:text-lg leading-relaxed text-[#1e1e1e] space-y-6 max-w-5xl mx-auto text-justify" style={{ fontFamily: 'Optima' }}>
           <p>
             Histare bridges the divide between tradition and innovation in the art world, reshaping the conversation
@@ -53,7 +58,7 @@ export default function Partnerships() {
 
       {/* Section 3 - How partnerships work (line diagram) */}
       <section
-        className="snap-start min-h-screen w-full flex items-center justify-center px-6 md:px-20 py-24"
+        className="min-h-screen w-full flex items-center justify-center px-6 md:px-20 py-24"
         aria-labelledby="partnerships-how-title"
       >
         <div className="max-w-5xl w-full">
@@ -71,7 +76,7 @@ export default function Partnerships() {
 
       {/* Section 4 - Partner logos */}
       <section
-        className="snap-start min-h-screen w-full flex items-center justify-center px-6 md:px-20 py-24"
+        className="min-h-screen w-full flex items-center justify-center px-6 md:px-20 py-24"
         aria-labelledby="partnerships-logos-title"
       >
         <div className="max-w-6xl w-full">
@@ -87,8 +92,6 @@ export default function Partnerships() {
       </section>
 
       <Footer
-        prevPage={{ label: "Our History", href: "/history" }}
-        nextPage={{ label: "Our Vision in Action", href: "/vision" }}
       />
     </div>
   );

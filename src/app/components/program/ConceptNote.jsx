@@ -9,7 +9,7 @@ export default function ConceptNote({ program }) {
       color={program.velvet}
       id="concept-note"
       aria-labelledby="concept-note-title"
-      className="snap-start w-full min-h-[100svh] flex items-center justify-center px-6 sm:px-10 py-28 text-white"
+      className="w-full min-h-[100svh] flex items-center justify-center px-6 sm:px-10 py-28 text-white"
     >
       <div className="w-full max-w-2xl text-center">
         <p className="text-[11px] sm:text-xs uppercase tracking-[0.35em] text-white/60" style={{ fontFamily: 'Optima' }}>

@@ -1,5 +1,5 @@
 'use client';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import DelveLink from './delve-link';
 
 // Main-page video supplied by Histare (13 Dec 2026): https://youtu.be/2EZ-XA0q_yo
@@ -12,13 +12,27 @@ const Elephant = () => {
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) setAutoplay(0);
   }, []);
 
+  // The YouTube player is ~5 MB of scripts: only load it when this section is about to
+  // come on screen, so the homepage's first load stays light.
+  const frameBox = useRef(null);
+  const [showPlayer, setShowPlayer] = useState(false);
+  useEffect(() => {
+    const el = frameBox.current;
+    if (!el || typeof IntersectionObserver === 'undefined') { setShowPlayer(true); return; }
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { setShowPlayer(true); io.disconnect(); }
+    }, { rootMargin: '0px 0px 5% 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <section className="min-h-screen flex flex-col md:flex-row items-center justify-center px-4 sm:px-6 py-16 sm:py-20 pt-20 sm:pt-24">
       {/* Main video: the Mercedes-Benz ERBE Project film (to be replaced by a Histare brand film later) */}
       <div className="w-full md:flex-[3] flex items-center justify-center md:pr-10">
         <figure className="w-full max-w-4xl">
-        <div className="relative w-full aspect-video overflow-hidden rounded-sm bg-black/5">
-          <iframe
+        <div ref={frameBox} className="relative w-full aspect-video overflow-hidden rounded-sm bg-black/5">
+          {showPlayer && <iframe
             className="absolute inset-0 w-full h-full"
             src={`https://www.youtube-nocookie.com/embed/${ERBE_VIDEO_ID}?autoplay=${autoplay}&mute=1&loop=1&playlist=${ERBE_VIDEO_ID}&playsinline=1&rel=0&modestbranding=1`}
             title="The ERBE Project with Mercedes-Benz"
@@ -26,7 +40,7 @@ const Elephant = () => {
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
             referrerPolicy="strict-origin-when-cross-origin"
             allowFullScreen
-          />
+          />}
         </div>
         <figcaption className="mt-3 text-xs sm:text-sm text-[#1e1e1e]/60 text-center md:text-left" style={{ fontFamily: 'Optima' }}>
           The ERBE Project with Mercedes-Benz

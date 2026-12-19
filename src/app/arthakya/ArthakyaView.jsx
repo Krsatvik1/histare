@@ -29,9 +29,9 @@ export default function ArthakyaView() {
   const chips = [{ label: ALL, count: ARTHAKYA_WORKS.length }, ...ARTHAKYA_FILTERS];
 
   return (
-    <div className="overflow-x-hidden h-screen snap-y snap-proximity overflow-y-scroll bg-[#F3F0ED]">
+    <div className="overflow-x-clip bg-[#F3F0ED] min-h-screen">
       {/* Title */}
-      <section className="h-dvh snap-start flex flex-col items-center justify-center px-6 md:px-20">
+      <section className="h-dvh flex flex-col items-center justify-center px-6 md:px-20">
         <h1 className="sr-only">Arthakya</h1>
         <img
           src="/images/art/arth2.svg"
@@ -42,15 +42,15 @@ export default function ArthakyaView() {
           className="w-[80vw] max-w-[640px] h-auto"
         />
         <p
-          className="mt-6 text-xs md:text-sm uppercase tracking-[0.3em] text-[#3c597B]"
+          className="mt-6 text-xs md:text-[15px] uppercase tracking-[0.25em] text-[#3c597B] text-center"
           style={{ fontFamily: 'Optima' }}
         >
-          A curated collection of two-dimensional art
+          A curated collection of two‑dimensional art
         </p>
       </section>
 
       {/* Concept note */}
-      <section className="min-h-dvh snap-start flex items-center px-6 md:px-20 pt-28 pb-16">
+      <section className="min-h-dvh flex items-center px-6 md:px-20 pt-28 pb-16">
         <div
           className="max-w-3xl mx-auto space-y-5 text-base md:text-lg leading-relaxed text-[#1e1e1e] text-justify"
           style={{ fontFamily: 'Optima' }}
@@ -63,7 +63,7 @@ export default function ArthakyaView() {
 
       {/* Medium filter */}
       <section
-        className="snap-start px-6 md:px-20 pt-28 pb-10 md:pb-14"
+        className="px-6 md:px-20 pt-28 pb-10 md:pb-14"
         aria-labelledby="arthakya-works-heading"
       >
         <div className="max-w-7xl mx-auto">
@@ -109,7 +109,7 @@ export default function ArthakyaView() {
       {works.map((work, i) => (
         <section
           key={work.key}
-          className="min-h-dvh snap-start flex items-center px-6 md:px-12 lg:px-20 pt-28 pb-16 md:pb-20"
+          className="min-h-dvh flex items-center px-6 md:px-12 lg:px-20 pt-28 pb-16 md:pb-20"
           aria-labelledby={`aw-${work.key}`}
         >
           <div className="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-8 md:gap-14 lg:gap-20 items-center">
@@ -146,10 +146,8 @@ export default function ArthakyaView() {
         </section>
       ))}
 
-      <section className="snap-start">
+      <section className="">
         <Footer
-          prevPage={{ label: 'Our Essence', href: '/essence' }}
-          nextPage={{ label: 'Navankalpa', href: '/navankalpa' }}
         />
       </section>
     </div>
