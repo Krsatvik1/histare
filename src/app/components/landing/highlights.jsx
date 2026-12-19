@@ -1,30 +1,14 @@
 'use client';
 
-import React, { useCallback, useState } from 'react';
+import React from 'react';
 import Image from 'next/image';
 import { HIGHLIGHTS, HIGHLIGHTS_TITLE, HIGHLIGHTS_DESCRIPTION } from '../../lib/homepage';
-import WorkPopup from './WorkPopup';
-
-// Same pop-up data shape the Arthakya carousel uses.
-function popupFor(h) {
-  const w = h.work;
-  if (!w) return { img: h.src, author: h.caption };
-  const images = w.images;
-  return {
-    img: images[0],
-    author: w.artist,
-    title: w.title,
-    medium: w.medium,
-    size: w.size,
-    year: w.year,
-    catalogueId: w.catalogueId,
-    ...(images.length > 1 ? { isGroup: true, images, currentImage: images[0], imageIndex: 0 } : {}),
-  };
-}
+import { useTransition } from '../../context/TransitionContext';
 
 export default function Highlights() {
-  const [selectedImage, setSelectedImage] = useState(null);
-  const close = useCallback(() => setSelectedImage(null), []);
+  const { navigate } = useTransition();
+  // Artworks open their own page; the ERBE photo opens the programme page.
+  const hrefFor = (h) => (h.work ? `/works/${h.work.catalogueId}` : '/erbe');
   return (
     <>
     <section
@@ -54,8 +38,8 @@ export default function Highlights() {
               >
                 <button
                   type="button"
-                  onClick={() => setSelectedImage(popupFor(h))}
-                  aria-label={`View details: ${h.caption}`}
+                  onClick={() => navigate(hrefFor(h), h.caption)}
+                  aria-label={h.work ? `View the work: ${h.caption}` : `Open The ERBE Project: ${h.caption}`}
                   className={`flex-1 flex ${flip ? 'md:justify-end' : 'md:justify-start'} justify-center cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3c597B]`}
                 >
                   <Image
@@ -64,7 +48,7 @@ export default function Highlights() {
                     width={h.width}
                     height={h.height}
                     sizes="(max-width: 768px) 92vw, (max-width: 1280px) 62vw, 760px"
-                    className="block w-full h-auto object-contain transition-opacity hover:opacity-90 shadow-[0_24px_50px_-30px_rgba(30,30,30,0.45)]"
+                    className="block w-full h-auto object-contain transition-opacity hover:opacity-90 md:shadow-[0_16px_36px_-28px_rgba(30,30,30,0.22)]"
                     // Width is capped so the height never exceeds 75vh and the image is never
                     // upscaled; the width/height attributes keep the aspect box reserved (no shift).
                     style={{ maxWidth: `min(100%, calc(75vh * ${h.width / h.height}), ${h.width}px)` }}
@@ -87,7 +71,6 @@ export default function Highlights() {
         })}
       </ol>
     </section>
-    <WorkPopup selectedImage={selectedImage} setSelectedImage={setSelectedImage} onClose={close} />
     </>
   );
 }

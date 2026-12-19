@@ -63,7 +63,7 @@ function WorkVideo({ src, poster, label }) {
   );
 }
 
-export default function WorkMedia({ work, frameClassName, sizes, thumbAlign = 'start', className = '' }) {
+export default function WorkMedia({ work, frameClassName, sizes, thumbAlign = 'start', className = '', href }) {
   const images = work.images || [];
   const [index, setIndex] = useState(0);
   const [broken, setBroken] = useState(false);
@@ -104,6 +104,14 @@ export default function WorkMedia({ work, frameClassName, sizes, thumbAlign = 's
           </div>
         )}
         </div>
+        {/* Clicking the artwork opens its own page. */}
+        {href && (
+          <a
+            href={href}
+            aria-label={`View the work: ${work.title || 'Untitled'}`}
+            className="absolute inset-0 z-10 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3c597B]"
+          />
+        )}
       </div>
 
       {multi && (

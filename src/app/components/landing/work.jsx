@@ -10,6 +10,7 @@ const workItems = [
   {
     id: 12,
     img: "/images/nava/flower5.png",
+    href: "/works/c-pathways-to-liberation", // the work's own page (works/data/collections.js)
     author: "Pathways To Liberation",
     material: "Stainless steel ,High quality Oil based paint",
     size: "12 H Ft.",
@@ -17,6 +18,7 @@ const workItems = [
   {
     id: 3,
     img: "/images/nava/white.png",
+    href: "/works/c-resplendent-vistas", // the work's own page (works/data/collections.js)
     author: "Respledent Vistas",
     material: "Pashmina Wool and Muga Silk",
     size: "9 L Ft. x 11 B Ft.",
@@ -24,6 +26,7 @@ const workItems = [
   {
     id: 4,
     img: "/images/nava/black.png",
+    href: "/works/c-symphonic-splendour", // the work's own page (works/data/collections.js)
     author: "Symphonic Splendour",
     material: "Nero Marquina Marble,Pure brass wire",
     size: "10 L Ft. x 8 B Ft.",
@@ -31,6 +34,7 @@ const workItems = [
   {
     id: 1, // Video 1
     img: "/images/landing/elephant.webm",
+    href: "/works/c-dancing-across-time", // the work's own page (works/data/collections.js)
     author: "Dancing Across Time",
     material: "Statuario Marble, Semi-precious Lapis, Merino Wool, Mother of Pearl and Silk Threads",
     size: "8 H Ft.",
@@ -38,6 +42,7 @@ const workItems = [
   {
     id: 5,
     img: "/images/nava/gold.png",
+    href: "/works/c-generational-wisdom", // the work's own page (works/data/collections.js)
     author: "Generational Wisdom",
     material: "Copper-Brass wire on marble",
     size: "9 H Ft. x 5 B Ft.",
@@ -45,6 +50,7 @@ const workItems = [
   {
     id: 6,
     img: "/images/nava/w1.png",
+    href: "/works/c-transcendent-peace", // the work's own page (works/data/collections.js)
     author: "Transcendent Peace",
     material: "Bianco Laza GL Marble",
     size: "6 H Ft. x 4 B Ft.",
@@ -52,6 +58,7 @@ const workItems = [
   {
     id: 7,
     img: "/images/nava/overview.png",
+    href: "/works/c-euphoric-revelry-marble", // the work's own page (works/data/collections.js)
     author: "Euphoric Revelry",
     material: "Nero Marquina marble,Pure brass Wire,Lapis Lauzuli",
     size: "8 H Ft. x 4 B Ft.",
@@ -59,6 +66,7 @@ const workItems = [
   {
     id: 2, // Video 2
     img: "/images/nava/flower.webm",
+    href: "/works/c-ethereal-echoes", // the work's own page (works/data/collections.js)
     author: "Ethereal Echoes",
     material: "Brass and Bronze",
     size: "18 H Ft.",
@@ -67,6 +75,7 @@ const workItems = [
   {
     id: 8,
     img: "/images/nava/red.png",
+    href: "/works/c-euphoric-revelry-textile", // the work's own page (works/data/collections.js)
     popup_image: "/images/nava/overview2.png",
     author: "Euphoric Revelry",
     material: "Natural dyes with pigments ground from stones,leaves,flowers and roots ",
@@ -75,6 +84,7 @@ const workItems = [
   {
     id: 9,
     img: "/images/nava/tree.png",
+    href: "/works/c-moments-of-opulence", // the work's own page (works/data/collections.js)
     author: "The Moments of Opulence",
     material: "Copper-Brass wire on marble",
     size: "6 H Ft. x 10 B Ft.",
@@ -83,6 +93,7 @@ const workItems = [
   {
     id: 10,
     img: "/images/nava/w11.png",
+    href: "/works/c-temporal-drift", // the work's own page (works/data/collections.js)
     author: "Temporal Drift",
     material: "Hand-scupted natural driftwood produced for the 5th Nadi Utsav 2024",
     size: "10 in",
@@ -90,6 +101,7 @@ const workItems = [
   {
     id: 11, // Video 3
     img: "/images/nava/dining.webm",
+    href: "/works/c-dining-banqueting", // the work's own page (works/data/collections.js)
     author: "The Dining & Banqueting Culture",
     material: "Charcoal and acrylic color on archival paper",
     size: "",
@@ -267,7 +279,6 @@ function CardContent({ item, reversed, onImageClick, onHover, onLeave }) {
 
 export default function Work() {
   const [isPaused, setIsPaused] = useState(false);
-  const [selectedImage, setSelectedImage] = useState(null);
   const scrollTrackRef = useRef(null);
   const { navigate } = useTransition();
 
@@ -279,35 +290,11 @@ export default function Work() {
     setIsPaused(false);
   };
 
-  const handleImageClick = (item, imageIndex = null) => {
-    if (item.isGroup && imageIndex !== null) {
-      // For grouped images, show the specific image clicked
-      setSelectedImage({
-        ...item,
-        currentImage: item.images[imageIndex],
-        imageIndex
-      });
-    } else if (item.isGroup) {
-      // For grouped images without specific index, show first image
-      setSelectedImage({
-        ...item,
-        currentImage: item.images[0],
-        imageIndex: 0
-      });
-    } else {
-      // For single images, use popup_image if available, otherwise use img
-      console.log(item.popup_image)
-      console.log(item)
-      setSelectedImage({
-        ...item,
-        currentImage: item.popup_image || item.img
-      });
-    }
+  // Clicking a work opens its own page (no pop-up).
+  const handleImageClick = (item) => {
+    if (item.href) navigate(item.href, item.title || 'Artwork');
   };
 
-  const closePopup = () => {
-    setSelectedImage(null);
-  };
 
   return (
     <>
@@ -453,120 +440,6 @@ export default function Work() {
 
       </div>
 
-      {/* Image Popup Modal */}
-      {selectedImage && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div
-            className="fixed inset-0 bg-blur bg-opacity-80 flex items-center justify-center z-50 p-4"
-            onClick={closePopup}
-          >
-            <div
-              className="relative max-w-4xl max-h-[90vh] bg-white rounded-lg overflow-hidden"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {/* Close button */}
-              <button
-                onClick={closePopup}
-                className="absolute top-4 right-4 bg-black bg-opacity-50 text-white rounded-full w-8 h-8 flex items-center justify-center hover:bg-opacity-70 transition-all z-10"
-              >
-                ×
-              </button>
-
-              {/* Image */}
-              <div className="flex flex-col lg:flex-row bg-[#F3F0ED]">
-                <div className="flex-1 flex items-center justify-center p-4">
-                  {isVideo(selectedImage.currentImage || selectedImage.img) ? (
-                    <video
-                      src={selectedImage.currentImage || selectedImage.img}
-                      className="max-w-full max-h-[70vh] object-contain rounded-md"
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                    />
-                  ) : (
-                    <Image
-                      src={selectedImage.currentImage || selectedImage.img}
-                      alt={selectedImage.title || "Artwork"}
-                      width={600}
-                      height={800}
-                      className="max-w-full max-h-[70vh] object-contain rounded-md"
-                    />
-                  )}
-                </div>
-
-                {/* Info Panel */}
-                <div className="lg:w-80 p-6" style={{ fontFamily: 'Optima' }}>
-                  {selectedImage.author && (
-                    <div className="text-xl font-bold text-gray-800 mb-3">{selectedImage.author}</div>
-                  )}
-                  {selectedImage.title && (
-                    <div className="text-lg text-gray-700 mb-2">
-                      <span className="font-semibold">Title:</span> {selectedImage.title}
-                    </div>
-                  )}
-                  {selectedImage.material && (
-                    <div className="text-base text-gray-600 mb-2 leading-relaxed">
-                      <span className="font-semibold">Material:</span> {selectedImage.material}
-                    </div>
-                  )}
-                  {selectedImage.size && (
-                    <div className="text-base text-gray-600 mb-2">
-                      <span className="font-semibold">Size:</span> {selectedImage.size}
-                    </div>
-                  )}
-
-                  {/* For grouped images, show navigation */}
-                  {selectedImage.isGroup && (
-                    <div className="mt-6 pt-4 border-t border-gray-300">
-                      <div className="text-sm text-gray-600 mb-3">
-                        Image {(selectedImage.imageIndex || 0) + 1} of {selectedImage.images.length}
-                      </div>
-                      <div className="flex gap-2">
-                        {selectedImage.images.map((imgSrc, index) => {
-                          const isThumbVideo = isVideo(imgSrc);
-                          return (
-                            <button
-                              key={index}
-                              onClick={() => setSelectedImage({
-                                ...selectedImage,
-                                currentImage: imgSrc,
-                                imageIndex: index
-                              })}
-                              className={`relative overflow-hidden rounded border-2 transition-all ${index === selectedImage.imageIndex
-                                ? 'border-blue-500 ring-2 ring-blue-200'
-                                : 'border-gray-300 hover:border-gray-400'
-                                }`}
-                            >
-                              {isThumbVideo ? (
-                                <video
-                                  src={imgSrc}
-                                  className="object-cover w-[60px] h-[80px]"
-                                  muted
-                                  loop
-                                  playsInline
-                                />
-                              ) : (
-                                <Image
-                                  src={imgSrc}
-                                  alt={`${selectedImage.title} ${index + 1}`}
-                                  width={60}
-                                  height={80}
-                                  className="object-cover"
-                                />
-                              )}
-                            </button>
-                          )
-                        })}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </>
   );
 }

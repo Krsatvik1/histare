@@ -173,7 +173,7 @@ const HOMEPAGE_ONLY_MASTERS = [
     mediumCategory: 'Painting',
     images: ['/images/art/gurcharan-singh-untitled.png'],
   },
-].map((w) => ({ id: null, href: null, year: '', status: null, caption: '', ...w }));
+].map((w) => ({ id: null, year: '', status: null, caption: '', ...w, href: `/works/${w.key}` }));
 
 const twoD = artworks.filter((w) => w.mediumCategory !== SCULPTURE);
 const masters = MASTER_IDS.map((id) => twoD.find((w) => w.id === id)).filter(Boolean);
@@ -296,7 +296,6 @@ const COMMISSIONS = [
   },
 ].map((w) => ({
   id: null,
-  href: null,
   artist: '',
   year: '',
   status: 'Commissioned',
@@ -306,9 +305,24 @@ const COMMISSIONS = [
   video: null,
   poster: null,
   ...w,
+  href: `/works/${w.key}`,
 }));
 
 export const NAVANKALPA_WORKS = [
   ...COMMISSIONS,
   ...artworks.filter((w) => w.mediumCategory === SCULPTURE).map((w) => ({ video: null, poster: null, ...fromCatalogue(w) })),
 ].map((w) => ({ ...w, lowRes: isLowRes(w) }));
+
+/* ------------------------------------------------------------------ */
+/* Works outside the catalogue (homepage-only masters, commissions)    */
+/* ------------------------------------------------------------------ */
+
+// Every listed artwork has its own page: catalogue works at /works/<slug>, these at
+// /works/<key>. Returns the work plus the collection it belongs to, or null.
+export const collectionOnlyWork = (key) => {
+  const master = HOMEPAGE_ONLY_MASTERS.find((w) => w.key === key);
+  if (master) return { work: master, collection: { href: '/arthakya', label: 'Arthakya' }, list: HOMEPAGE_ONLY_MASTERS };
+  const commission = COMMISSIONS.find((w) => w.key === key);
+  if (commission) return { work: commission, collection: { href: '/navankalpa', label: 'Navankalpa' }, list: COMMISSIONS };
+  return null;
+};

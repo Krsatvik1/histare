@@ -61,6 +61,7 @@ export default function NavankalpaView() {
           {/* The media takes whatever height the details leave, so a work fits one screen. */}
           <div className="w-full max-w-5xl flex-1 flex flex-col min-h-[40vh] max-h-[72vh]">
             <WorkMedia
+              href={work.href}
               work={work}
               className="flex-1 flex flex-col"
               frameClassName="flex-1 min-h-[40vh]"
@@ -89,7 +90,7 @@ export default function NavankalpaView() {
                   className="inline-flex border border-[#3c597B] text-[#3c597B] rounded-[25px] px-7 py-2.5 text-[12px] md:text-[13px] uppercase tracking-wide transition-colors hover:bg-[#3c597B] hover:text-[#F3F0ED] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3c597B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F3F0ED]"
                   style={{ fontFamily: 'Optima' }}
                 >
-                  View work<span className="sr-only">: {work.title}</span>
+                  View the work<span className="sr-only">: {work.title}</span>
                 </a>
               </div>
             )}

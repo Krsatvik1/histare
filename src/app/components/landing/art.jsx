@@ -3,7 +3,7 @@ import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import MobileStoryView from "./mobile-story-view";
 import DelveLink from "./delve-link";
-import WorkPopup from "./WorkPopup";
+import { useTransition } from "../../context/TransitionContext";
 import { ARTHAKYA_SELECTED, ARTHAKYA_DESCRIPTION } from "../../lib/homepage";
 
 // Only the selected works are shown on the homepage (the full collection lives at
@@ -113,7 +113,7 @@ function CardContent({ item, duplicate = false, onImageClick, onHover, onLeave }
         onMouseLeave={onLeave}
         onFocus={onHover}
         onBlur={onLeave}
-        aria-label={`View details: ${label || 'Artwork'}`}
+        aria-label={`View the work: ${label || 'Artwork'}`}
         tabIndex={duplicate ? -1 : undefined}
         className="block w-[200px] cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3c597B]"
       >
@@ -146,31 +146,17 @@ function CardContent({ item, duplicate = false, onImageClick, onHover, onLeave }
 }
 
 export default function Art() {
-  const [selectedImage, setSelectedImage] = useState(null);
+  const { navigate } = useTransition();
   const [isPaused, setIsPaused] = useState(false);
   const scrollTrackRef = useRef(null);
-
   const handleMouseEnter = () => setIsPaused(true);
   const handleMouseLeave = () => setIsPaused(false);
 
-  const handleImageClick = (item, imageIndex = null) => {
-    if (item.isGroup) {
-      const idx = imageIndex ?? 0;
-      setSelectedImage({ ...item, currentImage: item.images[idx], imageIndex: idx });
-    } else {
-      setSelectedImage({ ...item, currentImage: item.popup_image || item.img });
-    }
+  // Clicking a work opens its own page (no pop-up).
+  const handleImageClick = (item) => {
+    const href = item.href || (item.catalogueId ? `/works/${item.catalogueId}` : null);
+    if (href) navigate(href, item.title || 'Artwork');
   };
-
-  const closePopup = () => setSelectedImage(null);
-
-  // Close the popup with Escape.
-  useEffect(() => {
-    if (!selectedImage) return;
-    const onKey = (e) => { if (e.key === 'Escape') setSelectedImage(null); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [selectedImage]);
 
   // Enough copies that one loop is always wider than the widest screen.
   const copies = Math.max(4, Math.ceil(12 / Math.max(workItems.length, 1)) * 2);
@@ -285,7 +271,6 @@ export default function Art() {
         </div>
       </section>
 
-      <WorkPopup selectedImage={selectedImage} setSelectedImage={setSelectedImage} onClose={closePopup} />
     </>
   );
 }

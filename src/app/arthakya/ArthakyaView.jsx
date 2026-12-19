@@ -114,6 +114,7 @@ export default function ArthakyaView() {
         >
           <div className="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-8 md:gap-14 lg:gap-20 items-center">
             <WorkMedia
+              href={work.href}
               work={work}
               frameClassName="h-[48vh] sm:h-[56vh] md:h-[min(72vh,calc(100dvh_-_13rem))]"
               sizes="(max-width: 768px) 90vw, 55vw"
@@ -138,7 +139,7 @@ export default function ArthakyaView() {
                   className="mt-8 inline-flex border border-[#3c597B] text-[#3c597B] rounded-[25px] px-7 py-2.5 text-[12px] md:text-[13px] uppercase tracking-wide transition-colors hover:bg-[#3c597B] hover:text-[#F3F0ED] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3c597B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F3F0ED]"
                   style={{ fontFamily: 'Optima' }}
                 >
-                  View work<span className="sr-only">: {work.title}</span>
+                  View the work<span className="sr-only">: {work.title}</span>
                 </a>
               )}
             </div>

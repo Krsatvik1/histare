@@ -4,39 +4,20 @@ import React, { useCallback, useEffect, useRef } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import TransitionContext from '../context/TransitionContext';
 import { MENU } from '../lib/siteNav';
+import { allImagesReady } from '../lib/pageReady';
 
 // Page changes use the same logo loader as the first visit (#global-loader in layout.js):
 //   1. page-out: the loader fades in over the current page, the logo spinning;
 //   2. the new route loads behind it (menu routes are prefetched while idle, so this is quick);
-//   3. page-in: once the new page's first screen of images has decoded, the loader fades
-//      out and the page rises in.
+//   3. page-in: once every image on the new page has loaded (lib/pageReady.js), the loader
+//      fades out and the page rises in.
 const COVER_MS = 350;          // must match #global-loader's opacity transition
-const READY_CAP_MS = 2500;     // never hold a page back longer than this for images
-const SAFETY_MS = 8000;        // give up waiting for a route that never arrives
+const SAFETY_MS = 20000;       // give up waiting for a route that never arrives
 
-const PREFETCH = [...MENU.map((m) => m.href), '/', '/collectors', '/erbe', '/vitrine', '/now', '/contact'];
+const PREFETCH = [...MENU.map((m) => m.href), '/', '/collectors', '/erbe', '/vitrine', '/now', '/contact', '/privacy', '/terms'];
 
 function loaderEl() {
   return typeof document === 'undefined' ? null : document.getElementById('global-loader');
-}
-
-/** Resolves when every image in the first screen has loaded (or after `cap` ms). */
-function firstScreenReady(cap) {
-  const imgs = Array.from(document.images).filter((img) => {
-    const r = img.getBoundingClientRect();
-    return r.bottom > 0 && r.top < window.innerHeight && r.width > 0 && !img.complete;
-  });
-  const loads = imgs.map(
-    (img) => new Promise((res) => {
-      img.addEventListener('load', res, { once: true });
-      img.addEventListener('error', res, { once: true });
-    })
-  );
-  const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
-  return Promise.race([
-    Promise.all([...loads, fonts]),
-    new Promise((res) => setTimeout(res, cap)),
-  ]);
 }
 
 function playPageIn() {
@@ -68,10 +49,9 @@ export default function TransitionProvider({ children }) {
     pending.current = path;
     router.prefetch(path);
     loaderEl()?.classList.remove('loader-hidden');      // page-out
-    setTimeout(() => {
-      window.scrollTo(0, 0);
-      router.push(path, { scroll: false });
-    }, COVER_MS);
+    // Push once the cover is fully up. The old page stays put underneath (no jump to the
+    // top), and the new page is scrolled to the top only when it arrives, while covered.
+    setTimeout(() => router.push(path, { scroll: false }), COVER_MS);
     clearTimeout(safety.current);
     safety.current = setTimeout(reveal, SAFETY_MS);
   }, [pathname, router, reveal]);
@@ -79,9 +59,10 @@ export default function TransitionProvider({ children }) {
   // The new route has rendered: wait for its first screen, then page-in.
   useEffect(() => {
     if (!pending.current) return;
+    window.scrollTo(0, 0);
     let cancelled = false;
     requestAnimationFrame(() => requestAnimationFrame(() => {
-      firstScreenReady(READY_CAP_MS).then(() => { if (!cancelled) reveal(); });
+      allImagesReady().then(() => { if (!cancelled) reveal(); });
     }));
     return () => { cancelled = true; };
   }, [pathname, reveal]);
@@ -105,6 +86,27 @@ export default function TransitionProvider({ children }) {
     window.addEventListener('click', onClick, true);
     return () => window.removeEventListener('click', onClick, true);
   }, []);
+
+  // Fetch a page as soon as a pointer or finger reaches its link, so the click is instant.
+  useEffect(() => {
+    const seen = new Set();
+    const warm = (e) => {
+      const a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      const url = new URL(a.href, window.location.href);
+      if (url.origin !== window.location.origin || seen.has(url.pathname)) return;
+      seen.add(url.pathname);
+      router.prefetch(url.pathname);
+    };
+    document.addEventListener('pointerover', warm, { passive: true });
+    document.addEventListener('touchstart', warm, { passive: true });
+    document.addEventListener('focusin', warm);
+    return () => {
+      document.removeEventListener('pointerover', warm);
+      document.removeEventListener('touchstart', warm);
+      document.removeEventListener('focusin', warm);
+    };
+  }, [router]);
 
   // Back/forward buttons: no cover, but the page still rises in.
   useEffect(() => {
